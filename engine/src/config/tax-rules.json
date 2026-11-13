@@ -1,0 +1,44 @@
+{
+  "$schema": "./tax-rules.schema.json",
+  "versions": [
+    {
+      "versionId": "v2018_04",
+      "effectiveFrom": "2018-04-01",
+      "description": "Finance Act 2018 regime: Reintroduction of Equity LTCG at 10% above ₹1 Lakh, STCG at 15%",
+      "cessRate": 0.04,
+      "equityLtcgRate": 0.1,
+      "equityLtcgExemptionLimit": 100000,
+      "equityStcgRate": 0.15,
+      "equityLongTermThresholdMonths": 12,
+      "fdTdsThresholdGeneral": 40000,
+      "fdTdsThresholdSenior": 50000,
+      "marginalSlabs": [
+        { "min": 0, "max": 250000, "rate": 0.0 },
+        { "min": 250000, "max": 500000, "rate": 0.05 },
+        { "min": 500000, "max": 1000000, "rate": 0.2 },
+        { "min": 1000000, "max": null, "rate": 0.3 }
+      ]
+    },
+    {
+      "versionId": "v2024_07",
+      "effectiveFrom": "2024-07-23",
+      "description": "Finance (No. 2) Act 2024: Equity LTCG increased to 12.5% above ₹1.25 Lakh, STCG to 20%, cess 4%",
+      "cessRate": 0.04,
+      "equityLtcgRate": 0.125,
+      "equityLtcgExemptionLimit": 125000,
+      "equityStcgRate": 0.2,
+      "equityLongTermThresholdMonths": 12,
+      "fdTdsThresholdGeneral": 40000,
+      "fdTdsThresholdSenior": 50000,
+      "marginalSlabs": [
+        { "min": 0, "max": 300000, "rate": 0.0 },
+        { "min": 300000, "max": 700000, "rate": 0.05 },
+        { "min": 700000, "max": 1000000, "rate": 0.1 },
+        { "min": 1000000, "max": 1200000, "rate": 0.15 },
+        { "min": 1200000, "max": 1500000, "rate": 0.2 },
+        { "min": 1500000, "max": 2000000, "rate": 0.25 },
+        { "min": 2000000, "max": null, "rate": 0.3 }
+      ]
+    }
+  ]
+}

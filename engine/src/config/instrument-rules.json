@@ -1,0 +1,74 @@
+{
+  "instruments": [
+    {
+      "id": "fd",
+      "label": "Fixed Deposit (FD)",
+      "category": "fixed_income",
+      "compoundingFrequency": "quarterly",
+      "taxTreatment": "slab_rate",
+      "annualDepositCap": null,
+      "minimumTenureMonths": 1,
+      "maximumTenureMonths": 120,
+      "lockInMonths": 0,
+      "lockInText": "7 days to 10 years; penalty applies on premature withdrawal. 5-year Tax Saving FD has mandatory 5-year lock-in.",
+      "riskLevel": "very_low",
+      "guaranteedByGovt": false
+    },
+    {
+      "id": "rd",
+      "label": "Recurring Deposit (RD)",
+      "category": "fixed_income",
+      "compoundingFrequency": "quarterly",
+      "taxTreatment": "slab_rate",
+      "annualDepositCap": null,
+      "minimumTenureMonths": 6,
+      "maximumTenureMonths": 120,
+      "lockInMonths": 0,
+      "lockInText": "6 months to 10 years; quarterly compounding per Indian banking convention.",
+      "riskLevel": "very_low",
+      "guaranteedByGovt": false
+    },
+    {
+      "id": "sip",
+      "label": "Mutual Fund SIP",
+      "category": "equity",
+      "compoundingFrequency": "monthly",
+      "taxTreatment": "equity_capital_gains",
+      "annualDepositCap": null,
+      "minimumTenureMonths": 1,
+      "maximumTenureMonths": null,
+      "lockInMonths": 0,
+      "lockInText": "No lock-in for open-ended equity funds (3 years for ELSS tax-saving funds).",
+      "riskLevel": "high",
+      "guaranteedByGovt": false
+    },
+    {
+      "id": "lumpsum",
+      "label": "Equity Lumpsum",
+      "category": "equity",
+      "compoundingFrequency": "monthly",
+      "taxTreatment": "equity_capital_gains",
+      "annualDepositCap": null,
+      "minimumTenureMonths": 1,
+      "maximumTenureMonths": null,
+      "lockInMonths": 0,
+      "lockInText": "No lock-in for open-ended funds; capital gains tax applies upon redemption.",
+      "riskLevel": "high",
+      "guaranteedByGovt": false
+    },
+    {
+      "id": "ppf",
+      "label": "Public Provident Fund (PPF)",
+      "category": "government",
+      "compoundingFrequency": "yearly",
+      "taxTreatment": "exempt",
+      "annualDepositCap": 150000,
+      "minimumTenureMonths": 180,
+      "maximumTenureMonths": null,
+      "lockInMonths": 180,
+      "lockInText": "15-year statutory lock-in. Partial withdrawals permissible from 7th financial year onwards; annual deposit capped at ₹1,50,000.",
+      "riskLevel": "very_low",
+      "guaranteedByGovt": true
+    }
+  ]
+}

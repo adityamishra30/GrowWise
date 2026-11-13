@@ -1,0 +1,57 @@
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* GrowWise Light Theme Tokens */
+  --color-page: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-primary: #1e1b4b;
+  --color-primary-hover: #312e81;
+  --color-primary-fg: #ffffff;
+}
+
+.dark {
+  /* GrowWise Dark Theme Tokens */
+  --color-page: #0f172a;
+  --color-card: #1e293b;
+  --color-border: #334155;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-fg: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family:
+      "Inter Variable",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-text);
+    min-height: 100vh;
+    font-size: 14px; /* Minimum body text size 14px */
+  }
+
+  /* Enable tabular figures for numbers & monetary displays */
+  .tabular-nums,
+  .money-val,
+  [data-numeric="tabular"] {
+    font-variant-numeric: tabular-nums;
+  }
+}

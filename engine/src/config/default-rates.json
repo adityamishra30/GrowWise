@@ -1,0 +1,13 @@
+{
+  "asOf": "2024-10-01",
+  "rates": {
+    "fd": 7.1,
+    "rd": 6.8,
+    "sip": 12.0,
+    "lumpsum": 12.0,
+    "ppf": 7.1
+  },
+  "seniorCitizenBonus": 0.5,
+  "defaultInflation": 6.0,
+  "rateNotes": "FD, RD, and SIP return rates are illustrative assumptions. PPF rate is the official government-notified interest rate (Q3 FY 2024-25)."
+}
