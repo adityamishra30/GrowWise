@@ -1,7 +1,8 @@
+from datetime import datetime, timezone
 from django.contrib import admin
-from django.urls import path, include
 from django.http import JsonResponse
-from datetime import datetime
+from django.urls import include, path
+
 
 def health_check(request):
     """System health check endpoint for monitoring, load balancers, and container orchestration."""
@@ -9,7 +10,7 @@ def health_check(request):
         "status": "healthy",
         "service": "growwise-backend",
         "version": "0.1.0",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     })
 
 urlpatterns = [
