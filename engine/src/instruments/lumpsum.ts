@@ -1,56 +1,38 @@
-import type { CashFlowParams } from "../types/cashflow.js";
-import type { CalculationResult, MonthlyDataPoint, CalculationSummary } from "../types/series.js";
-import { getInstrumentRule, getDefaultRates } from "../config/rules.js";
+import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
+import { runEquityModel } from "../core/equity-model.js";
+import { buildDepositSchedule } from "../core/step-up.js";
+import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
- * Equity Lumpsum calculator stub.
- * Compounding monthly with terminal equity LTCG/STCG tax upon redemption.
- *
- * @param params Investment parameters (lumpsum amount, rate, tenure, etc.)
- * @returns Month-by-month projection series and summary
+ * Equity Lumpsum Calculator
+ * Compounding monthly with terminal Section 112A equity capital gains tax.
  */
-export function calculateLumpsum(params: CashFlowParams): CalculationResult {
-  // TODO (Phase 1): Implement full equity lumpsum compounding and post-tax redemption logic
-  const rule = getInstrumentRule("lumpsum");
+export function lumpsum(input: EngineInput): CalculationResult {
   const defaults = getDefaultRates();
-  const principal = params.initialLumpsum ?? 100000;
-  const tenureMonths = params.tenureMonths ?? 60;
-  const asOf = params.asOfDate ?? defaults.asOf;
+  const rule = getInstrumentRule("lumpsum");
+  const taxRules = getTaxRules(input.asOfDate);
 
-  const series: MonthlyDataPoint[] = [];
-  for (let m = 1; m <= tenureMonths; m++) {
-    series.push({
-      month: m,
-      invested: principal,
-      headlineValue: principal,
-      postTaxValue: principal,
-      realValue: principal,
-    });
-  }
+  const annualRate = input.annualRate ?? defaults.rates.lumpsum;
+  const expenseRatio = input.expenseRatio ?? defaults.expenseRatioDefaults.direct;
+  const tenureMonths = Math.max(1, input.tenureMonths);
 
-  const summary: CalculationSummary = {
-    totalInvested: principal,
-    headlineValue: principal,
-    postTaxValue: principal,
-    realValue: principal,
-    headlineGain: 0,
-    postTaxGain: 0,
-    realGain: 0,
-    totalTaxDeducted: 0,
-    inflationLoss: 0,
-    effectiveCagr: params.annualRate ?? defaults.rates.lumpsum,
-    realCagr: 0,
+  const schedule = buildDepositSchedule({
+    initialLumpsum: input.initialLumpsum ?? 100000,
+    monthlyDeposit: 0,
     tenureMonths,
-  };
+  });
 
-  return {
-    series,
-    summary,
-    asOf,
+  return runEquityModel({
     instrumentId: "lumpsum",
-    notes: [
-      rule?.lockInText ?? "Market-linked lumpsum investment.",
-      "LTCG taxed at 12.5% above ₹1.25 Lakh per financial year.",
-    ],
-  };
+    label: rule?.label ?? "Equity Lumpsum",
+    asOf: input.asOfDate ?? defaults.asOf,
+    deposits: schedule.deposits,
+    annualRatePct: annualRate,
+    expenseRatioPct: expenseRatio,
+    taxRules,
+    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    applyTax: true,
+    generateScenarioBands: true,
+    scenarioSpread: defaults.equityScenarioSpread,
+  });
 }

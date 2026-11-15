@@ -1,74 +1,74 @@
 {
-  "instruments": [
-    {
+  "instruments": {
+    "fd": {
       "id": "fd",
       "label": "Fixed Deposit (FD)",
-      "category": "fixed_income",
-      "compoundingFrequency": "quarterly",
-      "taxTreatment": "slab_rate",
+      "shortLabel": "FD",
+      "model": "bank",
+      "creditEveryMonths": 3,
+      "taxRule": "slab",
       "annualDepositCap": null,
-      "minimumTenureMonths": 1,
-      "maximumTenureMonths": 120,
       "lockInMonths": 0,
-      "lockInText": "7 days to 10 years; penalty applies on premature withdrawal. 5-year Tax Saving FD has mandatory 5-year lock-in.",
+      "lockInText": "No lock-in for standard FD (penalty on premature withdrawal); 5-year lock-in for Tax-Saving FD under Section 80C.",
       "riskLevel": "very_low",
-      "guaranteedByGovt": false
+      "badge": "Quarterly Comp.",
+      "color": "#2563EB"
     },
-    {
+    "rd": {
       "id": "rd",
       "label": "Recurring Deposit (RD)",
-      "category": "fixed_income",
-      "compoundingFrequency": "quarterly",
-      "taxTreatment": "slab_rate",
+      "shortLabel": "RD",
+      "model": "bank",
+      "creditEveryMonths": 3,
+      "taxRule": "slab",
       "annualDepositCap": null,
-      "minimumTenureMonths": 6,
-      "maximumTenureMonths": 120,
-      "lockInMonths": 0,
+      "lockInMonths": 6,
       "lockInText": "6 months to 10 years; quarterly compounding per Indian banking convention.",
       "riskLevel": "very_low",
-      "guaranteedByGovt": false
+      "badge": "Quarterly Comp.",
+      "color": "#0D9488"
     },
-    {
+    "sip": {
       "id": "sip",
       "label": "Mutual Fund SIP",
-      "category": "equity",
-      "compoundingFrequency": "monthly",
-      "taxTreatment": "equity_capital_gains",
+      "shortLabel": "SIP",
+      "model": "equity",
+      "creditEveryMonths": 1,
+      "taxRule": "equity_capital_gains",
       "annualDepositCap": null,
-      "minimumTenureMonths": 1,
-      "maximumTenureMonths": null,
       "lockInMonths": 0,
-      "lockInText": "No lock-in for open-ended equity funds (3 years for ELSS tax-saving funds).",
+      "lockInText": "No lock-in for open-ended funds (3 years for ELSS tax-saving funds).",
       "riskLevel": "high",
-      "guaranteedByGovt": false
+      "badge": "Market-linked",
+      "color": "#16A34A"
     },
-    {
+    "lumpsum": {
       "id": "lumpsum",
       "label": "Equity Lumpsum",
-      "category": "equity",
-      "compoundingFrequency": "monthly",
-      "taxTreatment": "equity_capital_gains",
+      "shortLabel": "Lumpsum",
+      "model": "equity",
+      "creditEveryMonths": 1,
+      "taxRule": "equity_capital_gains",
       "annualDepositCap": null,
-      "minimumTenureMonths": 1,
-      "maximumTenureMonths": null,
       "lockInMonths": 0,
-      "lockInText": "No lock-in for open-ended funds; capital gains tax applies upon redemption.",
+      "lockInText": "No lock-in for open-ended funds; capital gains tax upon redemption.",
       "riskLevel": "high",
-      "guaranteedByGovt": false
+      "badge": "Market-linked",
+      "color": "#4F46E5"
     },
-    {
+    "ppf": {
       "id": "ppf",
       "label": "Public Provident Fund (PPF)",
-      "category": "government",
-      "compoundingFrequency": "yearly",
-      "taxTreatment": "exempt",
+      "shortLabel": "PPF",
+      "model": "bank",
+      "creditEveryMonths": 12,
+      "taxRule": "exempt",
       "annualDepositCap": 150000,
-      "minimumTenureMonths": 180,
-      "maximumTenureMonths": null,
       "lockInMonths": 180,
-      "lockInText": "15-year statutory lock-in. Partial withdrawals permissible from 7th financial year onwards; annual deposit capped at ₹1,50,000.",
+      "lockInText": "15-year statutory lock-in (partial withdrawals allowed from Year 7 onwards; ₹1,50,000 annual deposit ceiling).",
       "riskLevel": "very_low",
-      "guaranteedByGovt": true
+      "badge": "100% Tax Free EEE",
+      "color": "#7C3AED"
     }
-  ]
+  }
 }

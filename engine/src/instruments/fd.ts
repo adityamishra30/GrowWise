@@ -1,57 +1,48 @@
-import type { CashFlowParams } from "../types/cashflow.js";
-import type { CalculationResult, MonthlyDataPoint, CalculationSummary } from "../types/series.js";
-import { getInstrumentRule, getDefaultRates } from "../config/rules.js";
+import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
+import { runBankModel } from "../core/bank-model.js";
+import { buildDepositSchedule } from "../core/step-up.js";
+import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
- * Fixed Deposit (FD) investment calculator stub.
- * Computes quarterly compounding interest with annual tax deduction at investor slab rate.
- *
- * @param params Investment parameters (lumpsum amount, tenure, slab, etc.)
- * @returns Month-by-month projection series and summary
+ * Fixed Deposit (FD) Calculator
+ * Quarterly compounding with annual tax deduction on accrued interest.
+ * Supports cumulative growth and period payout modes (monthly / quarterly).
  */
-export function calculateFD(params: CashFlowParams): CalculationResult {
-  // TODO (Phase 1): Implement full quarterly compounding FD trajectory with TDS and annual slab tax
-  const rule = getInstrumentRule("fd");
+export function fd(input: EngineInput): CalculationResult {
   const defaults = getDefaultRates();
-  const principal = params.initialLumpsum ?? 100000;
-  const rate = params.annualRate ?? defaults.rates.fd;
-  const tenureMonths = params.tenureMonths ?? 12;
-  const asOf = params.asOfDate ?? defaults.asOf;
+  const rule = getInstrumentRule("fd");
+  const taxRules = getTaxRules(input.asOfDate);
 
-  const series: MonthlyDataPoint[] = [];
-  for (let m = 1; m <= tenureMonths; m++) {
-    series.push({
-      month: m,
-      invested: principal,
-      headlineValue: principal,
-      postTaxValue: principal,
-      realValue: principal,
-    });
-  }
+  const baseRate = input.annualRate ?? defaults.rates.fd;
+  const seniorBonus = input.isSeniorCitizen ? defaults.seniorBonus : 0;
+  const effectiveAnnualRate = baseRate + seniorBonus;
 
-  const summary: CalculationSummary = {
-    totalInvested: principal,
-    headlineValue: principal,
-    postTaxValue: principal,
-    realValue: principal,
-    headlineGain: 0,
-    postTaxGain: 0,
-    realGain: 0,
-    totalTaxDeducted: 0,
-    inflationLoss: 0,
-    effectiveCagr: rate,
-    realCagr: 0,
+  const tenureMonths = Math.max(1, input.tenureMonths);
+  const lumpsumAmount = input.initialLumpsum ?? 100000;
+
+  // FD is traditionally a single lumpsum deposit at month 0.
+  // If recurring monthlyDeposit is also provided (e.g. In unified comparison mode),
+  // Every deposit is booked as its own sub-FD.
+  const schedule = buildDepositSchedule({
+    initialLumpsum: lumpsumAmount,
+    monthlyDeposit: input.monthlyDeposit ?? 0,
     tenureMonths,
-  };
+    stepUpPercentage: input.stepUpPercentage ?? 0,
+  });
 
-  return {
-    series,
-    summary,
-    asOf,
+  return runBankModel({
     instrumentId: "fd",
-    notes: [
-      rule?.lockInText ?? "Quarterly compounding per Indian bank guidelines.",
-      "Interest is taxable at your applicable income tax slab rate.",
-    ],
-  };
+    label: rule?.label ?? "Fixed Deposit (FD)",
+    asOf: input.asOfDate ?? defaults.asOf,
+    deposits: schedule.deposits,
+    annualRatePct: effectiveAnnualRate,
+    creditEveryMonths: rule?.creditEveryMonths ?? 3,
+    isTaxExempt: false,
+    taxRules,
+    investorSlabRate: input.investorTaxSlabRate ?? 0.3,
+    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    rejectedDeposits: schedule.rejectedDeposits,
+    warnings: [],
+    payoutMode: input.payoutMode ?? "cumulative",
+  });
 }

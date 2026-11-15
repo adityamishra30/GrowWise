@@ -24,3 +24,4 @@ class HealthCheckTest(TestCase):
     def test_accounts_placeholder(self):
         response = self.client.get('/api/accounts/profile/')
         self.assertEqual(response.status_code, 200)
+

@@ -15,6 +15,7 @@
     "build": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "golden": "python scripts/golden.py",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/ test/"
   },

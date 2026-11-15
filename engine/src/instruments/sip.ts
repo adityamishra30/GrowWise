@@ -1,58 +1,39 @@
-import type { CashFlowParams } from "../types/cashflow.js";
-import type { CalculationResult, MonthlyDataPoint, CalculationSummary } from "../types/series.js";
-import { getInstrumentRule, getDefaultRates } from "../config/rules.js";
+import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
+import { runEquityModel } from "../core/equity-model.js";
+import { buildDepositSchedule } from "../core/step-up.js";
+import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
- * Mutual Fund Systematic Investment Plan (SIP) calculator stub.
- * Compounding monthly with optional step-up and equity LTCG/STCG tax upon redemption.
- *
- * @param params Investment parameters (monthly deposit, step-up %, tenure, etc.)
- * @returns Month-by-month projection series and summary
+ * Systematic Investment Plan (SIP) Calculator
+ * Compounding monthly with expense ratio deductions, optional step-up, and Section 112A capital gains tax upon redemption.
  */
-export function calculateSIP(params: CashFlowParams): CalculationResult {
-  // TODO (Phase 1): Implement full monthly SIP compounded growth with step-up & LTCG exemption
-  const rule = getInstrumentRule("sip");
+export function sip(input: EngineInput): CalculationResult {
   const defaults = getDefaultRates();
-  const monthlyDeposit = params.monthlyDeposit ?? 5000;
-  const tenureMonths = params.tenureMonths ?? 36;
-  const asOf = params.asOfDate ?? defaults.asOf;
-  const totalInvested = monthlyDeposit * tenureMonths;
+  const rule = getInstrumentRule("sip");
+  const taxRules = getTaxRules(input.asOfDate);
 
-  const series: MonthlyDataPoint[] = [];
-  for (let m = 1; m <= tenureMonths; m++) {
-    const investedSoFar = monthlyDeposit * m;
-    series.push({
-      month: m,
-      invested: investedSoFar,
-      headlineValue: investedSoFar,
-      postTaxValue: investedSoFar,
-      realValue: investedSoFar,
-    });
-  }
+  const annualRate = input.annualRate ?? defaults.rates.sip;
+  const expenseRatio = input.expenseRatio ?? defaults.expenseRatioDefaults.direct;
+  const tenureMonths = Math.max(1, input.tenureMonths);
 
-  const summary: CalculationSummary = {
-    totalInvested,
-    headlineValue: totalInvested,
-    postTaxValue: totalInvested,
-    realValue: totalInvested,
-    headlineGain: 0,
-    postTaxGain: 0,
-    realGain: 0,
-    totalTaxDeducted: 0,
-    inflationLoss: 0,
-    effectiveCagr: params.annualRate ?? defaults.rates.sip,
-    realCagr: 0,
+  const schedule = buildDepositSchedule({
+    initialLumpsum: input.initialLumpsum ?? 0,
+    monthlyDeposit: input.monthlyDeposit ?? 10000,
     tenureMonths,
-  };
+    stepUpPercentage: input.stepUpPercentage ?? 0,
+  });
 
-  return {
-    series,
-    summary,
-    asOf,
+  return runEquityModel({
     instrumentId: "sip",
-    notes: [
-      rule?.lockInText ?? "Market-linked returns compounded monthly.",
-      "Equity LTCG taxed at 12.5% above ₹1.25L exemption; STCG at 20% + 4% cess.",
-    ],
-  };
+    label: rule?.label ?? "Mutual Fund SIP",
+    asOf: input.asOfDate ?? defaults.asOf,
+    deposits: schedule.deposits,
+    annualRatePct: annualRate,
+    expenseRatioPct: expenseRatio,
+    taxRules,
+    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    applyTax: true,
+    generateScenarioBands: true,
+    scenarioSpread: defaults.equityScenarioSpread,
+  });
 }

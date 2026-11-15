@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface":"#0d1c2e","on-primary":"#ffffff","tertiary-container":"#381a00","surface-dim":"#ccdbf3","surface-container-lowest":"#ffffff","secondary-container":"#82f5c1","primary-fixed":"#e3dfff","surface-variant":"#d5e3fc","surface-container":"#e6eeff","outline":"#787680","primary-fixed-dim":"#c4c1fb","secondary-fixed-dim":"#68dba9","inverse-surface":"#233144","surface":"#f8f9ff","on-secondary-fixed":"#002114","error":"#ba1a1a","error-container":"#ffdad6","on-primary-fixed":"#181445","on-tertiary-fixed-variant":"#6e3900","primary":"#070235","tertiary":"#170700","background":"#f8f9ff","tertiary-fixed-dim":"#ffb77d","on-tertiary":"#ffffff","inverse-on-surface":"#eaf1ff","on-surface-variant":"#47464f","on-secondary-container":"#00714e","primary-container":"#1e1b4b","on-tertiary-fixed":"#2f1500","secondary-fixed":"#85f8c4","surface-tint":"#5b598c","outline-variant":"#c8c5d0","tertiary-fixed":"#ffdcc3","inverse-primary":"#c4c1fb","surface-container-low":"#eff4ff","on-error-container":"#93000a","on-error":"#ffffff","on-primary-container":"#8683ba","on-secondary-fixed-variant":"#005137","surface-container-highest":"#d5e3fc","on-background":"#0d1c2e","on-primary-fixed-variant":"#444173","on-tertiary-container":"#cf7100","on-secondary":"#ffffff","surface-container-high":"#dce9ff","surface-bright":"#f8f9ff","secondary":"#006c4a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-mobile":"1rem","space-md":"1rem","margin-mobile":"1rem","space-xs":"0.25rem","gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","space-2xl":"3rem","margin":"2rem","space-sm":"0.5rem"},fontFamily:{"numeric-lg":["Inter"],"headline-xl":["Inter"],"numeric-md":["Inter"],"display-lg":["Inter"],"body-sm":["Inter"],"label-lg":["Inter"],"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-lg":["Inter"],"headline-xl-mobile":["Inter"],"display-lg-mobile":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"]},fontSize:{"numeric-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"numeric-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group" data-path="compare" href="#"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8"></path><path d="M14 8h7v7"></path></svg></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">GrowWise</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">India Fintech</span></div></a><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary font-label-lg rounded-lg shadow-sm"><div class="relative group"><button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span>Calculators</span><span class="material-symbols-outlined text-[18px]">expand_more</span></button></div><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary text-on-primary font-label-lg rounded-lg shadow-sm" data-path="compare" href="#">Compare</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="live-rates" href="#">Live Rates</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="ai-advisor" href="#">AI Advisor</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="learn" href="#">Learn</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low rounded-lg p-space-xs border border-outline-variant/20"><button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-primary shadow-xs font-semibold" type="button">EN</button><button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface font-semibold" type="button">हि</button></div><button aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><a class="hidden sm:inline-flex items-center justify-center px-space-lg py-2 rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high border border-outline-variant/50 transition-colors" data-path="login" href="#">Login</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="flex flex-col w-full text-slate-100 font-body-md antialiased" style="background-color: #0F172A; min-height: 100%;">
+<!-- Injected SVG Definitions & Chart Gradients -->
+<svg aria-hidden="true" class="hidden">
+<defs>
+<lineargradient id="sipGlowGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#34D399" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#34D399" stop-opacity="0.0"></stop>
+</lineargradient>
+<filter height="140%" id="glowSip" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="0" flood-color="#34D399" flood-opacity="0.6" stddeviation="4"></fedropshadow>
+</filter>
+<filter height="140%" id="glowFdBt" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="0" flood-color="#38BDF8" flood-opacity="0.6" stddeviation="3"></fedropshadow>
+</filter>
+</defs>
+</svg>
+<!-- Interactive Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-2xl bg-slate-900 border border-slate-700 text-slate-100" id="growwise-toast">
+<span class="material-symbols-outlined text-[#34D399] text-[22px]">check_circle</span>
+<span class="font-body-md text-sm font-medium" id="toast-message">Scenario saved to your GrowWise account.</span>
+</div>
+<div class="max-w-[1400px] w-full mx-auto px-6 py-6 flex flex-col gap-6">
+<!-- Top Alert / Stale Rate Banner -->
+<div class="w-full flex items-center justify-between px-4 py-2.5 rounded-lg border text-xs font-body-md" style="background-color: rgba(120, 53, 15, 0.35); border-color: rgba(245, 158, 11, 0.45); color: #FDE68A;">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#F59E0B]">info</span>
+<span>Rates last updated 3 days ago (<strong class="font-semibold text-white">10 Nov 2026</strong>). Small savings and bank rate revisions may occur quarterly.</span>
+</div>
+<button class="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-100 underline underline-offset-2 transition-colors" onclick="triggerToast('Verified with RBI & Ministry of Finance database (Live)')" type="button">
+<span class="material-symbols-outlined text-[14px]">refresh</span> Verify before investing
+      </button>
+</div>
+<!-- Header Section with Meta & Actions -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-800">
+<div class="space-y-1.5">
+<div class="flex items-center gap-3">
+<h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#F8FAFC]">Master Investment Comparator</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">
+<span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+            Rates as of 13 Nov 2026
+          </span>
+</div>
+<p class="text-sm text-[#94A3B8] max-w-3xl leading-relaxed">
+          Simulate <strong class="text-slate-200">FD, RD, SIP, and PPF</strong> side-by-side to uncover your <span class="text-emerald-400 font-semibold">REAL wealth</span> after the hidden bites of Tax (Direct TDS & Slab) and Inflation.
+        </p>
+</div>
+<div class="flex items-center gap-2.5 self-start md:self-auto shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E293B] hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold shadow-sm transition-all" onclick="triggerToast('Scenario saved to your GrowWise vault.')" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Save scenario</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E293B] hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold shadow-sm transition-all" onclick="triggerToast('Comparison link copied to clipboard!')" type="button">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share link</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E1B4B] hover:bg-indigo-900 text-indigo-100 border border-indigo-700/60 text-xs font-semibold shadow-sm transition-all" onclick="triggerToast('Generating institutional audit PDF...')" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</header>
+<!-- MAIN COMPARISON GRID: 4 COLUMNS LEFT / 8 COLUMNS RIGHT -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: Projection Controls & Tax Slabs (4 cols) -->
+<aside class="lg:col-span-4 sticky top-20 flex flex-col gap-5 z-20">
+<!-- Parameter Card -->
+<div class="rounded-xl p-5 border border-[#334155] shadow-xl space-y-5" style="background-color: #1E293B;">
+<div class="flex items-center justify-between pb-3 border-b border-slate-800">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-400 text-[20px]">tune</span>
+<span class="text-sm font-bold tracking-wide uppercase text-slate-200">Projection Parameters</span>
+</div>
+<button class="text-xs font-medium text-slate-400 hover:text-emerald-400 transition-colors inline-flex items-center gap-1" onclick="resetControls()" type="button">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span> Reset
+            </button>
+</div>
+<!-- Lumpsum Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-xs">
+<label class="text-slate-300 font-medium" for="lumpsum-input">Initial Lumpsum</label>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2.5 py-1">
+<span class="text-slate-400 font-mono mr-1">₹</span>
+<input class="w-24 bg-transparent text-right font-mono font-semibold text-white focus:outline-none text-xs tabular-nums" id="lumpsum-input" type="text" value="2,00,000"/>
+</div>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#34D399]" id="lumpsum-slider" max="2000000" min="0" step="25000" type="range" value="200000"/>
+<div class="flex gap-1.5 flex-wrap pt-0.5">
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setLumpsum(50000)" type="button">₹50K</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setLumpsum(100000)" type="button">₹1L</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950 text-[#34D399] border border-emerald-500/50 font-semibold" onclick="setLumpsum(200000)" type="button">₹2L</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setLumpsum(500000)" type="button">₹5L</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setLumpsum(1000000)" type="button">₹10L</button>
+</div>
+</div>
+<!-- Monthly SIP/RD Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-xs">
+<label class="text-slate-300 font-medium" for="monthly-input">Monthly Investment</label>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2.5 py-1">
+<span class="text-slate-400 font-mono mr-1">₹</span>
+<input class="w-20 bg-transparent text-right font-mono font-semibold text-white focus:outline-none text-xs tabular-nums" id="monthly-input" type="text" value="10,000"/>
+</div>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#34D399]" id="monthly-slider" max="100000" min="1000" step="1000" type="range" value="10000"/>
+<div class="flex gap-1.5 flex-wrap pt-0.5">
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setMonthly(2500)" type="button">₹2.5K</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setMonthly(5000)" type="button">₹5K</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-950 text-[#34D399] border border-emerald-500/50 font-semibold" onclick="setMonthly(10000)" type="button">₹10K</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setMonthly(25000)" type="button">₹25K</button>
+<button class="chip-btn px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" onclick="setMonthly(50000)" type="button">₹50K</button>
+</div>
+</div>
+<!-- Dual Sliders: Horizon & Step-up -->
+<div class="grid grid-cols-2 gap-4 pt-1">
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-300 font-medium">Horizon</span>
+<span class="font-mono text-emerald-400 font-bold" id="horizon-val">10 Years</span>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#34D399]" id="horizon-slider" max="30" min="1" type="range" value="10"/>
+<div class="flex justify-between text-[10px] text-slate-500">
+<span>1Y</span>
+<span>15Y</span>
+<span>30Y</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-300 font-medium">Yearly Step-up</span>
+<span class="font-mono text-emerald-400 font-bold" id="stepup-val">10%</span>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#34D399]" id="stepup-slider" max="25" min="0" step="1" type="range" value="10"/>
+<div class="text-[10px] text-slate-500 truncate" title="Applies to all monthly allocations">Compounded annually</div>
+</div>
+</div>
+<!-- Instrument Selector Tiles -->
+<div class="pt-2 border-t border-slate-800 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-300">Selected Instruments</span>
+<span class="text-[11px] text-slate-400">4 of 4 active</span>
+</div>
+<!-- Equity SIP Tile -->
+<div class="p-3 rounded-lg border flex items-center justify-between gap-2.5 transition-all" style="background-color: #161F30; border-color: rgba(52, 211, 153, 0.4);">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded text-[#34D399] bg-slate-900 border-slate-700 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#34D399]" id="inst-sip" type="checkbox"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"></span>
+<label class="text-xs font-bold text-white cursor-pointer" for="inst-sip">Equity SIP</label>
+</div>
+<p class="text-[10px] text-slate-400 truncate">Editable baseline assumption</p>
+</div>
+</div>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2 py-0.5">
+<input class="w-12 bg-transparent text-right font-mono font-semibold text-[#34D399] text-xs focus:outline-none" type="text" value="12.0%"/>
+</div>
+</div>
+<!-- PPF Tile -->
+<div class="p-3 rounded-lg border flex flex-col gap-1.5 transition-all" style="background-color: #161F30; border-color: rgba(192, 132, 252, 0.4);">
+<div class="flex items-center justify-between gap-2.5">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded bg-slate-900 border-slate-700 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#C084FC]" id="inst-ppf" type="checkbox"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#C084FC]"></span>
+<label class="text-xs font-bold text-white cursor-pointer" for="inst-ppf">Public Prov. Fund (PPF)</label>
+</div>
+<p class="text-[10px] text-slate-400">Govt notified quarterly rate</p>
+</div>
+</div>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2 py-0.5">
+<input class="w-12 bg-transparent text-right font-mono font-semibold text-[#C084FC] text-xs focus:outline-none" type="text" value="7.1%"/>
+</div>
+</div>
+<div class="flex items-start gap-1.5 text-[10px] text-amber-300/90 pl-6 leading-tight">
+<span class="material-symbols-outlined text-[13px] shrink-0 text-amber-400 mt-0.5">warning</span>
+<span>Max ₹1.5L/year deposit statutory limit · 15Y initial lock-in</span>
+</div>
+</div>
+<!-- Bank FD Tile -->
+<div class="p-3 rounded-lg border flex items-center justify-between gap-2.5 transition-all" style="background-color: #161F30; border-color: rgba(56, 189, 248, 0.4);">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded bg-slate-900 border-slate-700 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#38BDF8]" id="inst-fd" type="checkbox"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+<label class="text-xs font-bold text-white cursor-pointer" for="inst-fd">Bank Fixed Deposit</label>
+</div>
+<p class="text-[10px] text-slate-400 truncate">Top 5 Scheduled Comm. Banks avg</p>
+</div>
+</div>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2 py-0.5">
+<input class="w-12 bg-transparent text-right font-mono font-semibold text-[#38BDF8] text-xs focus:outline-none" type="text" value="7.1%"/>
+</div>
+</div>
+<!-- Bank RD Tile -->
+<div class="p-3 rounded-lg border flex items-center justify-between gap-2.5 transition-all" style="background-color: #161F30; border-color: rgba(45, 212, 191, 0.4);">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded bg-slate-900 border-slate-700 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#2DD4BF]" id="inst-rd" type="checkbox"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2DD4BF]"></span>
+<label class="text-xs font-bold text-white cursor-pointer" for="inst-rd">Recurring Deposit (RD)</label>
+</div>
+<p class="text-[10px] text-slate-400 truncate">Monthly cumulative compounding</p>
+</div>
+</div>
+<div class="flex items-center bg-[#0F172A] border border-slate-700 rounded px-2 py-0.5">
+<input class="w-12 bg-transparent text-right font-mono font-semibold text-[#2DD4BF] text-xs focus:outline-none" type="text" value="6.8%"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Reality Check Card: Tax Slab & Inflation -->
+<div class="rounded-xl p-5 border border-[#334155] shadow-xl space-y-4" style="background-color: #1E293B;">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold tracking-wide uppercase text-slate-200 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#F87171] text-[18px]">balance</span>
+              Reality Check (Tax & Inflation)
+            </span>
+<span class="text-[11px] text-slate-400">AY 2026-27</span>
+</div>
+<!-- Tax Slab Selector -->
+<div class="space-y-1.5">
+<label class="text-xs text-slate-300 font-medium flex items-center justify-between" for="tax-slab-select">
+<span>Your Marginal Tax Slab</span>
+<span class="text-[10px] text-amber-400 cursor-help" title="Direct income tax applies to FD/RD interest as per Sec 194A TDS rules.">TDS Sec 194A ⓘ</span>
+</label>
+<div class="relative">
+<select class="w-full bg-[#0F172A] border border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-indigo-500 appearance-none pr-8" id="tax-slab-select">
+<option value="0">0% Slab (Zero tax)</option>
+<option value="5.2">5% Slab + 4% Cess (5.2%)</option>
+<option value="10.4">10% Slab + 4% Cess (10.4%)</option>
+<option value="15.6">15% Slab + 4% Cess (15.6%)</option>
+<option value="20.8">20% Slab + 4% Cess (20.8%)</option>
+<option value="26.0">25% Slab + 4% Cess (26.0%)</option>
+<option selected="" value="31.2">30% Slab + 4% Cess (31.2%)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-slate-400 pointer-events-none text-[18px]">unfold_more</span>
+</div>
+<p class="text-[10px] text-slate-400 leading-snug">
+              Applies to FD/RD interest as income. Equity SIP taxed at 12.5% LTCG after ₹1.25L exempt profit. PPF is 100% EEE tax-free.
+            </p>
+</div>
+<!-- Inflation Rate -->
+<div class="space-y-1.5 pt-2 border-t border-slate-800">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-300 font-medium">Expected Inflation (CPI)</span>
+<span class="font-mono text-amber-400 font-bold" id="inflation-val">6.0%</span>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#F59E0B]" id="inflation-slider" max="10" min="2" step="0.5" type="range" value="6.0"/>
+<div class="flex justify-between text-[10px] text-slate-500">
+<span>2% (Low)</span>
+<span>6% (Historical RBI target)</span>
+<span>10% (High)</span>
+</div>
+</div>
+<!-- Senior Citizen Toggle -->
+<div class="flex items-center justify-between pt-2 border-t border-slate-800">
+<div>
+<span class="text-xs font-semibold text-slate-200">Senior Citizen (60+ yrs)</span>
+<p class="text-[10px] text-slate-400">+0.50% preferential rate on FD/RD</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="senior-citizen-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+</label>
+</div>
+</div>
+</aside>
+<!-- RIGHT COLUMN: Chart, Verdict, Modular Cards, Scorecard Table (8 cols) -->
+<main class="lg:col-span-8 flex flex-col gap-6">
+<!-- Sticky Results Summary Strip -->
+<div class="sticky top-20 z-10 p-3.5 rounded-xl border border-emerald-500/40 shadow-xl flex items-center justify-between gap-3 text-xs" style="background-color: #132427;">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-[#34D399] flex items-center justify-center text-base">🏆</span>
+<div>
+<div class="font-bold text-white flex items-center gap-2">
+<span>Top Real Wealth: <span class="text-[#34D399] font-mono text-sm">Equity SIP (₹14.65 L</span> in today's money)</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-[#34D399] font-semibold border border-emerald-500/30">+44% vs FD</span>
+</div>
+<p class="text-slate-300 text-[11px]">
+                Beats Bank FD by <strong class="text-emerald-300 font-mono">+₹4,49,000</strong> net of 31.2% tax deduction and 6.0% compounded inflation drag over 10 years.
+              </p>
+</div>
+</div>
+<button class="hidden sm:inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors shrink-0" onclick="triggerToast('Comparison view refreshed')" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</button>
+</div>
+<!-- Growth Race Chart Card -->
+<div class="rounded-xl p-5 border border-[#334155] shadow-xl space-y-4" style="background-color: #1E293B;">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="text-base font-bold text-white tracking-tight flex items-center gap-2">
+<span>10-Year Wealth Trajectory</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-normal">Dual-axis adjusted</span>
+</h2>
+<p class="text-xs text-slate-400">Interactive comparison across all selected instruments</p>
+</div>
+<!-- Segmented Control: Headline vs After-tax vs Real -->
+<div class="inline-flex p-1 rounded-lg bg-[#0F172A] border border-slate-700/80 text-xs">
+<button class="chart-tab px-3 py-1 rounded font-medium text-slate-400 hover:text-slate-200 transition-all" onclick="switchChartMode('headline')" type="button">Headline</button>
+<button class="chart-tab px-3 py-1 rounded font-medium text-slate-400 hover:text-slate-200 transition-all" onclick="switchChartMode('aftertax')" type="button">After Tax</button>
+<button class="chart-tab px-3 py-1 rounded font-semibold bg-[#1E293B] text-white shadow-sm border border-slate-600 transition-all" onclick="switchChartMode('real')" type="button">Real (Today's Money)</button>
+</div>
+</div>
+<!-- SVG Visual Chart Container with Crosshair & Tooltip -->
+<div class="relative w-full h-[340px] rounded-lg overflow-hidden border border-slate-800" style="background-color: #0F172A;">
+<svg class="w-full h-full select-none" preserveaspectratio="none" viewbox="0 0 760 300">
+<!-- Subtle Horizontal Grid Lines -->
+<g class="stroke-slate-800/80" stroke-dasharray="3,3" stroke-width="1">
+<line x1="50" x2="730" y1="30" y2="30"></line>
+<line x1="50" x2="730" y1="75" y2="75"></line>
+<line x1="50" x2="730" y1="120" y2="120"></line>
+<line x1="50" x2="730" y1="165" y2="165"></line>
+<line x1="50" x2="730" y1="210" y2="210"></line>
+<line x1="50" x2="730" y1="255" y2="255"></line>
+</g>
+<!-- Y-Axis Labels (Tabular Numerals) -->
+<g class="fill-slate-500 font-mono text-[10px]" text-anchor="end">
+<text x="42" y="34">₹30L</text>
+<text x="42" y="79">₹25L</text>
+<text x="42" y="124">₹20L</text>
+<text x="42" y="169">₹15L</text>
+<text x="42" y="214">₹10L</text>
+<text x="42" y="259">₹5L</text>
+</g>
+<!-- X-Axis Labels -->
+<g class="fill-slate-500 font-mono text-[10px]" text-anchor="middle">
+<text x="118" y="280">Yr 1</text>
+<text x="186" y="280">Yr 2</text>
+<text x="254" y="280">Yr 3</text>
+<text x="322" y="280">Yr 4</text>
+<text x="390" y="280">Yr 5</text>
+<text x="458" y="280">Yr 6</text>
+<text x="526" y="280">Yr 7</text>
+<text x="594" y="280">Yr 8</text>
+<text x="662" y="280">Yr 9</text>
+<text x="720" y="280">Yr 10</text>
+</g>
+<!-- SIP Volatility / Confidence Band (Conservative 10% to Optimistic 15%) -->
+<path d="M 50 250 L 118 238 L 186 215 L 254 190 L 322 165 L 390 140 L 458 115 L 526 88 L 594 62 L 662 40 L 720 25 L 720 100 L 662 115 L 594 135 L 526 155 L 458 178 L 390 200 L 322 220 L 254 235 L 186 245 L 118 250 Z" fill="url(#sipGlowGrad)" opacity="0.75"></path>
+<!-- Baseline: Total Invested Principal Line (Dotted Slate) -->
+<path d="M 50 255 L 118 245 L 186 235 L 254 225 L 322 215 L 390 205 L 458 195 L 526 185 L 594 175 L 662 165 L 720 155" fill="none" stroke="#64748B" stroke-dasharray="4,4" stroke-width="1.8"></path>
+<!-- RD Line (Bright Teal dashed) -->
+<path d="M 50 255 C 150 248, 300 238, 500 215 C 600 203, 670 195, 720 190" fill="none" stroke="#2DD4BF" stroke-dasharray="5,4" stroke-width="2.2"></path>
+<!-- FD Line (Sky Blue solid) -->
+<path d="M 50 252 C 160 243, 300 230, 480 206 C 580 192, 650 186, 720 182" fill="none" stroke="#38BDF8" stroke-width="2.5"></path>
+<!-- PPF Line (Lavender dash-dot) -->
+<path d="M 50 254 C 150 240, 300 215, 480 180 C 580 160, 650 148, 720 138" fill="none" stroke="#C084FC" stroke-dasharray="8,3,2,3" stroke-width="2.4"></path>
+<!-- SIP Line (Vibrant Neon Emerald thick with subtle glow) -->
+<path d="M 50 250 C 160 230, 300 195, 450 145 C 550 110, 640 75, 720 54" fill="none" filter="url(#glowSip)" stroke="#34D399" stroke-width="3.5"></path>
+<!-- Active Crosshair Line at Year 7 (x = 526) -->
+<line stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1.5" x1="526" x2="526" y1="20" y2="265"></line>
+<!-- Crosshair intersection dots -->
+<circle cx="526" cy="115" fill="#34D399" r="4.5" stroke="#0F172A" stroke-width="2"></circle>
+<circle cx="526" cy="165" fill="#C084FC" r="4" stroke="#0F172A" stroke-width="2"></circle>
+<circle cx="526" cy="198" fill="#38BDF8" r="4" stroke="#0F172A" stroke-width="2"></circle>
+<circle cx="526" cy="209" fill="#2DD4BF" r="4" stroke="#0F172A" stroke-width="2"></circle>
+<!-- Year 10 Terminal Value Badges -->
+<g transform="translate(680, 45)">
+<rect fill="#064E3B" height="18" rx="4" stroke="#34D399" stroke-width="1" width="46" x="-4" y="-12"></rect>
+<text fill="#34D399" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle" x="19" y="1">₹14.65L</text>
+</g>
+<g transform="translate(680, 130)">
+<rect fill="#3B0764" height="18" rx="4" stroke="#C084FC" stroke-width="1" width="46" x="-4" y="-12"></rect>
+<text fill="#C084FC" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle" x="19" y="1">₹13.09L</text>
+</g>
+<g transform="translate(680, 175)">
+<rect fill="#0C4A6E" height="18" rx="4" stroke="#38BDF8" stroke-width="1" width="46" x="-4" y="-12"></rect>
+<text fill="#38BDF8" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle" x="19" y="1">₹10.16L</text>
+</g>
+</svg>
+<!-- Floating Tooltip Card (Anchored at Year 7) -->
+<div class="absolute left-[380px] top-6 p-3 rounded-lg bg-[#0B0F19] border border-slate-700 shadow-2xl text-[11px] w-52 pointer-events-none space-y-1.5 backdrop-blur-md">
+<div class="flex items-center justify-between border-b border-slate-800 pb-1 text-slate-300">
+<span class="font-bold text-white flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Year 7 Snapshot
+                </span>
+<span class="font-mono text-[10px] text-slate-400">Invested: ₹10.4L</span>
+</div>
+<div class="space-y-1 font-mono pt-0.5">
+<div class="flex justify-between items-center text-slate-200">
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-[#34D399]"></span> Equity SIP</span>
+<span class="font-bold text-[#34D399]">₹10.82 L</span>
+</div>
+<div class="flex justify-between items-center text-slate-300">
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-[#C084FC]"></span> PPF</span>
+<span class="text-[#C084FC]">₹9.65 L</span>
+</div>
+<div class="flex justify-between items-center text-slate-400">
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-[#38BDF8]"></span> Bank FD</span>
+<span class="text-[#38BDF8]">₹8.41 L</span>
+</div>
+<div class="flex justify-between items-center text-slate-400">
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-[#2DD4BF]"></span> Bank RD</span>
+<span class="text-[#2DD4BF]">₹8.12 L</span>
+</div>
+</div>
+<div class="pt-1 border-t border-slate-800/80 text-[10px] text-amber-300/80">
+                Inflation drag: -₹3.18L applied
+              </div>
+</div>
+</div>
+<!-- Legend Bar with interactive toggles -->
+<div class="flex flex-wrap items-center justify-between gap-3 text-xs pt-1">
+<div class="flex flex-wrap items-center gap-4">
+<span class="flex items-center gap-1.5 text-slate-200 font-medium">
+<span class="w-3.5 h-1 rounded-full bg-[#34D399]"></span> Equity SIP (12.0%)
+              </span>
+<span class="flex items-center gap-1.5 text-slate-300">
+<span class="w-3.5 h-1 rounded-full bg-[#C084FC]"></span> PPF (7.1% EEE)
+              </span>
+<span class="flex items-center gap-1.5 text-slate-300">
+<span class="w-3.5 h-1 rounded-full bg-[#38BDF8]"></span> Bank FD (7.1%)
+              </span>
+<span class="flex items-center gap-1.5 text-slate-300">
+<span class="w-3.5 h-1 rounded-full bg-[#2DD4BF]"></span> Bank RD (6.8%)
+              </span>
+<span class="flex items-center gap-1.5 text-slate-400">
+<span class="w-3.5 h-0.5 bg-slate-500 border-t border-dotted border-slate-300"></span> Total Invested (₹14.00L)
+              </span>
+</div>
+<span class="text-[11px] text-slate-500 italic">Hover crosshair active at Yr 7</span>
+</div>
+<!-- Mandatory SEBI Disclaimer -->
+<div class="p-2.5 rounded bg-amber-950/30 border border-amber-900/40 text-[11px] text-amber-300/90 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-amber-400 shrink-0">shield</span>
+<span><strong>SEBI Note:</strong> Mutual fund investments are subject to market risks. The 12.0% equity return is an illustrative mathematical assumption for goal modeling, not a guaranteed return.</span>
+</div>
+</div>
+<!-- Verdict Card: What this means -->
+<div class="rounded-xl p-5 border border-slate-700/60 shadow-lg space-y-3" style="background-color: #1E293B;">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-400 text-[20px]">lightbulb</span>
+<h3 class="text-sm font-bold text-white uppercase tracking-wider">What this means (Educational Guidance)</h3>
+</div>
+<div class="text-xs text-slate-300 leading-relaxed space-y-2">
+<p>
+              In today's actual purchasing power, <strong class="text-white">Equity SIP generates +₹4,49,000 more net wealth than a Bank Fixed Deposit</strong> in this 10-year projection. 
+              Because your tax slab is <strong class="text-amber-400">31.2%</strong> and annual inflation is set at <strong class="text-amber-400">6.0%</strong>, both Bank FD and RD yield a <span class="text-[#F87171] font-semibold">negative real return (−1.1% to −1.3%/yr)</span>. Your nominal interest gets eroded by tax deductions first, and inflation wipes out the remainder.
+            </p>
+<p class="text-slate-400 text-[11px]">
+<strong class="text-slate-300">Horizon Caveat:</strong> Equity is volatile over short horizons (<3 years) where capital drawdowns can occur. Bank FDs provide absolute capital certainty and liquidity, which equity cannot promise.
+            </p>
+</div>
+</div>
+<!-- 4 MODULAR INSTRUMENT CARDS (Grid 4 columns or 2x2) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- CARD 1: Equity SIP -->
+<div class="rounded-xl p-4 border border-emerald-500/30 flex flex-col justify-between gap-3 shadow-md relative overflow-hidden" style="background-color: #1E293B;">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-slate-800">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-[#34D399] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-white">Equity SIP</h4>
+<span class="text-[10px] text-slate-400">12.5% LTCG > ₹1.25L</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-red-950/60 text-red-300 border border-red-800/40">High Risk</span>
+</div>
+<!-- Real Hero Metric -->
+<div class="mt-3">
+<span class="text-[11px] text-slate-400">Real Value (Today's Money)</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-2xl font-bold font-mono text-white tracking-tight">₹14.65 L</span>
+<span class="text-xs font-semibold text-[#34D399] flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +₹65K (+4.8%/yr)
+                  </span>
+</div>
+</div>
+<!-- Mini Waterfall Visualization -->
+<div class="mt-3 p-2.5 rounded bg-[#0F172A] border border-slate-800 space-y-1.5 text-[10px] font-mono">
+<div class="text-slate-400 text-[10px] font-sans font-medium flex justify-between">
+<span>Decomposition Waterfall</span>
+<span class="text-emerald-400">Positive Net Delta</span>
+</div>
+<div class="w-full h-2 rounded bg-slate-800 flex overflow-hidden">
+<div class="h-full bg-slate-600" style="width: 48%;" title="Invested Principal"></div>
+<div class="h-full bg-emerald-500" style="width: 42%;" title="Gross Gain"></div>
+<div class="h-full bg-rose-500" style="width: 6%;" title="LTCG Tax"></div>
+<div class="h-full bg-amber-500" style="width: 34%;" title="Inflation Drag"></div>
+</div>
+<div class="flex justify-between text-slate-400 text-[9.5px]">
+<span>Inv: ₹14.0L</span>
+<span class="text-emerald-400">+₹12.2L Gross</span>
+<span class="text-rose-400">-₹1.7L Tax</span>
+</div>
+</div>
+</div>
+<!-- Card Footer Breakdown -->
+<div class="pt-2 border-t border-slate-800 flex justify-between items-center text-[10px] font-mono text-slate-400">
+<span>Invested: ₹14.00L</span>
+<span>Headline: <strong class="text-slate-200">₹26.24L</strong></span>
+<span>Post-tax: <strong class="text-slate-200">₹24.50L</strong></span>
+</div>
+</div>
+<!-- CARD 2: PPF -->
+<div class="rounded-xl p-4 border border-purple-500/30 flex flex-col justify-between gap-3 shadow-md relative overflow-hidden" style="background-color: #1E293B;">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-purple-500/5 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-slate-800">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-purple-500/20 text-[#C084FC] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-white">Govt PPF</h4>
+<span class="text-[10px] text-purple-300">EEE 100% Tax-Free</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">Zero Sovereign Risk</span>
+</div>
+<!-- Real Hero Metric -->
+<div class="mt-3">
+<span class="text-[11px] text-slate-400">Real Value (Today's Money)</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-2xl font-bold font-mono text-white tracking-tight">₹13.09 L</span>
+<span class="text-xs font-semibold text-slate-400 flex items-center">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> -0.1%/yr (Capital preserved)
+                  </span>
+</div>
+</div>
+<!-- Mini Waterfall Visualization -->
+<div class="mt-3 p-2.5 rounded bg-[#0F172A] border border-slate-800 space-y-1.5 text-[10px] font-mono">
+<div class="text-slate-400 text-[10px] font-sans font-medium flex justify-between">
+<span>Decomposition Waterfall</span>
+<span class="text-purple-400">Zero Tax Bite</span>
+</div>
+<div class="w-full h-2 rounded bg-slate-800 flex overflow-hidden">
+<div class="h-full bg-slate-600" style="width: 50%;"></div>
+<div class="h-full bg-purple-400" style="width: 35%;"></div>
+<div class="h-full bg-amber-500" style="width: 37%;"></div>
+</div>
+<div class="flex justify-between text-slate-400 text-[9.5px]">
+<span>Inv: ₹14.0L (Capped)</span>
+<span class="text-purple-300">+₹9.45L Gross</span>
+<span class="text-emerald-400">₹0 Tax</span>
+</div>
+</div>
+</div>
+<!-- Card Footer Breakdown -->
+<div class="pt-2 border-t border-slate-800 flex justify-between items-center text-[10px] font-mono text-slate-400">
+<span>Invested: ₹14.00L</span>
+<span>Headline: <strong class="text-slate-200">₹23.45L</strong></span>
+<span>Post-tax: <strong class="text-slate-200">₹23.45L</strong></span>
+</div>
+</div>
+<!-- CARD 3: Bank FD -->
+<div class="rounded-xl p-4 border border-sky-500/30 flex flex-col justify-between gap-3 shadow-md relative overflow-hidden" style="background-color: #1E293B;">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-slate-800">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-sky-500/20 text-[#38BDF8] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-white">Bank Fixed Deposit</h4>
+<span class="text-[10px] text-slate-400">Taxed at 31.2% Slab</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-950/60 text-rose-300 border border-rose-800/40">Purchasing Power Loss</span>
+</div>
+<!-- Real Hero Metric -->
+<div class="mt-3">
+<span class="text-[11px] text-slate-400">Real Value (Today's Money)</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-2xl font-bold font-mono text-white tracking-tight">₹10.16 L</span>
+<span class="text-xs font-semibold text-[#F87171] flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -₹3.84L (-1.12%/yr)
+                  </span>
+</div>
+</div>
+<!-- Mini Waterfall Visualization -->
+<div class="mt-3 p-2.5 rounded bg-[#0F172A] border border-slate-800 space-y-1.5 text-[10px] font-mono">
+<div class="text-slate-400 text-[10px] font-sans font-medium flex justify-between">
+<span>Decomposition Waterfall</span>
+<span class="text-rose-400">High Tax Friction</span>
+</div>
+<div class="w-full h-2 rounded bg-slate-800 flex overflow-hidden">
+<div class="h-full bg-slate-600" style="width: 50%;"></div>
+<div class="h-full bg-sky-400" style="width: 15%;"></div>
+<div class="h-full bg-rose-500" style="width: 9%;"></div>
+<div class="h-full bg-amber-500" style="width: 20%;"></div>
+</div>
+<div class="flex justify-between text-slate-400 text-[9.5px]">
+<span>Inv: ₹14.0L</span>
+<span class="text-sky-300">+₹4.2L Int</span>
+<span class="text-rose-400">-₹2.4L Tax</span>
+</div>
+</div>
+</div>
+<!-- Card Footer Breakdown -->
+<div class="pt-2 border-t border-slate-800 flex justify-between items-center text-[10px] font-mono text-slate-400">
+<span>Invested: ₹14.00L</span>
+<span>Headline: <strong class="text-slate-200">₹18.20L</strong></span>
+<span>Post-tax: <strong class="text-slate-200">₹15.80L</strong></span>
+</div>
+</div>
+<!-- CARD 4: Bank RD -->
+<div class="rounded-xl p-4 border border-teal-500/30 flex flex-col justify-between gap-3 shadow-md relative overflow-hidden" style="background-color: #1E293B;">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-slate-800">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-teal-500/20 text-[#2DD4BF] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-white">Bank Recurring Deposit</h4>
+<span class="text-[10px] text-slate-400">Taxed at 31.2% Slab</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-950/60 text-rose-300 border border-rose-800/40">Purchasing Power Loss</span>
+</div>
+<!-- Real Hero Metric -->
+<div class="mt-3">
+<span class="text-[11px] text-slate-400">Real Value (Today's Money)</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-2xl font-bold font-mono text-white tracking-tight">₹9.85 L</span>
+<span class="text-xs font-semibold text-[#F87171] flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -₹4.15L (-1.32%/yr)
+                  </span>
+</div>
+</div>
+<!-- Mini Waterfall Visualization -->
+<div class="mt-3 p-2.5 rounded bg-[#0F172A] border border-slate-800 space-y-1.5 text-[10px] font-mono">
+<div class="text-slate-400 text-[10px] font-sans font-medium flex justify-between">
+<span>Decomposition Waterfall</span>
+<span class="text-rose-400">Gradual compounding drag</span>
+</div>
+<div class="w-full h-2 rounded bg-slate-800 flex overflow-hidden">
+<div class="h-full bg-slate-600" style="width: 50%;"></div>
+<div class="h-full bg-teal-400" style="width: 13%;"></div>
+<div class="h-full bg-rose-500" style="width: 8%;"></div>
+<div class="h-full bg-amber-500" style="width: 21%;"></div>
+</div>
+<div class="flex justify-between text-slate-400 text-[9.5px]">
+<span>Inv: ₹14.0L</span>
+<span class="text-teal-300">+₹3.65L Int</span>
+<span class="text-rose-400">-₹2.1L Tax</span>
+</div>
+</div>
+</div>
+<!-- Card Footer Breakdown -->
+<div class="pt-2 border-t border-slate-800 flex justify-between items-center text-[10px] font-mono text-slate-400">
+<span>Invested: ₹14.00L</span>
+<span>Headline: <strong class="text-slate-200">₹17.65L</strong></span>
+<span>Post-tax: <strong class="text-slate-200">₹15.55L</strong></span>
+</div>
+</div>
+</div>
+<!-- Scorecard Comparison Table -->
+<div class="rounded-xl border border-[#334155] overflow-hidden shadow-xl" style="background-color: #1E293B;">
+<div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+<div>
+<h3 class="text-sm font-bold text-white">Full Dimensional Comparison Matrix</h3>
+<p class="text-xs text-slate-400">Institutional assessment of taxation, risk, and liquidity constraints</p>
+</div>
+<span class="text-[11px] font-mono text-slate-400">4 Instruments active</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs text-slate-300">
+<thead class="bg-[#0F172A] text-slate-400 uppercase text-[10px] font-semibold tracking-wider border-b border-slate-800">
+<tr>
+<th class="py-3 px-4" scope="col">Instrument</th>
+<th class="py-3 px-4" scope="col">Risk Profile</th>
+<th class="py-3 px-4" scope="col">Statutory Lock-in</th>
+<th class="py-3 px-4" scope="col">Liquidity & Premature Exit</th>
+<th class="py-3 px-4" scope="col">Tax Treatment (AY 2026-27)</th>
+<th class="py-3 px-4 text-right" scope="col">Real Return (CAGR)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-800/80 font-body-md">
+<!-- Equity SIP -->
+<tr class="hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span> Equity SIP
+                  </td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-red-950/60 text-red-300">Market-linked (High)</span>
+</td>
+<td class="py-3 px-4 text-slate-400 font-mono">None (ELSS has 3Y)</td>
+<td class="py-3 px-4">T+2 business days payout. Exit load 0-1% if <1Y</td>
+<td class="py-3 px-4 text-slate-300">
+<span class="text-emerald-400 font-medium">12.5% LTCG</span> (>₹1.25L profit/yr)
+                  </td>
+<td class="py-3 px-4 text-right font-mono font-bold text-[#34D399]">
+                    +4.8% / yr
+                  </td>
+</tr>
+<!-- PPF -->
+<tr class="hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#C084FC]"></span> Public Prov. Fund
+                  </td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-950/60 text-emerald-300">Sovereign (Zero)</span>
+</td>
+<td class="py-3 px-4 text-slate-400 font-mono">15 Years (5Y block extensions)</td>
+<td class="py-3 px-4">Partial loan from Yr 3; Partial withdrawal from Yr 7</td>
+<td class="py-3 px-4 text-[#C084FC] font-medium">
+                    Exempt-Exempt-Exempt (100% Tax Free)
+                  </td>
+<td class="py-3 px-4 text-right font-mono font-bold text-slate-300">
+                    -0.1% / yr
+                  </td>
+</tr>
+<!-- Bank FD -->
+<tr class="hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span> Bank FD
+                  </td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-blue-950/60 text-blue-300">Low (₹5L DICGC Insured)</span>
+</td>
+<td class="py-3 px-4 text-slate-400 font-mono">Custom (7 days to 10 yrs)</td>
+<td class="py-3 px-4">Premature breakage allowed, 0.5-1% interest penalty</td>
+<td class="py-3 px-4 text-slate-300">
+<span class="text-[#F87171]">Taxed at 31.2% Slab</span> (TDS Sec 194A)
+                  </td>
+<td class="py-3 px-4 text-right font-mono font-bold text-[#F87171]">
+                    -1.12% / yr
+                  </td>
+</tr>
+<!-- Bank RD -->
+<tr class="hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 font-semibold text-white flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2DD4BF]"></span> Bank RD
+                  </td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-blue-950/60 text-blue-300">Low (₹5L DICGC Insured)</span>
+</td>
+<td class="py-3 px-4 text-slate-400 font-mono">6 months to 10 years</td>
+<td class="py-3 px-4">Premature closure allowed, interest re-calculated</td>
+<td class="py-3 px-4 text-slate-300">
+<span class="text-[#F87171]">Taxed at 31.2% Slab</span> (TDS Sec 194A)
+                  </td>
+<td class="py-3 px-4 text-right font-mono font-bold text-[#F87171]">
+                    -1.32% / yr
+                  </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Client-side Interactive Logic -->
+<script>
+    function triggerToast(text) {
+      const toast = document.getElementById('growwise-toast');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = text;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function setLumpsum(val) {
+      const slider = document.getElementById('lumpsum-slider');
+      const input = document.getElementById('lumpsum-input');
+      slider.value = val;
+      input.value = Number(val).toLocaleString('en-IN');
+      triggerToast('Lumpsum adjusted to ₹' + input.value);
+    }
+
+    function setMonthly(val) {
+      const slider = document.getElementById('monthly-slider');
+      const input = document.getElementById('monthly-input');
+      slider.value = val;
+      input.value = Number(val).toLocaleString('en-IN');
+      triggerToast('Monthly allocation adjusted to ₹' + input.value);
+    }
+
+    function resetControls() {
+      setLumpsum(200000);
+      setMonthly(10000);
+      document.getElementById('horizon-slider').value = 10;
+      document.getElementById('horizon-val').textContent = '10 Years';
+      document.getElementById('stepup-slider').value = 10;
+      document.getElementById('stepup-val').textContent = '10%';
+      document.getElementById('inflation-slider').value = 6.0;
+      document.getElementById('inflation-val').textContent = '6.0%';
+      document.getElementById('tax-slab-select').value = "31.2";
+      triggerToast('Controls reset to default scenario');
+    }
+
+    document.getElementById('lumpsum-slider').addEventListener('input', function(e) {
+      document.getElementById('lumpsum-input').value = Number(e.target.value).toLocaleString('en-IN');
+    });
+
+    document.getElementById('monthly-slider').addEventListener('input', function(e) {
+      document.getElementById('monthly-input').value = Number(e.target.value).toLocaleString('en-IN');
+    });
+
+    document.getElementById('horizon-slider').addEventListener('input', function(e) {
+      document.getElementById('horizon-val').textContent = e.target.value + ' Years';
+    });
+
+    document.getElementById('stepup-slider').addEventListener('input', function(e) {
+      document.getElementById('stepup-val').textContent = e.target.value + '%';
+    });
+
+    document.getElementById('inflation-slider').addEventListener('input', function(e) {
+      document.getElementById('inflation-val').textContent = Number(e.target.value).toFixed(1) + '%';
+    });
+
+    function switchChartMode(mode) {
+      const tabs = document.querySelectorAll('.chart-tab');
+      tabs.forEach(t => {
+        t.classList.remove('bg-[#1E293B]', 'text-white', 'shadow-sm', 'border', 'border-slate-600');
+        t.classList.add('text-slate-400');
+      });
+      event.target.classList.remove('text-slate-400');
+      event.target.classList.add('bg-[#1E293B]', 'text-white', 'shadow-sm', 'border', 'border-slate-600');
+
+      if (mode === 'headline') {
+        triggerToast('Showing Nominal Headline Wealth (Pre-tax, Pre-inflation)');
+      } else if (mode === 'aftertax') {
+        triggerToast('Showing After-Tax Balances (Slab & LTCG applied)');
+      } else {
+        triggerToast('Showing Real Wealth (Discounted to today’s purchasing power)');
+      }
+    }
+  </script>
+</div></div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/30 py-space-2xl"><div class="max-w-[1440px] mx-auto px-margin flex flex-col gap-space-xl"><div class="p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/30"><div class="flex items-start gap-space-md"><span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5">shield_with_heart</span><div class="flex flex-col gap-1"><span class="font-label-lg text-label-lg text-on-surface">Regulatory & Disclosure Notice</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">For information and education only. Not investment advice. Rates are illustrative defaults unless marked as notified. Market-linked returns are not guaranteed. Regulated products adhere to respective RBI, SEBI, and PFRDA guidelines.</p></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-md pt-space-md border-t border-outline-variant/20"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded bg-primary flex items-center justify-center"><svg class="w-3.5 h-3.5 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8"></path><path d="M14 8h7v7"></path></svg></div><span class="font-label-lg text-label-lg text-primary">GrowWise</span><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 GrowWise Financial Technologies Pvt Ltd. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="data-sources" href="#">Data sources</a></div></div></div></footer></body></html>

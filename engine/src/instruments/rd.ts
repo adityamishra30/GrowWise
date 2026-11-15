@@ -1,58 +1,43 @@
-import type { CashFlowParams } from "../types/cashflow.js";
-import type { CalculationResult, MonthlyDataPoint, CalculationSummary } from "../types/series.js";
-import { getInstrumentRule, getDefaultRates } from "../config/rules.js";
+import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
+import { runBankModel } from "../core/bank-model.js";
+import { buildDepositSchedule } from "../core/step-up.js";
+import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
- * Recurring Deposit (RD) investment calculator stub.
- * Compounding quarterly per Indian banking convention.
- *
- * @param params Investment parameters (monthly deposit, tenure, slab, etc.)
- * @returns Month-by-month projection series and summary
+ * Recurring Deposit (RD) Calculator
+ * Quarterly compounding per Indian banking convention, taxed annually at investor slab rate.
  */
-export function calculateRD(params: CashFlowParams): CalculationResult {
-  // TODO (Phase 1): Implement quarterly compounding RD formula
-  const rule = getInstrumentRule("rd");
+export function rd(input: EngineInput): CalculationResult {
   const defaults = getDefaultRates();
-  const monthlyDeposit = params.monthlyDeposit ?? 5000;
-  const tenureMonths = params.tenureMonths ?? 12;
-  const asOf = params.asOfDate ?? defaults.asOf;
-  const totalInvested = monthlyDeposit * tenureMonths;
+  const rule = getInstrumentRule("rd");
+  const taxRules = getTaxRules(input.asOfDate);
 
-  const series: MonthlyDataPoint[] = [];
-  for (let m = 1; m <= tenureMonths; m++) {
-    const investedSoFar = monthlyDeposit * m;
-    series.push({
-      month: m,
-      invested: investedSoFar,
-      headlineValue: investedSoFar,
-      postTaxValue: investedSoFar,
-      realValue: investedSoFar,
-    });
-  }
+  const baseRate = input.annualRate ?? defaults.rates.rd;
+  const seniorBonus = input.isSeniorCitizen ? defaults.seniorBonus : 0;
+  const effectiveAnnualRate = baseRate + seniorBonus;
 
-  const summary: CalculationSummary = {
-    totalInvested,
-    headlineValue: totalInvested,
-    postTaxValue: totalInvested,
-    realValue: totalInvested,
-    headlineGain: 0,
-    postTaxGain: 0,
-    realGain: 0,
-    totalTaxDeducted: 0,
-    inflationLoss: 0,
-    effectiveCagr: params.annualRate ?? defaults.rates.rd,
-    realCagr: 0,
+  const tenureMonths = Math.max(1, input.tenureMonths);
+
+  const schedule = buildDepositSchedule({
+    initialLumpsum: input.initialLumpsum ?? 0,
+    monthlyDeposit: input.monthlyDeposit ?? 5000,
     tenureMonths,
-  };
+    stepUpPercentage: input.stepUpPercentage ?? 0,
+  });
 
-  return {
-    series,
-    summary,
-    asOf,
+  return runBankModel({
     instrumentId: "rd",
-    notes: [
-      rule?.lockInText ?? "Quarterly compounding per Indian bank standard formula.",
-      "RD interest is taxable annually at marginal income tax slab rates.",
-    ],
-  };
+    label: rule?.label ?? "Recurring Deposit (RD)",
+    asOf: input.asOfDate ?? defaults.asOf,
+    deposits: schedule.deposits,
+    annualRatePct: effectiveAnnualRate,
+    creditEveryMonths: rule?.creditEveryMonths ?? 3,
+    isTaxExempt: false,
+    taxRules,
+    investorSlabRate: input.investorTaxSlabRate ?? 0.3,
+    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    rejectedDeposits: schedule.rejectedDeposits,
+    warnings: [],
+    payoutMode: "cumulative",
+  });
 }

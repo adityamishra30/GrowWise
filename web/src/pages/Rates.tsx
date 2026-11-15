@@ -57,7 +57,7 @@ export const Rates: React.FC = () => {
                   {defaultRates.rates.fd.toFixed(2)}%
                 </td>
                 <td className="py-3 px-4 tabular-nums text-semantic-gain">
-                  +{defaultRates.seniorCitizenBonus.toFixed(2)}%
+                  +{defaultRates.seniorBonus.toFixed(2)}%
                 </td>
                 <td className="py-3 px-4 text-xs text-muted">Illustrative average top bank rate</td>
               </tr>
@@ -69,7 +69,7 @@ export const Rates: React.FC = () => {
                   {defaultRates.rates.rd.toFixed(2)}%
                 </td>
                 <td className="py-3 px-4 tabular-nums text-semantic-gain">
-                  +{defaultRates.seniorCitizenBonus.toFixed(2)}%
+                  +{defaultRates.seniorBonus.toFixed(2)}%
                 </td>
                 <td className="py-3 px-4 text-xs text-muted">Illustrative average bank rate</td>
               </tr>

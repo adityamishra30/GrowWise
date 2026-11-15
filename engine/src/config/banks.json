@@ -1,0 +1,41 @@
+{
+  "asOf": "2026-10-01",
+  "categories": [
+    {
+      "id": "public_sector",
+      "name": "Public sector bank",
+      "fdRate": 6.8,
+      "rdRate": 6.5,
+      "seniorBonus": 0.5,
+      "illustrative": true,
+      "description": "Representative average indicative rates for major public sector banks."
+    },
+    {
+      "id": "private_bank",
+      "name": "Private bank",
+      "fdRate": 7.1,
+      "rdRate": 7.0,
+      "seniorBonus": 0.5,
+      "illustrative": true,
+      "description": "Representative average indicative rates for top scheduled private commercial banks."
+    },
+    {
+      "id": "small_finance_bank",
+      "name": "Small finance bank",
+      "fdRate": 8.0,
+      "rdRate": 7.75,
+      "seniorBonus": 0.5,
+      "illustrative": true,
+      "description": "Representative indicative rates for RBI-regulated Small Finance Banks (DICGC insured up to ₹5 Lakh)."
+    },
+    {
+      "id": "custom",
+      "name": "Custom rate",
+      "fdRate": 7.1,
+      "rdRate": 6.8,
+      "seniorBonus": 0.5,
+      "illustrative": true,
+      "description": "User-specified custom interest rate."
+    }
+  ]
+}

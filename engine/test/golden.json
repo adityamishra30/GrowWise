@@ -1,0 +1,4869 @@
+{
+  "fd_10k_7pct_1yr": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 10000.0,
+        "headlineValue": 10000.0,
+        "postTaxValue": 10000.0,
+        "realValue": 10000.0,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 1,
+        "invested": 10000.0,
+        "headlineValue": 10058.333333,
+        "postTaxValue": 10040.133333,
+        "realValue": 9991.499206,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 2,
+        "invested": 10000.0,
+        "headlineValue": 10116.666667,
+        "postTaxValue": 10080.266667,
+        "realValue": 9982.846126,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 3,
+        "invested": 10000.0,
+        "headlineValue": 10175.0,
+        "postTaxValue": 10120.4,
+        "realValue": 9974.042436,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 4,
+        "invested": 10000.0,
+        "headlineValue": 10234.354167,
+        "postTaxValue": 10161.235667,
+        "realValue": 9965.77862,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 5,
+        "invested": 10000.0,
+        "headlineValue": 10293.708333,
+        "postTaxValue": 10202.071333,
+        "realValue": 9957.360833,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 6,
+        "invested": 10000.0,
+        "headlineValue": 10353.0625,
+        "postTaxValue": 10242.907,
+        "realValue": 9948.790759,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 7,
+        "invested": 10000.0,
+        "headlineValue": 10413.455365,
+        "postTaxValue": 10284.457291,
+        "realValue": 9940.760813,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 8,
+        "invested": 10000.0,
+        "headlineValue": 10473.848229,
+        "postTaxValue": 10326.007582,
+        "realValue": 9932.575221,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 9,
+        "invested": 10000.0,
+        "headlineValue": 10534.241094,
+        "postTaxValue": 10367.557873,
+        "realValue": 9924.235681,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 10,
+        "invested": 10000.0,
+        "headlineValue": 10595.690833,
+        "postTaxValue": 10409.835293,
+        "realValue": 9916.436541,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 11,
+        "invested": 10000.0,
+        "headlineValue": 10657.140573,
+        "postTaxValue": 10452.112714,
+        "realValue": 9908.480096,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 12,
+        "invested": 10000.0,
+        "headlineValue": 10718.590313,
+        "postTaxValue": 10494.390135,
+        "realValue": 9900.368052,
+        "realInvested": 10000.0
+      }
+    ],
+    "summary": {
+      "totalInvested": 10000.0,
+      "headlineValue": 10718.590313,
+      "headlineProfit": 718.590313,
+      "postTaxValue": 10494.390135,
+      "postTaxProfit": 494.390135,
+      "taxImpact": 224.200178,
+      "realValue": 9900.368052,
+      "realInvested": 10000.0,
+      "realProfit": -99.631948,
+      "headlineXirr": 0.071859,
+      "postTaxXirr": 0.049439,
+      "realReturn": -0.009963
+    }
+  },
+  "fd_10k_7pct_3mo": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 10000.0,
+        "headlineValue": 10000.0,
+        "postTaxValue": 10000.0,
+        "realValue": 10000.0,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 1,
+        "invested": 10000.0,
+        "headlineValue": 10058.333333,
+        "postTaxValue": 10040.133333,
+        "realValue": 9991.499206,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 2,
+        "invested": 10000.0,
+        "headlineValue": 10116.666667,
+        "postTaxValue": 10080.266667,
+        "realValue": 9982.846126,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 3,
+        "invested": 10000.0,
+        "headlineValue": 10175.0,
+        "postTaxValue": 10120.4,
+        "realValue": 9974.042436,
+        "realInvested": 10000.0
+      }
+    ],
+    "summary": {
+      "totalInvested": 10000.0,
+      "headlineValue": 10175.0,
+      "headlineProfit": 175.0,
+      "postTaxValue": 10120.4,
+      "postTaxProfit": 120.4,
+      "taxImpact": 54.6,
+      "realValue": 9974.042436,
+      "realInvested": 10000.0,
+      "realProfit": -25.957564,
+      "headlineXirr": 0.071859,
+      "postTaxXirr": 0.049037,
+      "realReturn": -0.010343
+    }
+  },
+  "fd_100k_7pct_1yr_30slab": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 100000.0,
+        "headlineValue": 100000.0,
+        "postTaxValue": 100000.0,
+        "realValue": 100000.0,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 1,
+        "invested": 100000.0,
+        "headlineValue": 100583.333333,
+        "postTaxValue": 100401.333333,
+        "realValue": 99914.992057,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 2,
+        "invested": 100000.0,
+        "headlineValue": 101166.666667,
+        "postTaxValue": 100802.666667,
+        "realValue": 99828.46126,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 3,
+        "invested": 100000.0,
+        "headlineValue": 101750.0,
+        "postTaxValue": 101204.0,
+        "realValue": 99740.424356,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 4,
+        "invested": 100000.0,
+        "headlineValue": 102343.541667,
+        "postTaxValue": 101612.356667,
+        "realValue": 99657.786203,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 5,
+        "invested": 100000.0,
+        "headlineValue": 102937.083333,
+        "postTaxValue": 102020.713333,
+        "realValue": 99573.608327,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 6,
+        "invested": 100000.0,
+        "headlineValue": 103530.625,
+        "postTaxValue": 102429.07,
+        "realValue": 99487.907585,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 7,
+        "invested": 100000.0,
+        "headlineValue": 104134.553646,
+        "postTaxValue": 102844.572908,
+        "realValue": 99407.608127,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 8,
+        "invested": 100000.0,
+        "headlineValue": 104738.482292,
+        "postTaxValue": 103260.075817,
+        "realValue": 99325.752214,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 9,
+        "invested": 100000.0,
+        "headlineValue": 105342.410937,
+        "postTaxValue": 103675.578725,
+        "realValue": 99242.35681,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 10,
+        "invested": 100000.0,
+        "headlineValue": 105956.908335,
+        "postTaxValue": 104098.352934,
+        "realValue": 99164.36541,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 11,
+        "invested": 100000.0,
+        "headlineValue": 106571.405732,
+        "postTaxValue": 104521.127143,
+        "realValue": 99084.800958,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 12,
+        "invested": 100000.0,
+        "headlineValue": 107185.903129,
+        "postTaxValue": 104943.901353,
+        "realValue": 99003.680521,
+        "realInvested": 100000.0
+      }
+    ],
+    "summary": {
+      "totalInvested": 100000.0,
+      "headlineValue": 107185.903129,
+      "headlineProfit": 7185.903129,
+      "postTaxValue": 104943.901353,
+      "postTaxProfit": 4943.901353,
+      "taxImpact": 2242.001776,
+      "realValue": 99003.680521,
+      "realInvested": 100000.0,
+      "realProfit": -996.319479,
+      "headlineXirr": 0.071859,
+      "postTaxXirr": 0.049439,
+      "realReturn": -0.009963
+    }
+  },
+  "lumpsum_100k_12pct_10yr": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 100000.0,
+        "headlineValue": 100000.0,
+        "postTaxValue": 100000.0,
+        "realValue": 100000.0,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 1,
+        "invested": 100000.0,
+        "headlineValue": 100948.879293,
+        "postTaxValue": 100751.5124,
+        "realValue": 100263.474867,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 2,
+        "invested": 100000.0,
+        "headlineValue": 101906.762306,
+        "postTaxValue": 101510.155746,
+        "realValue": 100529.112825,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 3,
+        "invested": 100000.0,
+        "headlineValue": 102873.734472,
+        "postTaxValue": 102275.997702,
+        "realValue": 100796.919215,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 4,
+        "invested": 100000.0,
+        "headlineValue": 103849.882037,
+        "postTaxValue": 103049.106573,
+        "realValue": 101066.899422,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 5,
+        "invested": 100000.0,
+        "headlineValue": 104835.292064,
+        "postTaxValue": 103829.551315,
+        "realValue": 101339.058879,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 6,
+        "invested": 100000.0,
+        "headlineValue": 105830.052443,
+        "postTaxValue": 104617.401535,
+        "realValue": 101613.403067,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 7,
+        "invested": 100000.0,
+        "headlineValue": 106834.251896,
+        "postTaxValue": 105412.727502,
+        "realValue": 101889.937512,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 8,
+        "invested": 100000.0,
+        "headlineValue": 107847.979991,
+        "postTaxValue": 106215.600153,
+        "realValue": 102168.66779,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 9,
+        "invested": 100000.0,
+        "headlineValue": 108871.327142,
+        "postTaxValue": 107026.091096,
+        "realValue": 102449.599522,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 10,
+        "invested": 100000.0,
+        "headlineValue": 109904.384621,
+        "postTaxValue": 107844.27262,
+        "realValue": 102732.738377,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 11,
+        "invested": 100000.0,
+        "headlineValue": 110947.24457,
+        "postTaxValue": 108670.217699,
+        "realValue": 103018.090074,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 12,
+        "invested": 100000.0,
+        "headlineValue": 112000.0,
+        "postTaxValue": 112000.0,
+        "realValue": 105660.377358,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 13,
+        "invested": 100000.0,
+        "headlineValue": 113062.744809,
+        "postTaxValue": 113062.744809,
+        "realValue": 106146.294346,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 14,
+        "invested": 100000.0,
+        "headlineValue": 114135.573783,
+        "postTaxValue": 114135.573783,
+        "realValue": 106634.445996,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 15,
+        "invested": 100000.0,
+        "headlineValue": 115218.582609,
+        "postTaxValue": 115218.582609,
+        "realValue": 107124.842585,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 16,
+        "invested": 100000.0,
+        "headlineValue": 116311.867881,
+        "postTaxValue": 116311.867881,
+        "realValue": 107617.494439,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 17,
+        "invested": 100000.0,
+        "headlineValue": 117415.527112,
+        "postTaxValue": 117415.527112,
+        "realValue": 108112.411928,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 18,
+        "invested": 100000.0,
+        "headlineValue": 118529.658736,
+        "postTaxValue": 118529.658736,
+        "realValue": 108609.605472,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 19,
+        "invested": 100000.0,
+        "headlineValue": 119654.362124,
+        "postTaxValue": 119654.362124,
+        "realValue": 109109.085538,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 20,
+        "invested": 100000.0,
+        "headlineValue": 120789.73759,
+        "postTaxValue": 120789.73759,
+        "realValue": 109610.862641,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 21,
+        "invested": 100000.0,
+        "headlineValue": 121935.886399,
+        "postTaxValue": 121935.886399,
+        "realValue": 110114.947346,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 22,
+        "invested": 100000.0,
+        "headlineValue": 123092.910776,
+        "postTaxValue": 123092.910776,
+        "realValue": 110621.350264,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 23,
+        "invested": 100000.0,
+        "headlineValue": 124260.913918,
+        "postTaxValue": 124260.913918,
+        "realValue": 111130.082057,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 24,
+        "invested": 100000.0,
+        "headlineValue": 125440.0,
+        "postTaxValue": 125440.0,
+        "realValue": 111641.153435,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 25,
+        "invested": 100000.0,
+        "headlineValue": 126630.274186,
+        "postTaxValue": 126630.274186,
+        "realValue": 112154.575158,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 26,
+        "invested": 100000.0,
+        "headlineValue": 127831.842637,
+        "postTaxValue": 127831.842637,
+        "realValue": 112670.358033,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 27,
+        "invested": 100000.0,
+        "headlineValue": 129044.812522,
+        "postTaxValue": 129044.812522,
+        "realValue": 113188.51292,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 28,
+        "invested": 100000.0,
+        "headlineValue": 130269.292027,
+        "postTaxValue": 130269.292027,
+        "realValue": 113709.050728,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 29,
+        "invested": 100000.0,
+        "headlineValue": 131505.390365,
+        "postTaxValue": 131505.390365,
+        "realValue": 114231.982414,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 30,
+        "invested": 100000.0,
+        "headlineValue": 132753.217784,
+        "postTaxValue": 132753.217784,
+        "realValue": 114757.318989,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 31,
+        "invested": 100000.0,
+        "headlineValue": 134012.885579,
+        "postTaxValue": 134012.885579,
+        "realValue": 115285.071512,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 32,
+        "invested": 100000.0,
+        "headlineValue": 135284.506101,
+        "postTaxValue": 135284.506101,
+        "realValue": 115815.251093,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 33,
+        "invested": 100000.0,
+        "headlineValue": 136568.192766,
+        "postTaxValue": 136568.192766,
+        "realValue": 116347.868894,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 34,
+        "invested": 100000.0,
+        "headlineValue": 137864.060069,
+        "postTaxValue": 137864.060069,
+        "realValue": 116882.936128,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 35,
+        "invested": 100000.0,
+        "headlineValue": 139172.223588,
+        "postTaxValue": 139172.223588,
+        "realValue": 117420.464061,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 36,
+        "invested": 100000.0,
+        "headlineValue": 140492.8,
+        "postTaxValue": 140492.8,
+        "realValue": 117960.464007,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 37,
+        "invested": 100000.0,
+        "headlineValue": 141825.907088,
+        "postTaxValue": 141825.907088,
+        "realValue": 118502.947336,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 38,
+        "invested": 100000.0,
+        "headlineValue": 143171.663753,
+        "postTaxValue": 143171.663753,
+        "realValue": 119047.925469,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 39,
+        "invested": 100000.0,
+        "headlineValue": 144530.190025,
+        "postTaxValue": 144530.190025,
+        "realValue": 119595.409878,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 40,
+        "invested": 100000.0,
+        "headlineValue": 145901.607071,
+        "postTaxValue": 145901.607071,
+        "realValue": 120145.41209,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 41,
+        "invested": 100000.0,
+        "headlineValue": 147286.037209,
+        "postTaxValue": 147286.037209,
+        "realValue": 120697.943683,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 42,
+        "invested": 100000.0,
+        "headlineValue": 148683.603918,
+        "postTaxValue": 148683.603918,
+        "realValue": 121253.01629,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 43,
+        "invested": 100000.0,
+        "headlineValue": 150094.431848,
+        "postTaxValue": 150094.431848,
+        "realValue": 121810.641597,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 44,
+        "invested": 100000.0,
+        "headlineValue": 151518.646833,
+        "postTaxValue": 151518.646833,
+        "realValue": 122370.831343,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 45,
+        "invested": 100000.0,
+        "headlineValue": 152956.375898,
+        "postTaxValue": 152956.375898,
+        "realValue": 122933.597322,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 46,
+        "invested": 100000.0,
+        "headlineValue": 154407.747277,
+        "postTaxValue": 154407.747277,
+        "realValue": 123498.951381,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 47,
+        "invested": 100000.0,
+        "headlineValue": 155872.890419,
+        "postTaxValue": 155872.890419,
+        "realValue": 124066.905423,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 48,
+        "invested": 100000.0,
+        "headlineValue": 157351.936,
+        "postTaxValue": 157351.936,
+        "realValue": 124637.471404,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 49,
+        "invested": 100000.0,
+        "headlineValue": 158845.015939,
+        "postTaxValue": 158845.015939,
+        "realValue": 125210.661337,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 50,
+        "invested": 100000.0,
+        "headlineValue": 160352.263403,
+        "postTaxValue": 160352.263403,
+        "realValue": 125786.487288,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 51,
+        "invested": 100000.0,
+        "headlineValue": 161873.812828,
+        "postTaxValue": 161873.812828,
+        "realValue": 126364.96138,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 52,
+        "invested": 100000.0,
+        "headlineValue": 163409.799919,
+        "postTaxValue": 163409.799919,
+        "realValue": 126946.095793,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 53,
+        "invested": 100000.0,
+        "headlineValue": 164960.361674,
+        "postTaxValue": 164960.361674,
+        "realValue": 127529.902759,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 54,
+        "invested": 100000.0,
+        "headlineValue": 166525.636388,
+        "postTaxValue": 166525.636388,
+        "realValue": 128116.394571,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 55,
+        "invested": 100000.0,
+        "headlineValue": 168105.76367,
+        "postTaxValue": 168105.76367,
+        "realValue": 128705.583574,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 56,
+        "invested": 100000.0,
+        "headlineValue": 169700.884453,
+        "postTaxValue": 169700.884453,
+        "realValue": 129297.482174,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 57,
+        "invested": 100000.0,
+        "headlineValue": 171311.141006,
+        "postTaxValue": 171311.141006,
+        "realValue": 129892.102831,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 58,
+        "invested": 100000.0,
+        "headlineValue": 172936.676951,
+        "postTaxValue": 172936.676951,
+        "realValue": 130489.458063,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 59,
+        "invested": 100000.0,
+        "headlineValue": 174577.637269,
+        "postTaxValue": 174577.637269,
+        "realValue": 131089.560447,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 60,
+        "invested": 100000.0,
+        "headlineValue": 176234.16832,
+        "postTaxValue": 176234.16832,
+        "realValue": 131692.422615,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 61,
+        "invested": 100000.0,
+        "headlineValue": 177906.417851,
+        "postTaxValue": 177906.417851,
+        "realValue": 132298.057261,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 62,
+        "invested": 100000.0,
+        "headlineValue": 179594.535012,
+        "postTaxValue": 179594.535012,
+        "realValue": 132906.477134,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 63,
+        "invested": 100000.0,
+        "headlineValue": 181298.670367,
+        "postTaxValue": 181298.670367,
+        "realValue": 133517.695043,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 64,
+        "invested": 100000.0,
+        "headlineValue": 183018.975909,
+        "postTaxValue": 183018.975909,
+        "realValue": 134131.723857,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 65,
+        "invested": 100000.0,
+        "headlineValue": 184755.605075,
+        "postTaxValue": 184755.605075,
+        "realValue": 134748.5765,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 66,
+        "invested": 100000.0,
+        "headlineValue": 186508.712755,
+        "postTaxValue": 186508.712755,
+        "realValue": 135368.265962,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 67,
+        "invested": 100000.0,
+        "headlineValue": 188278.455311,
+        "postTaxValue": 188278.455311,
+        "realValue": 135990.805286,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 68,
+        "invested": 100000.0,
+        "headlineValue": 190064.990587,
+        "postTaxValue": 190064.990587,
+        "realValue": 136616.20758,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 69,
+        "invested": 100000.0,
+        "headlineValue": 191868.477927,
+        "postTaxValue": 191868.477927,
+        "realValue": 137244.48601,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 70,
+        "invested": 100000.0,
+        "headlineValue": 193689.078185,
+        "postTaxValue": 193689.078185,
+        "realValue": 137875.653802,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 71,
+        "invested": 100000.0,
+        "headlineValue": 195526.953741,
+        "postTaxValue": 195526.953741,
+        "realValue": 138509.724245,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 72,
+        "invested": 100000.0,
+        "headlineValue": 197382.268518,
+        "postTaxValue": 197382.268518,
+        "realValue": 139146.710688,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 73,
+        "invested": 100000.0,
+        "headlineValue": 199255.187993,
+        "postTaxValue": 199255.187993,
+        "realValue": 139786.62654,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 74,
+        "invested": 100000.0,
+        "headlineValue": 201145.879213,
+        "postTaxValue": 201145.879213,
+        "realValue": 140429.485274,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 75,
+        "invested": 100000.0,
+        "headlineValue": 203054.510811,
+        "postTaxValue": 203054.510811,
+        "realValue": 141075.300423,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 76,
+        "invested": 100000.0,
+        "headlineValue": 204981.253018,
+        "postTaxValue": 204981.253018,
+        "realValue": 141724.085584,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 77,
+        "invested": 100000.0,
+        "headlineValue": 206926.277684,
+        "postTaxValue": 206926.277684,
+        "realValue": 142375.854416,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 78,
+        "invested": 100000.0,
+        "headlineValue": 208889.758285,
+        "postTaxValue": 208889.758285,
+        "realValue": 143030.620639,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 79,
+        "invested": 100000.0,
+        "headlineValue": 210871.869948,
+        "postTaxValue": 210871.869948,
+        "realValue": 143688.398038,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 80,
+        "invested": 100000.0,
+        "headlineValue": 212872.789458,
+        "postTaxValue": 212872.789458,
+        "realValue": 144349.200462,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 81,
+        "invested": 100000.0,
+        "headlineValue": 214892.695278,
+        "postTaxValue": 214892.695278,
+        "realValue": 145013.041822,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 82,
+        "invested": 100000.0,
+        "headlineValue": 216931.767567,
+        "postTaxValue": 216931.767567,
+        "realValue": 145679.936093,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 83,
+        "invested": 100000.0,
+        "headlineValue": 218990.18819,
+        "postTaxValue": 218990.18819,
+        "realValue": 146349.897316,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 84,
+        "invested": 100000.0,
+        "headlineValue": 221068.140741,
+        "postTaxValue": 221068.140741,
+        "realValue": 147022.939595,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 85,
+        "invested": 100000.0,
+        "headlineValue": 223165.810553,
+        "postTaxValue": 223165.810553,
+        "realValue": 147699.077099,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 86,
+        "invested": 100000.0,
+        "headlineValue": 225283.384719,
+        "postTaxValue": 225246.544705,
+        "realValue": 148354.060137,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 87,
+        "invested": 100000.0,
+        "headlineValue": 227421.052108,
+        "postTaxValue": 227106.315334,
+        "realValue": 148854.403937,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 88,
+        "invested": 100000.0,
+        "headlineValue": 229579.003381,
+        "postTaxValue": 228983.732941,
+        "realValue": 149357.929939,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 89,
+        "invested": 100000.0,
+        "headlineValue": 231757.431006,
+        "postTaxValue": 230878.964975,
+        "realValue": 149864.64851,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 90,
+        "invested": 100000.0,
+        "headlineValue": 233956.52928,
+        "postTaxValue": 232792.180473,
+        "realValue": 150374.570084,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 91,
+        "invested": 100000.0,
+        "headlineValue": 236176.494342,
+        "postTaxValue": 234723.550077,
+        "realValue": 150887.705164,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 92,
+        "invested": 100000.0,
+        "headlineValue": 238417.524192,
+        "postTaxValue": 236673.246047,
+        "realValue": 151404.064321,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 93,
+        "invested": 100000.0,
+        "headlineValue": 240679.818712,
+        "postTaxValue": 238641.442279,
+        "realValue": 151923.658197,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 94,
+        "invested": 100000.0,
+        "headlineValue": 242963.579675,
+        "postTaxValue": 240628.314317,
+        "realValue": 152446.497501,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 95,
+        "invested": 100000.0,
+        "headlineValue": 245269.010773,
+        "postTaxValue": 242634.039372,
+        "realValue": 152972.593012,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 96,
+        "invested": 100000.0,
+        "headlineValue": 247596.317629,
+        "postTaxValue": 244658.796338,
+        "realValue": 153501.95558,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 97,
+        "invested": 100000.0,
+        "headlineValue": 249945.707819,
+        "postTaxValue": 246702.765802,
+        "realValue": 154034.596123,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 98,
+        "invested": 100000.0,
+        "headlineValue": 252317.390885,
+        "postTaxValue": 248766.13007,
+        "realValue": 154570.525631,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 99,
+        "invested": 100000.0,
+        "headlineValue": 254711.578361,
+        "postTaxValue": 250849.073174,
+        "realValue": 155109.755163,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 100,
+        "invested": 100000.0,
+        "headlineValue": 257128.483786,
+        "postTaxValue": 252951.780894,
+        "realValue": 155652.295848,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 101,
+        "invested": 100000.0,
+        "headlineValue": 259568.322726,
+        "postTaxValue": 255074.440772,
+        "realValue": 156198.158887,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 102,
+        "invested": 100000.0,
+        "headlineValue": 262031.312793,
+        "postTaxValue": 257217.24213,
+        "realValue": 156747.355553,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 103,
+        "invested": 100000.0,
+        "headlineValue": 264517.673663,
+        "postTaxValue": 259380.376087,
+        "realValue": 157299.897187,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 104,
+        "invested": 100000.0,
+        "headlineValue": 267027.627096,
+        "postTaxValue": 261564.035573,
+        "realValue": 157855.795205,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 105,
+        "invested": 100000.0,
+        "headlineValue": 269561.396957,
+        "postTaxValue": 263768.415353,
+        "realValue": 158415.061092,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 106,
+        "invested": 100000.0,
+        "headlineValue": 272119.209236,
+        "postTaxValue": 265993.712035,
+        "realValue": 158977.706406,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 107,
+        "invested": 100000.0,
+        "headlineValue": 274701.292066,
+        "postTaxValue": 268240.124097,
+        "realValue": 159543.742779,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 108,
+        "invested": 100000.0,
+        "headlineValue": 277307.875745,
+        "postTaxValue": 270507.851898,
+        "realValue": 160113.181911,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 109,
+        "invested": 100000.0,
+        "headlineValue": 279939.192757,
+        "postTaxValue": 272797.097699,
+        "realValue": 160686.03558,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 110,
+        "invested": 100000.0,
+        "headlineValue": 282595.477791,
+        "postTaxValue": 275108.065679,
+        "realValue": 161262.315633,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 111,
+        "invested": 100000.0,
+        "headlineValue": 285276.967764,
+        "postTaxValue": 277440.961955,
+        "realValue": 161842.033991,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 112,
+        "invested": 100000.0,
+        "headlineValue": 287983.901841,
+        "postTaxValue": 279795.994601,
+        "realValue": 162425.20265,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 113,
+        "invested": 100000.0,
+        "headlineValue": 290716.521454,
+        "postTaxValue": 282173.373665,
+        "realValue": 163011.833678,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 114,
+        "invested": 100000.0,
+        "headlineValue": 293475.070328,
+        "postTaxValue": 284573.311186,
+        "realValue": 163601.939217,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 115,
+        "invested": 100000.0,
+        "headlineValue": 296259.794502,
+        "postTaxValue": 286996.021217,
+        "realValue": 164195.531484,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 116,
+        "invested": 100000.0,
+        "headlineValue": 299070.942347,
+        "postTaxValue": 289441.719842,
+        "realValue": 164792.62277,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 117,
+        "invested": 100000.0,
+        "headlineValue": 301908.764592,
+        "postTaxValue": 291910.625195,
+        "realValue": 165393.225441,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 118,
+        "invested": 100000.0,
+        "headlineValue": 304773.514344,
+        "postTaxValue": 294402.957479,
+        "realValue": 165997.351936,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 119,
+        "invested": 100000.0,
+        "headlineValue": 307665.447114,
+        "postTaxValue": 296918.938989,
+        "realValue": 166605.014773,
+        "realInvested": 100000.0
+      },
+      {
+        "month": 120,
+        "invested": 100000.0,
+        "headlineValue": 310584.820834,
+        "postTaxValue": 299458.794126,
+        "realValue": 167216.226541,
+        "realInvested": 100000.0
+      }
+    ],
+    "summary": {
+      "totalInvested": 100000.0,
+      "headlineValue": 310584.820834,
+      "headlineProfit": 210584.820834,
+      "postTaxValue": 299458.794126,
+      "postTaxProfit": 199458.794126,
+      "taxImpact": 11126.026708,
+      "realValue": 167216.226541,
+      "realInvested": 100000.0,
+      "realProfit": 67216.226541,
+      "headlineXirr": 0.12,
+      "postTaxXirr": 0.115922,
+      "realReturn": 0.052756
+    }
+  },
+  "lumpsum_10lakh_12pct_5yr": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 1000000.0,
+        "headlineValue": 1000000.0,
+        "postTaxValue": 1000000.0,
+        "realValue": 1000000.0,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 1,
+        "invested": 1000000.0,
+        "headlineValue": 1009488.792935,
+        "postTaxValue": 1007515.124004,
+        "realValue": 1002634.748666,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 2,
+        "invested": 1000000.0,
+        "headlineValue": 1019067.623061,
+        "postTaxValue": 1015101.557464,
+        "realValue": 1005291.128253,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 3,
+        "invested": 1000000.0,
+        "headlineValue": 1028737.344722,
+        "postTaxValue": 1022759.97702,
+        "realValue": 1007969.192152,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 4,
+        "invested": 1000000.0,
+        "headlineValue": 1038498.82037,
+        "postTaxValue": 1030491.065733,
+        "realValue": 1010668.994222,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 5,
+        "invested": 1000000.0,
+        "headlineValue": 1048352.92064,
+        "postTaxValue": 1038295.513147,
+        "realValue": 1013390.588794,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 6,
+        "invested": 1000000.0,
+        "headlineValue": 1058300.524426,
+        "postTaxValue": 1046174.015345,
+        "realValue": 1016134.03067,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 7,
+        "invested": 1000000.0,
+        "headlineValue": 1068342.518965,
+        "postTaxValue": 1054127.27502,
+        "realValue": 1018899.375123,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 8,
+        "invested": 1000000.0,
+        "headlineValue": 1078479.79991,
+        "postTaxValue": 1062156.001529,
+        "realValue": 1021686.677898,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 9,
+        "invested": 1000000.0,
+        "headlineValue": 1088713.271416,
+        "postTaxValue": 1070260.910961,
+        "realValue": 1024495.995216,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 10,
+        "invested": 1000000.0,
+        "headlineValue": 1099043.846213,
+        "postTaxValue": 1078442.726201,
+        "realValue": 1027327.383774,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 11,
+        "invested": 1000000.0,
+        "headlineValue": 1109472.445696,
+        "postTaxValue": 1086702.176991,
+        "realValue": 1030180.900743,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 12,
+        "invested": 1000000.0,
+        "headlineValue": 1120000.0,
+        "postTaxValue": 1120000.0,
+        "realValue": 1056603.773585,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 13,
+        "invested": 1000000.0,
+        "headlineValue": 1130627.448087,
+        "postTaxValue": 1129895.879835,
+        "realValue": 1060776.127838,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 14,
+        "invested": 1000000.0,
+        "headlineValue": 1141355.737828,
+        "postTaxValue": 1139229.49191,
+        "realValue": 1064357.953488,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 15,
+        "invested": 1000000.0,
+        "headlineValue": 1152185.826089,
+        "postTaxValue": 1148651.668697,
+        "realValue": 1067962.531809,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 16,
+        "invested": 1000000.0,
+        "headlineValue": 1163118.678815,
+        "postTaxValue": 1158163.250569,
+        "realValue": 1071589.937015,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 17,
+        "invested": 1000000.0,
+        "headlineValue": 1174155.271116,
+        "postTaxValue": 1167765.085871,
+        "realValue": 1075240.24381,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 18,
+        "invested": 1000000.0,
+        "headlineValue": 1185296.587357,
+        "postTaxValue": 1177458.031001,
+        "realValue": 1078913.527387,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 19,
+        "invested": 1000000.0,
+        "headlineValue": 1196543.62124,
+        "postTaxValue": 1187242.950479,
+        "realValue": 1082609.86343,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 20,
+        "invested": 1000000.0,
+        "headlineValue": 1207897.3759,
+        "postTaxValue": 1197120.717033,
+        "realValue": 1086329.328118,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 21,
+        "invested": 1000000.0,
+        "headlineValue": 1219358.863986,
+        "postTaxValue": 1207092.211668,
+        "realValue": 1090071.998125,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 22,
+        "invested": 1000000.0,
+        "headlineValue": 1230929.107759,
+        "postTaxValue": 1217158.32375,
+        "realValue": 1093837.950619,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 23,
+        "invested": 1000000.0,
+        "headlineValue": 1242609.13918,
+        "postTaxValue": 1227319.951086,
+        "realValue": 1097627.263268,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 24,
+        "invested": 1000000.0,
+        "headlineValue": 1254400.0,
+        "postTaxValue": 1237578.0,
+        "realValue": 1101440.01424,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 25,
+        "invested": 1000000.0,
+        "headlineValue": 1266302.741857,
+        "postTaxValue": 1247933.385416,
+        "realValue": 1105276.282203,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 26,
+        "invested": 1000000.0,
+        "headlineValue": 1278318.426367,
+        "postTaxValue": 1258387.030939,
+        "realValue": 1109136.146327,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 27,
+        "invested": 1000000.0,
+        "headlineValue": 1290448.125219,
+        "postTaxValue": 1268939.868941,
+        "realValue": 1113019.68629,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 28,
+        "invested": 1000000.0,
+        "headlineValue": 1302692.920272,
+        "postTaxValue": 1279592.840637,
+        "realValue": 1116926.982273,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 29,
+        "invested": 1000000.0,
+        "headlineValue": 1315053.90365,
+        "postTaxValue": 1290346.896176,
+        "realValue": 1120858.114965,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 30,
+        "invested": 1000000.0,
+        "headlineValue": 1327532.17784,
+        "postTaxValue": 1301202.994721,
+        "realValue": 1124813.165565,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 31,
+        "invested": 1000000.0,
+        "headlineValue": 1340128.855789,
+        "postTaxValue": 1312162.104537,
+        "realValue": 1128792.215784,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 32,
+        "invested": 1000000.0,
+        "headlineValue": 1352845.061008,
+        "postTaxValue": 1323225.203077,
+        "realValue": 1132795.347845,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 33,
+        "invested": 1000000.0,
+        "headlineValue": 1365681.927664,
+        "postTaxValue": 1334393.277068,
+        "realValue": 1136822.644485,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 34,
+        "invested": 1000000.0,
+        "headlineValue": 1378640.60069,
+        "postTaxValue": 1345667.3226,
+        "realValue": 1140874.188957,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 35,
+        "invested": 1000000.0,
+        "headlineValue": 1391722.235881,
+        "postTaxValue": 1357048.345217,
+        "realValue": 1144950.065034,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 36,
+        "invested": 1000000.0,
+        "headlineValue": 1404928.0,
+        "postTaxValue": 1368537.36,
+        "realValue": 1149050.357006,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 37,
+        "invested": 1000000.0,
+        "headlineValue": 1418259.07088,
+        "postTaxValue": 1380135.391666,
+        "realValue": 1153175.149686,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 38,
+        "invested": 1000000.0,
+        "headlineValue": 1431716.637531,
+        "postTaxValue": 1391843.474652,
+        "realValue": 1157324.528409,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 39,
+        "invested": 1000000.0,
+        "headlineValue": 1445301.900246,
+        "postTaxValue": 1403662.653214,
+        "realValue": 1161498.579037,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 40,
+        "invested": 1000000.0,
+        "headlineValue": 1459016.070705,
+        "postTaxValue": 1415593.981513,
+        "realValue": 1165697.387955,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 41,
+        "invested": 1000000.0,
+        "headlineValue": 1472860.372088,
+        "postTaxValue": 1427638.523717,
+        "realValue": 1169921.04208,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 42,
+        "invested": 1000000.0,
+        "headlineValue": 1486836.039181,
+        "postTaxValue": 1439797.354087,
+        "realValue": 1174169.628858,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 43,
+        "invested": 1000000.0,
+        "headlineValue": 1500944.318484,
+        "postTaxValue": 1452071.557081,
+        "realValue": 1178443.236266,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 44,
+        "invested": 1000000.0,
+        "headlineValue": 1515186.468328,
+        "postTaxValue": 1464462.227446,
+        "realValue": 1182741.952817,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 45,
+        "invested": 1000000.0,
+        "headlineValue": 1529563.758984,
+        "postTaxValue": 1476970.470316,
+        "realValue": 1187065.867557,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 46,
+        "invested": 1000000.0,
+        "headlineValue": 1544077.472773,
+        "postTaxValue": 1489597.401312,
+        "realValue": 1191415.070071,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 47,
+        "invested": 1000000.0,
+        "headlineValue": 1558728.904187,
+        "postTaxValue": 1502344.146643,
+        "realValue": 1195789.650484,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 48,
+        "invested": 1000000.0,
+        "headlineValue": 1573519.36,
+        "postTaxValue": 1515211.8432,
+        "realValue": 1200189.699462,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 49,
+        "invested": 1000000.0,
+        "headlineValue": 1588450.159386,
+        "postTaxValue": 1528201.638665,
+        "realValue": 1204615.308212,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 50,
+        "invested": 1000000.0,
+        "headlineValue": 1603522.634035,
+        "postTaxValue": 1541314.69161,
+        "realValue": 1209066.568489,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 51,
+        "invested": 1000000.0,
+        "headlineValue": 1618738.128275,
+        "postTaxValue": 1554552.171599,
+        "realValue": 1213543.572594,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 52,
+        "invested": 1000000.0,
+        "headlineValue": 1634097.99919,
+        "postTaxValue": 1567915.259295,
+        "realValue": 1218046.413374,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 53,
+        "invested": 1000000.0,
+        "headlineValue": 1649603.616739,
+        "postTaxValue": 1581405.146563,
+        "realValue": 1222575.184232,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 54,
+        "invested": 1000000.0,
+        "headlineValue": 1665256.363882,
+        "postTaxValue": 1595023.036578,
+        "realValue": 1227129.979118,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 55,
+        "invested": 1000000.0,
+        "headlineValue": 1681057.636702,
+        "postTaxValue": 1608770.143931,
+        "realValue": 1231710.892541,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 56,
+        "invested": 1000000.0,
+        "headlineValue": 1697008.844528,
+        "postTaxValue": 1622647.694739,
+        "realValue": 1236318.019565,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 57,
+        "invested": 1000000.0,
+        "headlineValue": 1713111.410062,
+        "postTaxValue": 1636656.926754,
+        "realValue": 1240951.455812,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 58,
+        "invested": 1000000.0,
+        "headlineValue": 1729366.769506,
+        "postTaxValue": 1650799.08947,
+        "realValue": 1245611.297465,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 59,
+        "invested": 1000000.0,
+        "headlineValue": 1745776.372689,
+        "postTaxValue": 1665075.44424,
+        "realValue": 1250297.641269,
+        "realInvested": 1000000.0
+      },
+      {
+        "month": 60,
+        "invested": 1000000.0,
+        "headlineValue": 1762341.6832,
+        "postTaxValue": 1679487.264384,
+        "realValue": 1255010.584535,
+        "realInvested": 1000000.0
+      }
+    ],
+    "summary": {
+      "totalInvested": 1000000.0,
+      "headlineValue": 1762341.6832,
+      "headlineProfit": 762341.6832,
+      "postTaxValue": 1679487.264384,
+      "postTaxProfit": 679487.264384,
+      "taxImpact": 82854.418816,
+      "realValue": 1255010.584535,
+      "realInvested": 1000000.0,
+      "realProfit": 255010.584535,
+      "headlineXirr": 0.12,
+      "postTaxXirr": 0.109265,
+      "realReturn": 0.046476
+    }
+  },
+  "sip_10k_10yr_no_stepup": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 10000.0,
+        "headlineValue": 10000.0,
+        "postTaxValue": 10000.0,
+        "realValue": 10000.0,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 1,
+        "invested": 20000.0,
+        "headlineValue": 20094.887929,
+        "postTaxValue": 20075.15124,
+        "realValue": 19977.907764,
+        "realInvested": 19951.560277
+      },
+      {
+        "month": 2,
+        "invested": 30000.0,
+        "headlineValue": 30285.56416,
+        "postTaxValue": 30226.166815,
+        "realValue": 29934.046615,
+        "realInvested": 29854.915472
+      },
+      {
+        "month": 3,
+        "invested": 40000.0,
+        "headlineValue": 40572.937607,
+        "postTaxValue": 40453.766585,
+        "realValue": 39868.738844,
+        "realInvested": 39710.299089
+      },
+      {
+        "month": 4,
+        "invested": 50000.0,
+        "headlineValue": 50957.925811,
+        "postTaxValue": 50758.677242,
+        "realValue": 49782.30572,
+        "realInvested": 49517.943501
+      },
+      {
+        "month": 5,
+        "invested": 60000.0,
+        "headlineValue": 61441.455017,
+        "postTaxValue": 61141.632374,
+        "realValue": 59675.067499,
+        "realInvested": 59278.079955
+      },
+      {
+        "month": 6,
+        "invested": 70000.0,
+        "headlineValue": 72024.460262,
+        "postTaxValue": 71603.372527,
+        "realValue": 69547.343433,
+        "realInvested": 68990.938578
+      },
+      {
+        "month": 7,
+        "invested": 80000.0,
+        "headlineValue": 82707.885451,
+        "postTaxValue": 82144.645277,
+        "realValue": 79399.45178,
+        "realInvested": 78656.748384
+      },
+      {
+        "month": 8,
+        "invested": 90000.0,
+        "headlineValue": 93492.68345,
+        "postTaxValue": 92766.205293,
+        "realValue": 89231.709815,
+        "realInvested": 88275.737275
+      },
+      {
+        "month": 9,
+        "invested": 100000.0,
+        "headlineValue": 104379.816164,
+        "postTaxValue": 103468.814402,
+        "realValue": 99044.433838,
+        "realInvested": 97848.13205
+      },
+      {
+        "month": 10,
+        "invested": 110000.0,
+        "headlineValue": 115370.254627,
+        "postTaxValue": 114253.241664,
+        "realValue": 108837.939183,
+        "realInvested": 107374.15841
+      },
+      {
+        "month": 11,
+        "invested": 120000.0,
+        "headlineValue": 126464.979084,
+        "postTaxValue": 125120.263434,
+        "realValue": 118612.540229,
+        "realInvested": 116854.040963
+      },
+      {
+        "month": 12,
+        "invested": 130000.0,
+        "headlineValue": 137664.979084,
+        "postTaxValue": 136320.263434,
+        "realValue": 128604.022108,
+        "realInvested": 126288.003227
+      },
+      {
+        "month": 13,
+        "invested": 140000.0,
+        "headlineValue": 148971.253564,
+        "postTaxValue": 147626.537915,
+        "realValue": 138595.697223,
+        "realInvested": 135676.267639
+      },
+      {
+        "month": 14,
+        "invested": 150000.0,
+        "headlineValue": 160384.810943,
+        "postTaxValue": 159040.095293,
+        "realValue": 148587.788107,
+        "realInvested": 145019.055559
+      },
+      {
+        "month": 15,
+        "invested": 160000.0,
+        "headlineValue": 171906.669204,
+        "postTaxValue": 170561.953554,
+        "realValue": 158580.517238,
+        "realInvested": 154316.587273
+      },
+      {
+        "month": 16,
+        "invested": 170000.0,
+        "headlineValue": 183537.855992,
+        "postTaxValue": 182193.140342,
+        "realValue": 168574.107051,
+        "realInvested": 163569.082001
+      },
+      {
+        "month": 17,
+        "invested": 180000.0,
+        "headlineValue": 195279.408703,
+        "postTaxValue": 193934.693053,
+        "realValue": 178568.779941,
+        "realInvested": 172776.757901
+      },
+      {
+        "month": 18,
+        "invested": 190000.0,
+        "headlineValue": 207132.374576,
+        "postTaxValue": 205787.658927,
+        "realValue": 188564.758267,
+        "realInvested": 181939.832074
+      },
+      {
+        "month": 19,
+        "invested": 200000.0,
+        "headlineValue": 219097.810789,
+        "postTaxValue": 217753.095139,
+        "realValue": 198562.264358,
+        "realInvested": 191058.52057
+      },
+      {
+        "month": 20,
+        "invested": 210000.0,
+        "headlineValue": 231176.784548,
+        "postTaxValue": 229832.068898,
+        "realValue": 208561.520517,
+        "realInvested": 200133.038392
+      },
+      {
+        "month": 21,
+        "invested": 220000.0,
+        "headlineValue": 243370.373188,
+        "postTaxValue": 242025.657538,
+        "realValue": 218562.749026,
+        "realInvested": 209163.5995
+      },
+      {
+        "month": 22,
+        "invested": 230000.0,
+        "headlineValue": 255679.664265,
+        "postTaxValue": 254334.948616,
+        "realValue": 228566.172154,
+        "realInvested": 218150.416821
+      },
+      {
+        "month": 23,
+        "invested": 240000.0,
+        "headlineValue": 268105.755657,
+        "postTaxValue": 266761.040008,
+        "realValue": 238572.012156,
+        "realInvested": 227093.702248
+      },
+      {
+        "month": 24,
+        "invested": 250000.0,
+        "headlineValue": 280649.755657,
+        "postTaxValue": 279305.040008,
+        "realValue": 248580.491285,
+        "realInvested": 235993.666648
+      },
+      {
+        "month": 25,
+        "invested": 260000.0,
+        "headlineValue": 293312.783076,
+        "postTaxValue": 291968.067426,
+        "realValue": 258591.83179,
+        "realInvested": 244850.519867
+      },
+      {
+        "month": 26,
+        "invested": 270000.0,
+        "headlineValue": 306095.967339,
+        "postTaxValue": 304751.25169,
+        "realValue": 268606.255927,
+        "realInvested": 253664.470735
+      },
+      {
+        "month": 27,
+        "invested": 280000.0,
+        "headlineValue": 319000.448592,
+        "postTaxValue": 317655.732942,
+        "realValue": 278623.98596,
+        "realInvested": 262435.727069
+      },
+      {
+        "month": 28,
+        "invested": 290000.0,
+        "headlineValue": 332027.377794,
+        "postTaxValue": 330682.662145,
+        "realValue": 288645.244167,
+        "realInvested": 271164.495681
+      },
+      {
+        "month": 29,
+        "invested": 300000.0,
+        "headlineValue": 345177.916831,
+        "postTaxValue": 343833.201181,
+        "realValue": 298670.252845,
+        "realInvested": 279850.982379
+      },
+      {
+        "month": 30,
+        "invested": 310000.0,
+        "headlineValue": 358453.238609,
+        "postTaxValue": 357108.52296,
+        "realValue": 308699.234317,
+        "realInvested": 288495.391976
+      },
+      {
+        "month": 31,
+        "invested": 320000.0,
+        "headlineValue": 371854.527167,
+        "postTaxValue": 370509.811518,
+        "realValue": 318732.410932,
+        "realInvested": 297097.928293
+      },
+      {
+        "month": 32,
+        "invested": 330000.0,
+        "headlineValue": 385382.977777,
+        "postTaxValue": 384038.262128,
+        "realValue": 328770.005076,
+        "realInvested": 305658.794162
+      },
+      {
+        "month": 33,
+        "invested": 340000.0,
+        "headlineValue": 399039.797054,
+        "postTaxValue": 397695.081404,
+        "realValue": 338812.239173,
+        "realInvested": 314178.191435
+      },
+      {
+        "month": 34,
+        "invested": 350000.0,
+        "headlineValue": 412826.203061,
+        "postTaxValue": 411481.487411,
+        "realValue": 348859.335689,
+        "realInvested": 322656.320983
+      },
+      {
+        "month": 35,
+        "invested": 360000.0,
+        "headlineValue": 426743.425419,
+        "postTaxValue": 425398.70977,
+        "realValue": 358911.517142,
+        "realInvested": 331093.382706
+      },
+      {
+        "month": 36,
+        "invested": 370000.0,
+        "headlineValue": 440792.705419,
+        "postTaxValue": 439447.98977,
+        "realValue": 368969.006101,
+        "realInvested": 339489.575536
+      },
+      {
+        "month": 37,
+        "invested": 380000.0,
+        "headlineValue": 454975.296128,
+        "postTaxValue": 453630.580479,
+        "realValue": 379032.025195,
+        "realInvested": 347845.097441
+      },
+      {
+        "month": 38,
+        "invested": 390000.0,
+        "headlineValue": 469292.462504,
+        "postTaxValue": 467947.746854,
+        "realValue": 389100.797116,
+        "realInvested": 356160.14543
+      },
+      {
+        "month": 39,
+        "invested": 400000.0,
+        "headlineValue": 483745.481506,
+        "postTaxValue": 482400.765857,
+        "realValue": 399175.544627,
+        "realInvested": 364434.915556
+      },
+      {
+        "month": 40,
+        "invested": 410000.0,
+        "headlineValue": 498335.642213,
+        "postTaxValue": 496990.926564,
+        "realValue": 409256.49056,
+        "realInvested": 372669.602925
+      },
+      {
+        "month": 41,
+        "invested": 420000.0,
+        "headlineValue": 513064.245934,
+        "postTaxValue": 511719.530285,
+        "realValue": 419343.857831,
+        "realInvested": 380864.401697
+      },
+      {
+        "month": 42,
+        "invested": 430000.0,
+        "headlineValue": 527932.606326,
+        "postTaxValue": 526587.890676,
+        "realValue": 429437.869435,
+        "realInvested": 389019.505091
+      },
+      {
+        "month": 43,
+        "invested": 440000.0,
+        "headlineValue": 542942.049511,
+        "postTaxValue": 541597.333861,
+        "realValue": 439538.748457,
+        "realInvested": 397135.10539
+      },
+      {
+        "month": 44,
+        "invested": 450000.0,
+        "headlineValue": 558093.914194,
+        "postTaxValue": 556749.198545,
+        "realValue": 449646.718075,
+        "realInvested": 405211.393946
+      },
+      {
+        "month": 45,
+        "invested": 460000.0,
+        "headlineValue": 573389.551784,
+        "postTaxValue": 572044.836134,
+        "realValue": 459762.001567,
+        "realInvested": 413248.561184
+      },
+      {
+        "month": 46,
+        "invested": 470000.0,
+        "headlineValue": 588830.326511,
+        "postTaxValue": 587485.610862,
+        "realValue": 469884.822311,
+        "realInvested": 421246.796607
+      },
+      {
+        "month": 47,
+        "invested": 480000.0,
+        "headlineValue": 604417.615553,
+        "postTaxValue": 603072.899904,
+        "realValue": 480015.403797,
+        "realInvested": 429206.288799
+      },
+      {
+        "month": 48,
+        "invested": 490000.0,
+        "headlineValue": 620152.809153,
+        "postTaxValue": 618808.093504,
+        "realValue": 490153.969625,
+        "realInvested": 437127.225431
+      },
+      {
+        "month": 49,
+        "invested": 500000.0,
+        "headlineValue": 636037.310747,
+        "postTaxValue": 634098.191982,
+        "realValue": 499832.201226,
+        "realInvested": 445009.793266
+      },
+      {
+        "month": 50,
+        "invested": 510000.0,
+        "headlineValue": 652072.537088,
+        "postTaxValue": 649348.838898,
+        "realValue": 509374.222326,
+        "realInvested": 452854.178161
+      },
+      {
+        "month": 51,
+        "invested": 520000.0,
+        "headlineValue": 668259.91837,
+        "postTaxValue": 664731.860614,
+        "realValue": 518915.409649,
+        "realInvested": 460660.565072
+      },
+      {
+        "month": 52,
+        "invested": 530000.0,
+        "headlineValue": 684600.898362,
+        "postTaxValue": 680248.513207,
+        "realValue": 528456.022609,
+        "realInvested": 468429.138062
+      },
+      {
+        "month": 53,
+        "invested": 540000.0,
+        "headlineValue": 701096.93453,
+        "postTaxValue": 695900.064672,
+        "realValue": 537996.320312,
+        "realInvested": 476160.0803
+      },
+      {
+        "month": 54,
+        "invested": 550000.0,
+        "headlineValue": 717749.498168,
+        "postTaxValue": 711687.795038,
+        "realValue": 547536.561564,
+        "realInvested": 483853.574067
+      },
+      {
+        "month": 55,
+        "invested": 560000.0,
+        "headlineValue": 734560.074535,
+        "postTaxValue": 727612.996477,
+        "realValue": 557077.004877,
+        "realInvested": 491509.800764
+      },
+      {
+        "month": 56,
+        "invested": 570000.0,
+        "headlineValue": 751530.162981,
+        "postTaxValue": 743676.973425,
+        "realValue": 566617.908472,
+        "realInvested": 499128.940912
+      },
+      {
+        "month": 57,
+        "invested": 580000.0,
+        "headlineValue": 768661.277081,
+        "postTaxValue": 759881.042692,
+        "realValue": 576159.530295,
+        "realInvested": 506711.174155
+      },
+      {
+        "month": 58,
+        "invested": 590000.0,
+        "headlineValue": 785954.944776,
+        "postTaxValue": 776226.533587,
+        "realValue": 585702.128015,
+        "realInvested": 514256.679271
+      },
+      {
+        "month": 59,
+        "invested": 600000.0,
+        "headlineValue": 803412.708503,
+        "postTaxValue": 792714.788029,
+        "realValue": 595245.959035,
+        "realInvested": 521765.634169
+      },
+      {
+        "month": 60,
+        "invested": 610000.0,
+        "headlineValue": 821036.125335,
+        "postTaxValue": 809347.160673,
+        "realValue": 604791.280499,
+        "realInvested": 529238.215897
+      },
+      {
+        "month": 61,
+        "invested": 620000.0,
+        "headlineValue": 838826.76712,
+        "postTaxValue": 826125.019026,
+        "realValue": 614338.349297,
+        "realInvested": 536674.600647
+      },
+      {
+        "month": 62,
+        "invested": 630000.0,
+        "headlineValue": 856786.220622,
+        "postTaxValue": 843049.743572,
+        "realValue": 623887.422074,
+        "realInvested": 544074.963756
+      },
+      {
+        "month": 63,
+        "invested": 640000.0,
+        "headlineValue": 874916.087658,
+        "postTaxValue": 860122.727894,
+        "realValue": 633438.755235,
+        "realInvested": 551439.47971
+      },
+      {
+        "month": 64,
+        "invested": 650000.0,
+        "headlineValue": 893217.985249,
+        "postTaxValue": 877345.378798,
+        "realValue": 642992.604954,
+        "realInvested": 558768.322153
+      },
+      {
+        "month": 65,
+        "invested": 660000.0,
+        "headlineValue": 911693.545757,
+        "postTaxValue": 894719.11644,
+        "realValue": 652549.227176,
+        "realInvested": 566061.663887
+      },
+      {
+        "month": 66,
+        "invested": 670000.0,
+        "headlineValue": 930344.417032,
+        "postTaxValue": 912245.374449,
+        "realValue": 662108.877632,
+        "realInvested": 573319.676875
+      },
+      {
+        "month": 67,
+        "invested": 680000.0,
+        "headlineValue": 949172.262563,
+        "postTaxValue": 929925.600061,
+        "realValue": 671671.811838,
+        "realInvested": 580542.53225
+      },
+      {
+        "month": 68,
+        "invested": 690000.0,
+        "headlineValue": 968178.761622,
+        "postTaxValue": 947761.254243,
+        "realValue": 681238.285104,
+        "realInvested": 587730.400313
+      },
+      {
+        "month": 69,
+        "invested": 700000.0,
+        "headlineValue": 987365.609415,
+        "postTaxValue": 965753.811822,
+        "realValue": 690808.552544,
+        "realInvested": 594883.450543
+      },
+      {
+        "month": 70,
+        "invested": 710000.0,
+        "headlineValue": 1006734.517233,
+        "postTaxValue": 983904.761624,
+        "realValue": 700382.869079,
+        "realInvested": 602001.851595
+      },
+      {
+        "month": 71,
+        "invested": 720000.0,
+        "headlineValue": 1026287.212607,
+        "postTaxValue": 1002215.6066,
+        "realValue": 709961.489444,
+        "realInvested": 609085.771311
+      },
+      {
+        "month": 72,
+        "invested": 730000.0,
+        "headlineValue": 1046025.439459,
+        "postTaxValue": 1020687.863961,
+        "realValue": 719544.668198,
+        "realInvested": 616135.376715
+      },
+      {
+        "month": 73,
+        "invested": 740000.0,
+        "headlineValue": 1065950.958258,
+        "postTaxValue": 1039323.065316,
+        "realValue": 729132.659727,
+        "realInvested": 623150.834026
+      },
+      {
+        "month": 74,
+        "invested": 750000.0,
+        "headlineValue": 1086065.54618,
+        "postTaxValue": 1058122.756808,
+        "realValue": 738725.718251,
+        "realInvested": 630132.308657
+      },
+      {
+        "month": 75,
+        "invested": 760000.0,
+        "headlineValue": 1106370.997261,
+        "postTaxValue": 1077088.499248,
+        "realValue": 748324.097836,
+        "realInvested": 637079.965217
+      },
+      {
+        "month": 76,
+        "invested": 770000.0,
+        "headlineValue": 1126869.122563,
+        "postTaxValue": 1096221.868261,
+        "realValue": 757928.052391,
+        "realInvested": 643993.967522
+      },
+      {
+        "month": 77,
+        "invested": 780000.0,
+        "headlineValue": 1147561.750331,
+        "postTaxValue": 1115524.454419,
+        "realValue": 767537.835684,
+        "realInvested": 650874.478592
+      },
+      {
+        "month": 78,
+        "invested": 790000.0,
+        "headlineValue": 1168450.72616,
+        "postTaxValue": 1134997.86339,
+        "realValue": 777153.701344,
+        "realInvested": 657721.660656
+      },
+      {
+        "month": 79,
+        "invested": 800000.0,
+        "headlineValue": 1189537.913154,
+        "postTaxValue": 1154643.716076,
+        "realValue": 786775.902868,
+        "realInvested": 664535.675161
+      },
+      {
+        "month": 80,
+        "invested": 810000.0,
+        "headlineValue": 1210825.1921,
+        "postTaxValue": 1174463.648759,
+        "realValue": 796404.693629,
+        "realInvested": 671316.682767
+      },
+      {
+        "month": 81,
+        "invested": 820000.0,
+        "headlineValue": 1232314.461628,
+        "postTaxValue": 1194459.313248,
+        "realValue": 806040.326881,
+        "realInvested": 678064.843361
+      },
+      {
+        "month": 82,
+        "invested": 830000.0,
+        "headlineValue": 1254007.638385,
+        "postTaxValue": 1214632.377026,
+        "realValue": 815683.055766,
+        "realInvested": 684780.316053
+      },
+      {
+        "month": 83,
+        "invested": 840000.0,
+        "headlineValue": 1275906.657204,
+        "postTaxValue": 1234984.523399,
+        "realValue": 825333.133324,
+        "realInvested": 691463.25918
+      },
+      {
+        "month": 84,
+        "invested": 850000.0,
+        "headlineValue": 1298013.471278,
+        "postTaxValue": 1255517.451643,
+        "realValue": 834990.812492,
+        "realInvested": 698113.830316
+      },
+      {
+        "month": 85,
+        "invested": 860000.0,
+        "headlineValue": 1320330.052333,
+        "postTaxValue": 1276232.877161,
+        "realValue": 844656.34612,
+        "realInvested": 704732.18627
+      },
+      {
+        "month": 86,
+        "invested": 870000.0,
+        "headlineValue": 1342858.390805,
+        "postTaxValue": 1297132.531632,
+        "realValue": 854329.986969,
+        "realInvested": 711318.483091
+      },
+      {
+        "month": 87,
+        "invested": 880000.0,
+        "headlineValue": 1365600.496016,
+        "postTaxValue": 1318218.163165,
+        "realValue": 864011.987723,
+        "realInvested": 717872.876073
+      },
+      {
+        "month": 88,
+        "invested": 890000.0,
+        "headlineValue": 1388558.396354,
+        "postTaxValue": 1339491.536459,
+        "realValue": 873702.600996,
+        "realInvested": 724395.519757
+      },
+      {
+        "month": 89,
+        "invested": 900000.0,
+        "headlineValue": 1411734.139454,
+        "postTaxValue": 1360954.432957,
+        "realValue": 883402.079333,
+        "realInvested": 730886.567936
+      },
+      {
+        "month": 90,
+        "invested": 910000.0,
+        "headlineValue": 1435129.792382,
+        "postTaxValue": 1382608.651004,
+        "realValue": 893110.675223,
+        "realInvested": 737346.173657
+      },
+      {
+        "month": 91,
+        "invested": 920000.0,
+        "headlineValue": 1458747.441816,
+        "postTaxValue": 1404456.006012,
+        "realValue": 902828.6411,
+        "realInvested": 743774.489227
+      },
+      {
+        "month": 92,
+        "invested": 930000.0,
+        "headlineValue": 1482589.194236,
+        "postTaxValue": 1426498.330616,
+        "realValue": 912556.229356,
+        "realInvested": 750171.666215
+      },
+      {
+        "month": 93,
+        "invested": 940000.0,
+        "headlineValue": 1506657.176107,
+        "postTaxValue": 1448737.474844,
+        "realValue": 922293.692341,
+        "realInvested": 756537.855455
+      },
+      {
+        "month": 94,
+        "invested": 950000.0,
+        "headlineValue": 1530953.534074,
+        "postTaxValue": 1471175.306276,
+        "realValue": 932041.282372,
+        "realInvested": 762873.20705
+      },
+      {
+        "month": 95,
+        "invested": 960000.0,
+        "headlineValue": 1555480.435152,
+        "postTaxValue": 1493813.710213,
+        "realValue": 941799.251742,
+        "realInvested": 769177.870378
+      },
+      {
+        "month": 96,
+        "invested": 970000.0,
+        "headlineValue": 1580240.066915,
+        "postTaxValue": 1516654.589847,
+        "realValue": 951567.852722,
+        "realInvested": 775451.994091
+      },
+      {
+        "month": 97,
+        "invested": 980000.0,
+        "headlineValue": 1605234.637696,
+        "postTaxValue": 1539699.866427,
+        "realValue": 961347.337573,
+        "realInvested": 781695.726123
+      },
+      {
+        "month": 98,
+        "invested": 990000.0,
+        "headlineValue": 1630466.376785,
+        "postTaxValue": 1562951.479434,
+        "realValue": 971137.958547,
+        "realInvested": 787909.21369
+      },
+      {
+        "month": 99,
+        "invested": 1000000.0,
+        "headlineValue": 1655937.534621,
+        "postTaxValue": 1586411.386752,
+        "realValue": 980939.967896,
+        "realInvested": 794092.603296
+      },
+      {
+        "month": 100,
+        "invested": 1010000.0,
+        "headlineValue": 1681650.383,
+        "postTaxValue": 1610081.564841,
+        "realValue": 990753.617879,
+        "realInvested": 800246.040734
+      },
+      {
+        "month": 101,
+        "invested": 1020000.0,
+        "headlineValue": 1707607.215272,
+        "postTaxValue": 1633964.008918,
+        "realValue": 1000579.160768,
+        "realInvested": 806369.671091
+      },
+      {
+        "month": 102,
+        "invested": 1030000.0,
+        "headlineValue": 1733810.346552,
+        "postTaxValue": 1658060.733131,
+        "realValue": 1010416.848854,
+        "realInvested": 812463.638752
+      },
+      {
+        "month": 103,
+        "invested": 1040000.0,
+        "headlineValue": 1760262.113918,
+        "postTaxValue": 1682373.77074,
+        "realValue": 1020266.934455,
+        "realInvested": 818528.087403
+      },
+      {
+        "month": 104,
+        "invested": 1050000.0,
+        "headlineValue": 1786964.876627,
+        "postTaxValue": 1706905.174297,
+        "realValue": 1030129.669919,
+        "realInvested": 824563.160033
+      },
+      {
+        "month": 105,
+        "invested": 1060000.0,
+        "headlineValue": 1813921.016323,
+        "postTaxValue": 1731657.015833,
+        "realValue": 1040005.307635,
+        "realInvested": 830568.998939
+      },
+      {
+        "month": 106,
+        "invested": 1070000.0,
+        "headlineValue": 1841132.937247,
+        "postTaxValue": 1756631.387036,
+        "realValue": 1049894.100035,
+        "realInvested": 836545.745727
+      },
+      {
+        "month": 107,
+        "invested": 1080000.0,
+        "headlineValue": 1868603.066453,
+        "postTaxValue": 1781830.399446,
+        "realValue": 1059796.299606,
+        "realInvested": 842493.541319
+      },
+      {
+        "month": 108,
+        "invested": 1090000.0,
+        "headlineValue": 1896333.854028,
+        "postTaxValue": 1807256.184636,
+        "realValue": 1069712.158891,
+        "realInvested": 848412.525954
+      },
+      {
+        "month": 109,
+        "invested": 1100000.0,
+        "headlineValue": 1924327.773303,
+        "postTaxValue": 1832910.894406,
+        "realValue": 1079641.930497,
+        "realInvested": 854302.839192
+      },
+      {
+        "month": 110,
+        "invested": 1110000.0,
+        "headlineValue": 1952587.321083,
+        "postTaxValue": 1858796.700973,
+        "realValue": 1089585.867103,
+        "realInvested": 860164.619916
+      },
+      {
+        "month": 111,
+        "invested": 1120000.0,
+        "headlineValue": 1981115.017859,
+        "postTaxValue": 1884915.797169,
+        "realValue": 1099544.221466,
+        "realInvested": 865998.006336
+      },
+      {
+        "month": 112,
+        "invested": 1130000.0,
+        "headlineValue": 2009913.408043,
+        "postTaxValue": 1911270.396629,
+        "realValue": 1109517.246427,
+        "realInvested": 871803.135994
+      },
+      {
+        "month": 113,
+        "invested": 1140000.0,
+        "headlineValue": 2038985.060189,
+        "postTaxValue": 1937862.733995,
+        "realValue": 1119505.194915,
+        "realInvested": 877580.145765
+      },
+      {
+        "month": 114,
+        "invested": 1150000.0,
+        "headlineValue": 2068332.567221,
+        "postTaxValue": 1964695.065114,
+        "realValue": 1129508.319958,
+        "realInvested": 883329.171861
+      },
+      {
+        "month": 115,
+        "invested": 1160000.0,
+        "headlineValue": 2097958.546672,
+        "postTaxValue": 1991769.667236,
+        "realValue": 1139526.874688,
+        "realInvested": 889050.349834
+      },
+      {
+        "month": 116,
+        "invested": 1170000.0,
+        "headlineValue": 2127865.640906,
+        "postTaxValue": 2019088.83922,
+        "realValue": 1149561.112345,
+        "realInvested": 894743.814579
+      },
+      {
+        "month": 117,
+        "invested": 1180000.0,
+        "headlineValue": 2158056.517365,
+        "postTaxValue": 2046654.901739,
+        "realValue": 1159611.286285,
+        "realInvested": 900409.700339
+      },
+      {
+        "month": 118,
+        "invested": 1190000.0,
+        "headlineValue": 2188533.8688,
+        "postTaxValue": 2074470.197487,
+        "realValue": 1169677.649986,
+        "realInvested": 906048.140705
+      },
+      {
+        "month": 119,
+        "invested": 1200000.0,
+        "headlineValue": 2219300.413511,
+        "postTaxValue": 2102537.091386,
+        "realValue": 1179760.457058,
+        "realInvested": 911659.268622
+      },
+      {
+        "month": 120,
+        "invested": 1200000.0,
+        "headlineValue": 2240358.895595,
+        "postTaxValue": 2120857.970799,
+        "realValue": 1184276.013473,
+        "realInvested": 911659.268622
+      }
+    ],
+    "summary": {
+      "totalInvested": 1200000.0,
+      "headlineValue": 2240358.895595,
+      "headlineProfit": 1040358.895595,
+      "postTaxValue": 2120857.970799,
+      "postTaxProfit": 920857.970799,
+      "taxImpact": 119500.924796,
+      "realValue": 1184276.013473,
+      "realInvested": 911659.268622,
+      "realProfit": 272616.744851,
+      "headlineXirr": 0.12,
+      "postTaxXirr": 0.109695,
+      "realReturn": 0.046882
+    }
+  },
+  "rd_5k_6_8pct_1yr": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 5000.0,
+        "headlineValue": 5000.0,
+        "postTaxValue": 5000.0,
+        "realValue": 5000.0,
+        "realInvested": 5000.0
+      },
+      {
+        "month": 1,
+        "invested": 10000.0,
+        "headlineValue": 10028.333333,
+        "postTaxValue": 10019.493333,
+        "realValue": 9970.959185,
+        "realInvested": 9975.780139
+      },
+      {
+        "month": 2,
+        "invested": 15000.0,
+        "headlineValue": 15085.0,
+        "postTaxValue": 15058.48,
+        "realValue": 14912.947614,
+        "realInvested": 14927.457736
+      },
+      {
+        "month": 3,
+        "invested": 20000.0,
+        "headlineValue": 20170.0,
+        "postTaxValue": 20116.96,
+        "realValue": 19826.035801,
+        "realInvested": 19855.149544
+      },
+      {
+        "month": 4,
+        "invested": 25000.0,
+        "headlineValue": 25284.296667,
+        "postTaxValue": 25195.596107,
+        "realValue": 24710.944736,
+        "realInvested": 24758.97175
+      },
+      {
+        "month": 5,
+        "invested": 30000.0,
+        "headlineValue": 30426.926667,
+        "postTaxValue": 30293.725547,
+        "realValue": 29567.089504,
+        "realInvested": 29639.039977
+      },
+      {
+        "month": 6,
+        "invested": 35000.0,
+        "headlineValue": 35597.89,
+        "postTaxValue": 35411.34832,
+        "realValue": 34394.54199,
+        "realInvested": 34495.469289
+      },
+      {
+        "month": 7,
+        "invested": 40000.0,
+        "headlineValue": 40799.611377,
+        "postTaxValue": 40550.132627,
+        "realValue": 39194.986957,
+        "realInvested": 39328.374192
+      },
+      {
+        "month": 8,
+        "invested": 45000.0,
+        "headlineValue": 46029.666087,
+        "postTaxValue": 45708.410268,
+        "realValue": 43966.869058,
+        "realInvested": 44137.868637
+      },
+      {
+        "month": 9,
+        "invested": 50000.0,
+        "headlineValue": 51288.05413,
+        "postTaxValue": 50886.181241,
+        "realValue": 48710.261544,
+        "realInvested": 48924.066025
+      },
+      {
+        "month": 10,
+        "invested": 55000.0,
+        "headlineValue": 56578.686437,
+        "postTaxValue": 56086.136268,
+        "realValue": 53427.801253,
+        "realInvested": 53687.079205
+      },
+      {
+        "month": 11,
+        "invested": 60000.0,
+        "headlineValue": 61897.652077,
+        "postTaxValue": 61305.584629,
+        "realValue": 58116.974209,
+        "realInvested": 58427.020481
+      },
+      {
+        "month": 12,
+        "invested": 60000.0,
+        "headlineValue": 62244.95105,
+        "postTaxValue": 61544.526323,
+        "realValue": 58060.873889,
+        "realInvested": 58427.020481
+      }
+    ],
+    "summary": {
+      "totalInvested": 60000.0,
+      "headlineValue": 62244.95105,
+      "headlineProfit": 2244.95105,
+      "postTaxValue": 61544.526323,
+      "postTaxProfit": 1544.526323,
+      "taxImpact": 700.424728,
+      "realValue": 58060.873889,
+      "realInvested": 58427.020481,
+      "realProfit": -366.146592,
+      "headlineXirr": 0.069795,
+      "postTaxXirr": 0.047866,
+      "realReturn": -0.011447
+    }
+  },
+  "ppf_capped_10yr": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 150000.0,
+        "headlineValue": 150000.0,
+        "postTaxValue": 150000.0,
+        "realValue": 150000.0,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 1,
+        "invested": 150000.0,
+        "headlineValue": 150887.5,
+        "postTaxValue": 150887.5,
+        "realValue": 150156.605132,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 2,
+        "invested": 150000.0,
+        "headlineValue": 151775.0,
+        "postTaxValue": 151775.0,
+        "realValue": 150308.173472,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 3,
+        "invested": 150000.0,
+        "headlineValue": 152662.5,
+        "postTaxValue": 152662.5,
+        "realValue": 150454.750141,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 4,
+        "invested": 150000.0,
+        "headlineValue": 153550.0,
+        "postTaxValue": 153550.0,
+        "realValue": 150596.379943,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 5,
+        "invested": 150000.0,
+        "headlineValue": 154437.5,
+        "postTaxValue": 154437.5,
+        "realValue": 150733.107362,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 6,
+        "invested": 150000.0,
+        "headlineValue": 155325.0,
+        "postTaxValue": 155325.0,
+        "realValue": 150864.976571,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 7,
+        "invested": 150000.0,
+        "headlineValue": 156212.5,
+        "postTaxValue": 156212.5,
+        "realValue": 150992.031426,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 8,
+        "invested": 150000.0,
+        "headlineValue": 157100.0,
+        "postTaxValue": 157100.0,
+        "realValue": 151114.315474,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 9,
+        "invested": 150000.0,
+        "headlineValue": 157987.5,
+        "postTaxValue": 157987.5,
+        "realValue": 151231.871954,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 10,
+        "invested": 150000.0,
+        "headlineValue": 158875.0,
+        "postTaxValue": 158875.0,
+        "realValue": 151344.743797,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 11,
+        "invested": 150000.0,
+        "headlineValue": 159762.5,
+        "postTaxValue": 159762.5,
+        "realValue": 151452.973629,
+        "realInvested": 150000.0
+      },
+      {
+        "month": 12,
+        "invested": 160000.0,
+        "headlineValue": 170650.0,
+        "postTaxValue": 170650.0,
+        "realValue": 160990.566038,
+        "realInvested": 159433.962264
+      },
+      {
+        "month": 13,
+        "invested": 170000.0,
+        "headlineValue": 181659.679167,
+        "postTaxValue": 181659.679167,
+        "realValue": 170546.910109,
+        "realInvested": 168822.226677
+      },
+      {
+        "month": 14,
+        "invested": 180000.0,
+        "headlineValue": 192728.525,
+        "postTaxValue": 192728.525,
+        "realValue": 180062.173517,
+        "realInvested": 178165.014596
+      },
+      {
+        "month": 15,
+        "invested": 190000.0,
+        "headlineValue": 203856.5375,
+        "postTaxValue": 203856.5375,
+        "realValue": 189536.262252,
+        "realInvested": 187462.54631
+      },
+      {
+        "month": 16,
+        "invested": 200000.0,
+        "headlineValue": 215043.716667,
+        "postTaxValue": 215043.716667,
+        "realValue": 198969.085477,
+        "realInvested": 196715.041038
+      },
+      {
+        "month": 17,
+        "invested": 210000.0,
+        "headlineValue": 226290.0625,
+        "postTaxValue": 226290.0625,
+        "realValue": 208360.55549,
+        "realInvested": 205922.716939
+      },
+      {
+        "month": 18,
+        "invested": 220000.0,
+        "headlineValue": 237595.575,
+        "postTaxValue": 237595.575,
+        "realValue": 217710.587694,
+        "realInvested": 215085.791112
+      },
+      {
+        "month": 19,
+        "invested": 230000.0,
+        "headlineValue": 248960.254167,
+        "postTaxValue": 248960.254167,
+        "realValue": 227019.100559,
+        "realInvested": 224204.479608
+      },
+      {
+        "month": 20,
+        "invested": 240000.0,
+        "headlineValue": 260384.1,
+        "postTaxValue": 260384.1,
+        "realValue": 236286.015588,
+        "realInvested": 233278.997429
+      },
+      {
+        "month": 21,
+        "invested": 250000.0,
+        "headlineValue": 271867.1125,
+        "postTaxValue": 271867.1125,
+        "realValue": 245511.257287,
+        "realInvested": 242309.558538
+      },
+      {
+        "month": 22,
+        "invested": 260000.0,
+        "headlineValue": 283409.291667,
+        "postTaxValue": 283409.291667,
+        "realValue": 254694.753126,
+        "realInvested": 251296.375859
+      },
+      {
+        "month": 23,
+        "invested": 270000.0,
+        "headlineValue": 295010.6375,
+        "postTaxValue": 295010.6375,
+        "realValue": 263836.433513,
+        "realInvested": 260239.661285
+      },
+      {
+        "month": 24,
+        "invested": 280000.0,
+        "headlineValue": 306671.15,
+        "postTaxValue": 306671.15,
+        "realValue": 272936.231755,
+        "realInvested": 269139.625686
+      },
+      {
+        "month": 25,
+        "invested": 290000.0,
+        "headlineValue": 318485.620971,
+        "postTaxValue": 318485.620971,
+        "realValue": 282078.039738,
+        "realInvested": 277996.478905
+      },
+      {
+        "month": 26,
+        "invested": 300000.0,
+        "headlineValue": 330359.258608,
+        "postTaxValue": 330359.258608,
+        "realValue": 291177.027407,
+        "realInvested": 286810.429773
+      },
+      {
+        "month": 27,
+        "invested": 310000.0,
+        "headlineValue": 342292.062912,
+        "postTaxValue": 342292.062912,
+        "realValue": 300233.14249,
+        "realInvested": 295581.686107
+      },
+      {
+        "month": 28,
+        "invested": 320000.0,
+        "headlineValue": 354284.033883,
+        "postTaxValue": 354284.033883,
+        "realValue": 309246.335448,
+        "realInvested": 304310.454718
+      },
+      {
+        "month": 29,
+        "invested": 330000.0,
+        "headlineValue": 366335.171521,
+        "postTaxValue": 366335.171521,
+        "realValue": 318216.559449,
+        "realInvested": 312996.941416
+      },
+      {
+        "month": 30,
+        "invested": 340000.0,
+        "headlineValue": 378445.475825,
+        "postTaxValue": 378445.475825,
+        "realValue": 327143.770329,
+        "realInvested": 321641.351013
+      },
+      {
+        "month": 31,
+        "invested": 350000.0,
+        "headlineValue": 390614.946796,
+        "postTaxValue": 390614.946796,
+        "realValue": 336027.926571,
+        "realInvested": 330243.88733
+      },
+      {
+        "month": 32,
+        "invested": 360000.0,
+        "headlineValue": 402843.584433,
+        "postTaxValue": 402843.584433,
+        "realValue": 344868.989265,
+        "realInvested": 338804.7532
+      },
+      {
+        "month": 33,
+        "invested": 370000.0,
+        "headlineValue": 415131.388738,
+        "postTaxValue": 415131.388738,
+        "realValue": 353666.922086,
+        "realInvested": 347324.150472
+      },
+      {
+        "month": 34,
+        "invested": 380000.0,
+        "headlineValue": 427478.359708,
+        "postTaxValue": 427478.359708,
+        "realValue": 362421.691259,
+        "realInvested": 355802.28002
+      },
+      {
+        "month": 35,
+        "invested": 390000.0,
+        "headlineValue": 439884.497346,
+        "postTaxValue": 439884.497346,
+        "realValue": 371133.265531,
+        "realInvested": 364239.341743
+      },
+      {
+        "month": 36,
+        "invested": 400000.0,
+        "headlineValue": 452349.80165,
+        "postTaxValue": 452349.80165,
+        "realValue": 379801.616141,
+        "realInvested": 372635.534574
+      },
+      {
+        "month": 37,
+        "invested": 410000.0,
+        "headlineValue": 465026.204643,
+        "postTaxValue": 465026.204643,
+        "realValue": 388553.663927,
+        "realInvested": 380991.056479
+      },
+      {
+        "month": 38,
+        "invested": 420000.0,
+        "headlineValue": 477761.774303,
+        "postTaxValue": 477761.774303,
+        "realValue": 397261.208036,
+        "realInvested": 389306.104467
+      },
+      {
+        "month": 39,
+        "invested": 430000.0,
+        "headlineValue": 490556.510629,
+        "postTaxValue": 490556.510629,
+        "realValue": 405924.235947,
+        "realInvested": 397580.874594
+      },
+      {
+        "month": 40,
+        "invested": 440000.0,
+        "headlineValue": 503410.413622,
+        "postTaxValue": 503410.413622,
+        "realValue": 414542.73746,
+        "realInvested": 405815.561963
+      },
+      {
+        "month": 41,
+        "invested": 450000.0,
+        "headlineValue": 516323.483282,
+        "postTaxValue": 516323.483282,
+        "realValue": 423116.704668,
+        "realInvested": 414010.360735
+      },
+      {
+        "month": 42,
+        "invested": 460000.0,
+        "headlineValue": 529295.719609,
+        "postTaxValue": 529295.719609,
+        "realValue": 431646.131926,
+        "realInvested": 422165.464128
+      },
+      {
+        "month": 43,
+        "invested": 470000.0,
+        "headlineValue": 542327.122602,
+        "postTaxValue": 542327.122602,
+        "realValue": 440131.015829,
+        "realInvested": 430281.064427
+      },
+      {
+        "month": 44,
+        "invested": 480000.0,
+        "headlineValue": 555417.692261,
+        "postTaxValue": 555417.692261,
+        "realValue": 448571.355179,
+        "realInvested": 438357.352983
+      },
+      {
+        "month": 45,
+        "invested": 490000.0,
+        "headlineValue": 568567.428588,
+        "postTaxValue": 568567.428588,
+        "realValue": 456967.150966,
+        "realInvested": 446394.520221
+      },
+      {
+        "month": 46,
+        "invested": 500000.0,
+        "headlineValue": 581776.331581,
+        "postTaxValue": 581776.331581,
+        "realValue": 465318.406333,
+        "realInvested": 454392.755644
+      },
+      {
+        "month": 47,
+        "invested": 510000.0,
+        "headlineValue": 595044.401241,
+        "postTaxValue": 595044.401241,
+        "realValue": 473625.126555,
+        "realInvested": 462352.247836
+      },
+      {
+        "month": 48,
+        "invested": 520000.0,
+        "headlineValue": 608371.637567,
+        "postTaxValue": 608371.637567,
+        "realValue": 481887.319011,
+        "realInvested": 470273.184468
+      },
+      {
+        "month": 49,
+        "invested": 530000.0,
+        "headlineValue": 621971.169756,
+        "postTaxValue": 621971.169756,
+        "realValue": 490272.993693,
+        "realInvested": 478155.752303
+      },
+      {
+        "month": 50,
+        "invested": 540000.0,
+        "headlineValue": 635629.868612,
+        "postTaxValue": 635629.868612,
+        "realValue": 498612.533998,
+        "realInvested": 486000.137198
+      },
+      {
+        "month": 51,
+        "invested": 550000.0,
+        "headlineValue": 649347.734134,
+        "postTaxValue": 649347.734134,
+        "realValue": 506905.965289,
+        "realInvested": 493806.52411
+      },
+      {
+        "month": 52,
+        "invested": 560000.0,
+        "headlineValue": 663124.766323,
+        "postTaxValue": 663124.766323,
+        "realValue": 515153.314856,
+        "realInvested": 501575.097099
+      },
+      {
+        "month": 53,
+        "invested": 570000.0,
+        "headlineValue": 676960.965179,
+        "postTaxValue": 676960.965179,
+        "realValue": 523354.61189,
+        "realInvested": 509306.039337
+      },
+      {
+        "month": 54,
+        "invested": 580000.0,
+        "headlineValue": 690856.330701,
+        "postTaxValue": 690856.330701,
+        "realValue": 531509.887459,
+        "realInvested": 516999.533105
+      },
+      {
+        "month": 55,
+        "invested": 590000.0,
+        "headlineValue": 704810.86289,
+        "postTaxValue": 704810.86289,
+        "realValue": 539619.174484,
+        "realInvested": 524655.759802
+      },
+      {
+        "month": 56,
+        "invested": 600000.0,
+        "headlineValue": 718824.561745,
+        "postTaxValue": 718824.561745,
+        "realValue": 547682.507714,
+        "realInvested": 532274.899949
+      },
+      {
+        "month": 57,
+        "invested": 610000.0,
+        "headlineValue": 732897.427268,
+        "postTaxValue": 732897.427268,
+        "realValue": 555699.923705,
+        "realInvested": 539857.133192
+      },
+      {
+        "month": 58,
+        "invested": 620000.0,
+        "headlineValue": 747029.459457,
+        "postTaxValue": 747029.459457,
+        "realValue": 563671.460794,
+        "realInvested": 547402.638308
+      },
+      {
+        "month": 59,
+        "invested": 630000.0,
+        "headlineValue": 761220.658312,
+        "postTaxValue": 761220.658312,
+        "realValue": 571597.159075,
+        "realInvested": 554911.593206
+      },
+      {
+        "month": 60,
+        "invested": 640000.0,
+        "headlineValue": 775471.023834,
+        "postTaxValue": 775471.023834,
+        "realValue": 579477.060381,
+        "realInvested": 562384.174935
+      },
+      {
+        "month": 61,
+        "invested": 650000.0,
+        "headlineValue": 790059.227392,
+        "postTaxValue": 790059.227392,
+        "realValue": 587518.439007,
+        "realInvested": 569820.559685
+      },
+      {
+        "month": 62,
+        "invested": 660000.0,
+        "headlineValue": 804706.597616,
+        "postTaxValue": 804706.597616,
+        "realValue": 595512.101795,
+        "realInvested": 577220.922793
+      },
+      {
+        "month": 63,
+        "invested": 670000.0,
+        "headlineValue": 819413.134507,
+        "postTaxValue": 819413.134507,
+        "realValue": 603458.110236,
+        "realInvested": 584585.438747
+      },
+      {
+        "month": 64,
+        "invested": 680000.0,
+        "headlineValue": 834178.838065,
+        "postTaxValue": 834178.838065,
+        "realValue": 611356.527368,
+        "realInvested": 591914.281191
+      },
+      {
+        "month": 65,
+        "invested": 690000.0,
+        "headlineValue": 849003.70829,
+        "postTaxValue": 849003.70829,
+        "realValue": 619207.417763,
+        "realInvested": 599207.622924
+      },
+      {
+        "month": 66,
+        "invested": 700000.0,
+        "headlineValue": 863887.745181,
+        "postTaxValue": 863887.745181,
+        "realValue": 627010.8475,
+        "realInvested": 606465.635913
+      },
+      {
+        "month": 67,
+        "invested": 710000.0,
+        "headlineValue": 878830.948738,
+        "postTaxValue": 878830.948738,
+        "realValue": 634766.884145,
+        "realInvested": 613688.491287
+      },
+      {
+        "month": 68,
+        "invested": 720000.0,
+        "headlineValue": 893833.318963,
+        "postTaxValue": 893833.318963,
+        "realValue": 642475.596732,
+        "realInvested": 620876.359351
+      },
+      {
+        "month": 69,
+        "invested": 730000.0,
+        "headlineValue": 908894.855854,
+        "postTaxValue": 908894.855854,
+        "realValue": 650137.055739,
+        "realInvested": 628029.40958
+      },
+      {
+        "month": 70,
+        "invested": 740000.0,
+        "headlineValue": 924015.559411,
+        "postTaxValue": 924015.559411,
+        "realValue": 657751.333072,
+        "realInvested": 635147.810633
+      },
+      {
+        "month": 71,
+        "invested": 750000.0,
+        "headlineValue": 939195.429636,
+        "postTaxValue": 939195.429636,
+        "realValue": 665318.502039,
+        "realInvested": 642231.730348
+      },
+      {
+        "month": 72,
+        "invested": 760000.0,
+        "headlineValue": 954434.466527,
+        "postTaxValue": 954434.466527,
+        "realValue": 672838.637337,
+        "realInvested": 649281.335752
+      },
+      {
+        "month": 73,
+        "invested": 770000.0,
+        "headlineValue": 970081.53712,
+        "postTaxValue": 970081.53712,
+        "realValue": 680556.561205,
+        "realInvested": 656296.793064
+      },
+      {
+        "month": 74,
+        "invested": 780000.0,
+        "headlineValue": 985787.774381,
+        "postTaxValue": 985787.774381,
+        "realValue": 688225.233781,
+        "realInvested": 663278.267694
+      },
+      {
+        "month": 75,
+        "invested": 790000.0,
+        "headlineValue": 1001553.178308,
+        "postTaxValue": 1001553.178308,
+        "realValue": 695844.751025,
+        "realInvested": 670225.924255
+      },
+      {
+        "month": 76,
+        "invested": 800000.0,
+        "headlineValue": 1017377.748901,
+        "postTaxValue": 1017377.748901,
+        "realValue": 703415.210092,
+        "realInvested": 677139.92656
+      },
+      {
+        "month": 77,
+        "invested": 810000.0,
+        "headlineValue": 1033261.486161,
+        "postTaxValue": 1033261.486161,
+        "realValue": 710936.709314,
+        "realInvested": 684020.437629
+      },
+      {
+        "month": 78,
+        "invested": 820000.0,
+        "headlineValue": 1049204.390088,
+        "postTaxValue": 1049204.390088,
+        "realValue": 718409.34818,
+        "realInvested": 690867.619694
+      },
+      {
+        "month": 79,
+        "invested": 830000.0,
+        "headlineValue": 1065206.460682,
+        "postTaxValue": 1065206.460682,
+        "realValue": 725833.22732,
+        "realInvested": 697681.634198
+      },
+      {
+        "month": 80,
+        "invested": 840000.0,
+        "headlineValue": 1081267.697942,
+        "postTaxValue": 1081267.697942,
+        "realValue": 733208.448487,
+        "realInvested": 704462.641805
+      },
+      {
+        "month": 81,
+        "invested": 850000.0,
+        "headlineValue": 1097388.101869,
+        "postTaxValue": 1097388.101869,
+        "realValue": 740535.114537,
+        "realInvested": 711210.802399
+      },
+      {
+        "month": 82,
+        "invested": 860000.0,
+        "headlineValue": 1113567.672463,
+        "postTaxValue": 1113567.672463,
+        "realValue": 747813.329413,
+        "realInvested": 717926.27509
+      },
+      {
+        "month": 83,
+        "invested": 870000.0,
+        "headlineValue": 1129806.409723,
+        "postTaxValue": 1129806.409723,
+        "realValue": 755043.198128,
+        "realInvested": 724609.218217
+      },
+      {
+        "month": 84,
+        "invested": 880000.0,
+        "headlineValue": 1146104.31365,
+        "postTaxValue": 1146104.31365,
+        "realValue": 762224.826746,
+        "realInvested": 731259.789354
+      },
+      {
+        "month": 85,
+        "invested": 890000.0,
+        "headlineValue": 1162885.430839,
+        "postTaxValue": 1162885.430839,
+        "realValue": 769638.971497,
+        "realInvested": 737878.145308
+      },
+      {
+        "month": 86,
+        "invested": 900000.0,
+        "headlineValue": 1179725.714695,
+        "postTaxValue": 1179725.714695,
+        "realValue": 777002.372452,
+        "realInvested": 744464.442129
+      },
+      {
+        "month": 87,
+        "invested": 910000.0,
+        "headlineValue": 1196625.165217,
+        "postTaxValue": 1196625.165217,
+        "realValue": 784315.158484,
+        "realInvested": 751018.835111
+      },
+      {
+        "month": 88,
+        "invested": 920000.0,
+        "headlineValue": 1213583.782406,
+        "postTaxValue": 1213583.782406,
+        "realValue": 791577.459323,
+        "realInvested": 757541.478795
+      },
+      {
+        "month": 89,
+        "invested": 930000.0,
+        "headlineValue": 1230601.566262,
+        "postTaxValue": 1230601.566262,
+        "realValue": 798789.405539,
+        "realInvested": 764032.526973
+      },
+      {
+        "month": 90,
+        "invested": 940000.0,
+        "headlineValue": 1247678.516785,
+        "postTaxValue": 1247678.516785,
+        "realValue": 805951.128526,
+        "realInvested": 770492.132695
+      },
+      {
+        "month": 91,
+        "invested": 950000.0,
+        "headlineValue": 1264814.633974,
+        "postTaxValue": 1264814.633974,
+        "realValue": 813062.76049,
+        "realInvested": 776920.448265
+      },
+      {
+        "month": 92,
+        "invested": 960000.0,
+        "headlineValue": 1282009.917829,
+        "postTaxValue": 1282009.917829,
+        "realValue": 820124.43443,
+        "realInvested": 783317.625252
+      },
+      {
+        "month": 93,
+        "invested": 970000.0,
+        "headlineValue": 1299264.368352,
+        "postTaxValue": 1299264.368352,
+        "realValue": 827136.284124,
+        "realInvested": 789683.814492
+      },
+      {
+        "month": 94,
+        "invested": 980000.0,
+        "headlineValue": 1316577.985541,
+        "postTaxValue": 1316577.985541,
+        "realValue": 834098.444116,
+        "realInvested": 796019.166087
+      },
+      {
+        "month": 95,
+        "invested": 990000.0,
+        "headlineValue": 1333950.769397,
+        "postTaxValue": 1333950.769397,
+        "realValue": 841011.049697,
+        "realInvested": 802323.829415
+      },
+      {
+        "month": 96,
+        "invested": 1000000.0,
+        "headlineValue": 1351382.719919,
+        "postTaxValue": 1351382.719919,
+        "realValue": 847874.236895,
+        "realInvested": 808597.953129
+      },
+      {
+        "month": 97,
+        "invested": 1010000.0,
+        "headlineValue": 1369378.401012,
+        "postTaxValue": 1369378.401012,
+        "realValue": 855003.178638,
+        "realInvested": 814841.685161
+      },
+      {
+        "month": 98,
+        "invested": 1020000.0,
+        "headlineValue": 1387433.248772,
+        "postTaxValue": 1387433.248772,
+        "realValue": 862079.924145,
+        "realInvested": 821055.172728
+      },
+      {
+        "month": 99,
+        "invested": 1030000.0,
+        "headlineValue": 1405547.263198,
+        "postTaxValue": 1405547.263198,
+        "realValue": 869104.633736,
+        "realInvested": 827238.562333
+      },
+      {
+        "month": 100,
+        "invested": 1040000.0,
+        "headlineValue": 1423720.444291,
+        "postTaxValue": 1423720.444291,
+        "realValue": 876077.468267,
+        "realInvested": 833391.999771
+      },
+      {
+        "month": 101,
+        "invested": 1050000.0,
+        "headlineValue": 1441952.79205,
+        "postTaxValue": 1441952.79205,
+        "realValue": 882998.589113,
+        "realInvested": 839515.630128
+      },
+      {
+        "month": 102,
+        "invested": 1060000.0,
+        "headlineValue": 1460244.306476,
+        "postTaxValue": 1460244.306476,
+        "realValue": 889868.158159,
+        "realInvested": 845609.59779
+      },
+      {
+        "month": 103,
+        "invested": 1070000.0,
+        "headlineValue": 1478594.987569,
+        "postTaxValue": 1478594.987569,
+        "realValue": 896686.337783,
+        "realInvested": 851674.046441
+      },
+      {
+        "month": 104,
+        "invested": 1080000.0,
+        "headlineValue": 1497004.835329,
+        "postTaxValue": 1497004.835329,
+        "realValue": 903453.290848,
+        "realInvested": 857709.119071
+      },
+      {
+        "month": 105,
+        "invested": 1090000.0,
+        "headlineValue": 1515473.849755,
+        "postTaxValue": 1515473.849755,
+        "realValue": 910169.180684,
+        "realInvested": 863714.957976
+      },
+      {
+        "month": 106,
+        "invested": 1100000.0,
+        "headlineValue": 1534002.030848,
+        "postTaxValue": 1534002.030848,
+        "realValue": 916834.171082,
+        "realInvested": 869691.704764
+      },
+      {
+        "month": 107,
+        "invested": 1110000.0,
+        "headlineValue": 1552589.378607,
+        "postTaxValue": 1552589.378607,
+        "realValue": 923448.426274,
+        "realInvested": 875639.500356
+      },
+      {
+        "month": 108,
+        "invested": 1120000.0,
+        "headlineValue": 1571235.893033,
+        "postTaxValue": 1571235.893033,
+        "realValue": 930012.11093,
+        "realInvested": 881558.484992
+      },
+      {
+        "month": 109,
+        "invested": 1130000.0,
+        "headlineValue": 1590532.372067,
+        "postTaxValue": 1590532.372067,
+        "realValue": 936873.388629,
+        "realInvested": 887448.798229
+      },
+      {
+        "month": 110,
+        "invested": 1140000.0,
+        "headlineValue": 1609888.017768,
+        "postTaxValue": 1609888.017768,
+        "realValue": 943681.054986,
+        "realInvested": 893310.578953
+      },
+      {
+        "month": 111,
+        "invested": 1150000.0,
+        "headlineValue": 1629302.830135,
+        "postTaxValue": 1629302.830135,
+        "realValue": 950435.300391,
+        "realInvested": 899143.965374
+      },
+      {
+        "month": 112,
+        "invested": 1160000.0,
+        "headlineValue": 1648776.809169,
+        "postTaxValue": 1648776.809169,
+        "realValue": 957136.315462,
+        "realInvested": 904949.095032
+      },
+      {
+        "month": 113,
+        "invested": 1170000.0,
+        "headlineValue": 1668309.954869,
+        "postTaxValue": 1668309.954869,
+        "realValue": 963784.291033,
+        "realInvested": 910726.104803
+      },
+      {
+        "month": 114,
+        "invested": 1180000.0,
+        "headlineValue": 1687902.267236,
+        "postTaxValue": 1687902.267236,
+        "realValue": 970379.418146,
+        "realInvested": 916475.130898
+      },
+      {
+        "month": 115,
+        "invested": 1190000.0,
+        "headlineValue": 1707553.74627,
+        "postTaxValue": 1707553.74627,
+        "realValue": 976921.888036,
+        "realInvested": 922196.308871
+      },
+      {
+        "month": 116,
+        "invested": 1200000.0,
+        "headlineValue": 1727264.39197,
+        "postTaxValue": 1727264.39197,
+        "realValue": 983411.892126,
+        "realInvested": 927889.773616
+      },
+      {
+        "month": 117,
+        "invested": 1210000.0,
+        "headlineValue": 1747034.204338,
+        "postTaxValue": 1747034.204338,
+        "realValue": 989849.622012,
+        "realInvested": 933555.659376
+      },
+      {
+        "month": 118,
+        "invested": 1220000.0,
+        "headlineValue": 1766863.183371,
+        "postTaxValue": 1766863.183371,
+        "realValue": 996235.269456,
+        "realInvested": 939194.099742
+      },
+      {
+        "month": 119,
+        "invested": 1230000.0,
+        "headlineValue": 1786751.329072,
+        "postTaxValue": 1786751.329072,
+        "realValue": 1002569.026378,
+        "realInvested": 944805.227659
+      },
+      {
+        "month": 120,
+        "invested": 1230000.0,
+        "headlineValue": 1796698.641439,
+        "postTaxValue": 1796698.641439,
+        "realValue": 1003267.13707,
+        "realInvested": 944805.227659
+      }
+    ],
+    "summary": {
+      "totalInvested": 1230000.0,
+      "headlineValue": 1796698.641439,
+      "headlineProfit": 566698.641439,
+      "postTaxValue": 1796698.641439,
+      "postTaxProfit": 566698.641439,
+      "taxImpact": 0.0,
+      "realValue": 1003267.13707,
+      "realInvested": 944805.227659,
+      "realProfit": 58461.909411,
+      "headlineXirr": 0.071059,
+      "postTaxXirr": 0.071059,
+      "realReturn": 0.010433
+    },
+    "rejectedDeposits": 170000.0
+  },
+  "sip_10k_10yr_stepup10": {
+    "series": [
+      {
+        "month": 0,
+        "invested": 10000.0,
+        "headlineValue": 10000.0,
+        "postTaxValue": 10000.0,
+        "realValue": 10000.0,
+        "realInvested": 10000.0
+      },
+      {
+        "month": 1,
+        "invested": 20000.0,
+        "headlineValue": 20091.124684,
+        "postTaxValue": 20072.17075,
+        "realValue": 19974.941711,
+        "realInvested": 19951.560277
+      },
+      {
+        "month": 2,
+        "invested": 30000.0,
+        "headlineValue": 30274.204424,
+        "postTaxValue": 30217.169904,
+        "realValue": 29925.136654,
+        "realInvested": 29854.915472
+      },
+      {
+        "month": 3,
+        "invested": 40000.0,
+        "headlineValue": 40550.077156,
+        "postTaxValue": 40435.661108,
+        "realValue": 39850.895202,
+        "realInvested": 39710.299089
+      },
+      {
+        "month": 4,
+        "invested": 50000.0,
+        "headlineValue": 50919.588454,
+        "postTaxValue": 50728.314056,
+        "realValue": 49752.526587,
+        "realInvested": 49517.943501
+      },
+      {
+        "month": 5,
+        "invested": 60000.0,
+        "headlineValue": 61383.591597,
+        "postTaxValue": 61095.804545,
+        "realValue": 59630.338913,
+        "realInvested": 59278.079955
+      },
+      {
+        "month": 6,
+        "invested": 70000.0,
+        "headlineValue": 71942.947638,
+        "postTaxValue": 71538.814529,
+        "realValue": 69484.639162,
+        "realInvested": 68990.938578
+      },
+      {
+        "month": 7,
+        "invested": 80000.0,
+        "headlineValue": 82598.525478,
+        "postTaxValue": 82058.032178,
+        "realValue": 79315.733206,
+        "realInvested": 78656.748384
+      },
+      {
+        "month": 8,
+        "invested": 90000.0,
+        "headlineValue": 93351.201934,
+        "postTaxValue": 92654.151932,
+        "realValue": 89123.925811,
+        "realInvested": 88275.737275
+      },
+      {
+        "month": 9,
+        "invested": 100000.0,
+        "headlineValue": 104201.861815,
+        "postTaxValue": 103327.874558,
+        "realValue": 98909.520654,
+        "realInvested": 97848.13205
+      },
+      {
+        "month": 10,
+        "invested": 110000.0,
+        "headlineValue": 115151.397992,
+        "postTaxValue": 114079.90721,
+        "realValue": 108672.820325,
+        "realInvested": 107374.15841
+      },
+      {
+        "month": 11,
+        "invested": 120000.0,
+        "headlineValue": 126200.711472,
+        "postTaxValue": 124910.963486,
+        "realValue": 118414.126336,
+        "realInvested": 116854.040963
+      },
+      {
+        "month": 12,
+        "invested": 131000.0,
+        "headlineValue": 138350.711472,
+        "postTaxValue": 137060.963486,
+        "realValue": 129302.795741,
+        "realInvested": 127231.399453
+      },
+      {
+        "month": 13,
+        "invested": 142000.0,
+        "headlineValue": 150611.427963,
+        "postTaxValue": 149319.784584,
+        "realValue": 140185.361967,
+        "realInvested": 137558.490307
+      },
+      {
+        "month": 14,
+        "invested": 153000.0,
+        "headlineValue": 162983.869847,
+        "postTaxValue": 161688.418409,
+        "realValue": 151062.060228,
+        "realInvested": 147835.557019
+      },
+      {
+        "month": 15,
+        "invested": 164000.0,
+        "headlineValue": 175469.055216,
+        "postTaxValue": 174167.865625,
+        "realValue": 161933.125422,
+        "realInvested": 158062.841904
+      },
+      {
+        "month": 16,
+        "invested": 175000.0,
+        "headlineValue": 188068.011444,
+        "postTaxValue": 186759.136018,
+        "realValue": 172798.792143,
+        "realInvested": 168240.586105
+      },
+      {
+        "month": 17,
+        "invested": 186000.0,
+        "headlineValue": 200781.775262,
+        "postTaxValue": 199463.248571,
+        "realValue": 183659.294681,
+        "realInvested": 178369.029595
+      },
+      {
+        "month": 18,
+        "invested": 197000.0,
+        "headlineValue": 213611.392852,
+        "postTaxValue": 212281.231555,
+        "realValue": 194514.867031,
+        "realInvested": 188448.411185
+      },
+      {
+        "month": 19,
+        "invested": 208000.0,
+        "headlineValue": 226557.919927,
+        "postTaxValue": 225214.122611,
+        "realValue": 205365.742895,
+        "realInvested": 198478.968531
+      },
+      {
+        "month": 20,
+        "invested": 219000.0,
+        "headlineValue": 239622.421821,
+        "postTaxValue": 238262.968835,
+        "realValue": 216212.155689,
+        "realInvested": 208460.938135
+      },
+      {
+        "month": 21,
+        "invested": 230000.0,
+        "headlineValue": 252805.973577,
+        "postTaxValue": 251428.826865,
+        "realValue": 227054.338548,
+        "realInvested": 218394.555354
+      },
+      {
+        "month": 22,
+        "invested": 241000.0,
+        "headlineValue": 266109.660032,
+        "postTaxValue": 264712.762968,
+        "realValue": 237892.524331,
+        "realInvested": 228280.054407
+      },
+      {
+        "month": 23,
+        "invested": 252000.0,
+        "headlineValue": 279534.57591,
+        "postTaxValue": 278115.853125,
+        "realValue": 248726.945624,
+        "realInvested": 238117.668377
+      },
+      {
+        "month": 24,
+        "invested": 264100.0,
+        "headlineValue": 294181.82591,
+        "postTaxValue": 292763.103125,
+        "realValue": 260558.119549,
+        "realInvested": 248886.625301
+      },
+      {
+        "month": 25,
+        "invested": 276200.0,
+        "headlineValue": 308962.548513,
+        "postTaxValue": 307541.740795,
+        "realValue": 272385.205702,
+        "realInvested": 259603.417696
+      },
+      {
+        "month": 26,
+        "invested": 288300.0,
+        "headlineValue": 323877.959984,
+        "postTaxValue": 322452.963403,
+        "realValue": 284208.457658,
+        "realInvested": 270268.298246
+      },
+      {
+        "month": 27,
+        "invested": 300400.0,
+        "headlineValue": 338929.287672,
+        "postTaxValue": 337497.979122,
+        "realValue": 296028.128708,
+        "realInvested": 280881.51841
+      },
+      {
+        "month": 28,
+        "invested": 312500.0,
+        "headlineValue": 354117.770108,
+        "postTaxValue": 352678.00714,
+        "realValue": 307844.471865,
+        "realInvested": 291443.32843
+      },
+      {
+        "month": 29,
+        "invested": 324600.0,
+        "headlineValue": 369444.657112,
+        "postTaxValue": 367994.277751,
+        "realValue": 319657.739869,
+        "realInvested": 301953.977335
+      },
+      {
+        "month": 30,
+        "invested": 336700.0,
+        "headlineValue": 384911.209889,
+        "postTaxValue": 383448.032462,
+        "realValue": 331468.18519,
+        "realInvested": 312413.712948
+      },
+      {
+        "month": 31,
+        "invested": 348800.0,
+        "headlineValue": 400518.70114,
+        "postTaxValue": 399040.524092,
+        "realValue": 343276.060039,
+        "realInvested": 322822.781891
+      },
+      {
+        "month": 32,
+        "invested": 360900.0,
+        "headlineValue": 416268.415162,
+        "postTaxValue": 414773.016877,
+        "realValue": 355081.61637,
+        "realInvested": 333181.429593
+      },
+      {
+        "month": 33,
+        "invested": 373000.0,
+        "headlineValue": 432161.647957,
+        "postTaxValue": 430646.786574,
+        "realValue": 366885.105887,
+        "realInvested": 343489.900292
+      },
+      {
+        "month": 34,
+        "invested": 385100.0,
+        "headlineValue": 448199.707333,
+        "postTaxValue": 446663.120563,
+        "realValue": 378686.780046,
+        "realInvested": 353748.437045
+      },
+      {
+        "month": 35,
+        "invested": 397200.0,
+        "headlineValue": 464383.91302,
+        "postTaxValue": 462823.317957,
+        "realValue": 390486.890067,
+        "realInvested": 363957.281731
+      },
+      {
+        "month": 36,
+        "invested": 410510.0,
+        "headlineValue": 481925.59677,
+        "postTaxValue": 480365.001707,
+        "realValue": 403323.718327,
+        "realInvested": 375132.614388
+      },
+      {
+        "month": 37,
+        "invested": 423820.0,
+        "headlineValue": 499627.128559,
+        "postTaxValue": 498064.24007,
+        "realValue": 416158.666798,
+        "realInvested": 386253.814043
+      },
+      {
+        "month": 38,
+        "invested": 437130.0,
+        "headlineValue": 517489.964999,
+        "postTaxValue": 515922.468758,
+        "realValue": 428992.008603,
+        "realInvested": 397321.142916
+      },
+      {
+        "month": 39,
+        "invested": 450440.0,
+        "headlineValue": 535515.575971,
+        "postTaxValue": 533941.136566,
+        "realValue": 441824.016612,
+        "realInvested": 408334.861954
+      },
+      {
+        "month": 40,
+        "invested": 463750.0,
+        "headlineValue": 553705.444755,
+        "postTaxValue": 552121.705489,
+        "realValue": 454654.963448,
+        "realInvested": 419295.230843
+      },
+      {
+        "month": 41,
+        "invested": 477060.0,
+        "headlineValue": 572061.068143,
+        "postTaxValue": 570465.650847,
+        "realValue": 467485.121494,
+        "realInvested": 430202.508008
+      },
+      {
+        "month": 42,
+        "invested": 490370.0,
+        "headlineValue": 590583.956571,
+        "postTaxValue": 588974.461401,
+        "realValue": 480314.762899,
+        "realInvested": 441056.950625
+      },
+      {
+        "month": 43,
+        "invested": 503680.0,
+        "headlineValue": 609275.634234,
+        "postTaxValue": 607649.639482,
+        "realValue": 493144.15958,
+        "realInvested": 451858.814623
+      },
+      {
+        "month": 44,
+        "invested": 516990.0,
+        "headlineValue": 628137.639221,
+        "postTaxValue": 626492.701107,
+        "realValue": 505973.583235,
+        "realInvested": 462608.354691
+      },
+      {
+        "month": 45,
+        "invested": 530300.0,
+        "headlineValue": 647171.523632,
+        "postTaxValue": 645505.176111,
+        "realValue": 518803.305342,
+        "realInvested": 473305.824285
+      },
+      {
+        "month": 46,
+        "invested": 543610.0,
+        "headlineValue": 666378.853714,
+        "postTaxValue": 664688.608267,
+        "realValue": 531633.597169,
+        "realInvested": 483951.475632
+      },
+      {
+        "month": 47,
+        "invested": 556920.0,
+        "headlineValue": 685761.209986,
+        "postTaxValue": 684044.555416,
+        "realValue": 544464.729779,
+        "realInvested": 494545.55974
+      },
+      {
+        "month": 48,
+        "invested": 571561.0,
+        "headlineValue": 706651.187367,
+        "postTaxValue": 704695.717546,
+        "realValue": 558185.012379,
+        "realInvested": 506142.603063
+      },
+      {
+        "month": 49,
+        "invested": 586202.0,
+        "headlineValue": 727731.524008,
+        "postTaxValue": 724937.994385,
+        "realValue": 571437.291681,
+        "realInvested": 517683.47063
+      },
+      {
+        "month": 50,
+        "invested": 600843.0,
+        "headlineValue": 749003.954551,
+        "postTaxValue": 745346.43826,
+        "realValue": 584678.434163,
+        "realInvested": 529168.434555
+      },
+      {
+        "month": 51,
+        "invested": 615484.0,
+        "headlineValue": 770470.229446,
+        "postTaxValue": 765922.563363,
+        "realValue": 597908.787402,
+        "realInvested": 540597.765632
+      },
+      {
+        "month": 52,
+        "invested": 630125.0,
+        "headlineValue": 792132.115093,
+        "postTaxValue": 786667.897684,
+        "realValue": 611128.698194,
+        "realInvested": 551971.733347
+      },
+      {
+        "month": 53,
+        "invested": 644766.0,
+        "headlineValue": 813991.39399,
+        "postTaxValue": 807583.983137,
+        "realValue": 624338.512564,
+        "realInvested": 563290.605877
+      },
+      {
+        "month": 54,
+        "invested": 659407.0,
+        "headlineValue": 836049.864876,
+        "postTaxValue": 828672.375684,
+        "realValue": 637538.575776,
+        "realInvested": 574554.650102
+      },
+      {
+        "month": 55,
+        "invested": 674048.0,
+        "headlineValue": 858309.342881,
+        "postTaxValue": 849934.645471,
+        "realValue": 650729.232342,
+        "realInvested": 585764.131609
+      },
+      {
+        "month": 56,
+        "invested": 688689.0,
+        "headlineValue": 880771.659677,
+        "postTaxValue": 871372.376947,
+        "realValue": 663910.826031,
+        "realInvested": 596919.314699
+      },
+      {
+        "month": 57,
+        "invested": 703330.0,
+        "headlineValue": 903438.663626,
+        "postTaxValue": 892987.169002,
+        "realValue": 677083.699876,
+        "realInvested": 608020.46239
+      },
+      {
+        "month": 58,
+        "invested": 717971.0,
+        "headlineValue": 926312.219933,
+        "postTaxValue": 914780.635094,
+        "realValue": 690248.196188,
+        "realInvested": 619067.83643
+      },
+      {
+        "month": 59,
+        "invested": 732612.0,
+        "headlineValue": 949394.2108,
+        "postTaxValue": 936754.403386,
+        "realValue": 703404.65656,
+        "realInvested": 630061.697296
+      },
+      {
+        "month": 60,
+        "invested": 748717.1,
+        "headlineValue": 974150.63558,
+        "postTaxValue": 960386.155945,
+        "realValue": 717656.404137,
+        "realInvested": 642096.364896
+      },
+      {
+        "month": 61,
+        "invested": 764822.2,
+        "headlineValue": 999132.652499,
+        "postTaxValue": 984213.133023,
+        "realValue": 731898.753303,
+        "realInvested": 654072.7369
+      },
+      {
+        "month": 62,
+        "invested": 780927.3,
+        "headlineValue": 1024342.31726,
+        "postTaxValue": 1008237.113597,
+        "realValue": 746132.073982,
+        "realInvested": 665991.095689
+      },
+      {
+        "month": 63,
+        "invested": 797032.4,
+        "headlineValue": 1049781.704294,
+        "postTaxValue": 1032459.892856,
+        "realValue": 760356.735326,
+        "realInvested": 677851.722279
+      },
+      {
+        "month": 64,
+        "invested": 813137.5,
+        "headlineValue": 1075452.90694,
+        "postTaxValue": 1056883.282346,
+        "realValue": 774573.105723,
+        "realInvested": 689654.896322
+      },
+      {
+        "month": 65,
+        "invested": 829242.6,
+        "headlineValue": 1101358.03761,
+        "postTaxValue": 1081509.110123,
+        "realValue": 788781.552811,
+        "realInvested": 701400.896118
+      },
+      {
+        "month": 66,
+        "invested": 845347.7,
+        "headlineValue": 1127499.227966,
+        "postTaxValue": 1106339.220897,
+        "realValue": 802982.44348,
+        "realInvested": 713089.998616
+      },
+      {
+        "month": 67,
+        "invested": 861452.8,
+        "headlineValue": 1153878.629093,
+        "postTaxValue": 1131375.476192,
+        "realValue": 817176.14389,
+        "realInvested": 724722.479425
+      },
+      {
+        "month": 68,
+        "invested": 877557.9,
+        "headlineValue": 1180498.411681,
+        "postTaxValue": 1156619.754493,
+        "realValue": 831363.019475,
+        "realInvested": 736298.61282
+      },
+      {
+        "month": 69,
+        "invested": 893663.0,
+        "headlineValue": 1207360.766197,
+        "postTaxValue": 1182073.951404,
+        "realValue": 845543.434955,
+        "realInvested": 747818.671745
+      },
+      {
+        "month": 70,
+        "invested": 909768.1,
+        "headlineValue": 1234467.903071,
+        "postTaxValue": 1207739.9798,
+        "realValue": 859717.754345,
+        "realInvested": 759282.927824
+      },
+      {
+        "month": 71,
+        "invested": 925873.2,
+        "headlineValue": 1261822.052874,
+        "postTaxValue": 1233619.769989,
+        "realValue": 873886.340965,
+        "realInvested": 770691.651365
+      },
+      {
+        "month": 72,
+        "invested": 943588.81,
+        "headlineValue": 1291035.976504,
+        "postTaxValue": 1261338.912847,
+        "realValue": 889194.161679,
+        "realInvested": 783180.457364
+      },
+      {
+        "month": 73,
+        "invested": 961304.42,
+        "headlineValue": 1320516.111091,
+        "postTaxValue": 1289288.514532,
+        "realValue": 904494.853551,
+        "realInvested": 795608.767934
+      },
+      {
+        "month": 74,
+        "invested": 979020.03,
+        "headlineValue": 1350264.882473,
+        "postTaxValue": 1317470.675091,
+        "realValue": 919788.809446,
+        "realInvested": 807976.876112
+      },
+      {
+        "month": 75,
+        "invested": 996735.64,
+        "headlineValue": 1380284.738596,
+        "postTaxValue": 1345887.513711,
+        "realValue": 935076.421472,
+        "realInvested": 820285.073516
+      },
+      {
+        "month": 76,
+        "invested": 1014451.25,
+        "headlineValue": 1410578.149711,
+        "postTaxValue": 1374541.168888,
+        "realValue": 950358.080995,
+        "realInvested": 832533.650354
+      },
+      {
+        "month": 77,
+        "invested": 1032166.86,
+        "headlineValue": 1441147.608578,
+        "postTaxValue": 1403433.798605,
+        "realValue": 965634.178649,
+        "realInvested": 844722.895424
+      },
+      {
+        "month": 78,
+        "invested": 1049882.47,
+        "headlineValue": 1471995.630674,
+        "postTaxValue": 1432567.58051,
+        "realValue": 980905.104343,
+        "realInvested": 856853.09613
+      },
+      {
+        "month": 79,
+        "invested": 1067598.08,
+        "headlineValue": 1503124.754398,
+        "postTaxValue": 1461944.712095,
+        "realValue": 996171.247275,
+        "realInvested": 868924.538479
+      },
+      {
+        "month": 80,
+        "invested": 1085313.69,
+        "headlineValue": 1534537.541279,
+        "postTaxValue": 1491567.410877,
+        "realValue": 1011432.99594,
+        "realInvested": 880937.507096
+      },
+      {
+        "month": 81,
+        "invested": 1103029.3,
+        "headlineValue": 1566236.576189,
+        "postTaxValue": 1521437.914578,
+        "realValue": 1026690.738139,
+        "realInvested": 892892.285226
+      },
+      {
+        "month": 82,
+        "invested": 1120744.91,
+        "headlineValue": 1598224.467554,
+        "postTaxValue": 1551558.481313,
+        "realValue": 1041944.860993,
+        "realInvested": 904789.154742
+      },
+      {
+        "month": 83,
+        "invested": 1138460.52,
+        "headlineValue": 1630503.84757,
+        "postTaxValue": 1581931.389774,
+        "realValue": 1057195.750949,
+        "realInvested": 916628.396152
+      },
+      {
+        "month": 84,
+        "invested": 1157947.691,
+        "headlineValue": 1664848.933417,
+        "postTaxValue": 1614344.946691,
+        "realValue": 1073631.590637,
+        "realInvested": 929588.47785
+      },
+      {
+        "month": 85,
+        "invested": 1177434.862,
+        "headlineValue": 1699506.987775,
+        "postTaxValue": 1647029.527035,
+        "realValue": 1090062.76766,
+        "realInvested": 942485.781272
+      },
+      {
+        "month": 86,
+        "invested": 1196922.033,
+        "headlineValue": 1734480.86256,
+        "postTaxValue": 1679987.6005,
+        "realValue": 1106489.699273,
+        "realInvested": 955320.610513
+      },
+      {
+        "month": 87,
+        "invested": 1216409.204,
+        "headlineValue": 1769773.435674,
+        "postTaxValue": 1713221.659282,
+        "realValue": 1122912.802,
+        "realInvested": 968093.268197
+      },
+      {
+        "month": 88,
+        "invested": 1235896.375,
+        "headlineValue": 1805387.611247,
+        "postTaxValue": 1746734.218288,
+        "realValue": 1139332.491642,
+        "realInvested": 980804.055481
+      },
+      {
+        "month": 89,
+        "invested": 1255383.546,
+        "headlineValue": 1841326.319871,
+        "postTaxValue": 1780527.815344,
+        "realValue": 1155749.18329,
+        "realInvested": 993453.272063
+      },
+      {
+        "month": 90,
+        "invested": 1274870.717,
+        "headlineValue": 1877592.518843,
+        "postTaxValue": 1814605.011399,
+        "realValue": 1172163.291338,
+        "realInvested": 1006041.216192
+      },
+      {
+        "month": 91,
+        "invested": 1294357.888,
+        "headlineValue": 1914189.192408,
+        "postTaxValue": 1848968.390741,
+        "realValue": 1188575.229488,
+        "realInvested": 1018568.184667
+      },
+      {
+        "month": 92,
+        "invested": 1313845.059,
+        "headlineValue": 1951119.352006,
+        "postTaxValue": 1883620.561206,
+        "realValue": 1204985.410764,
+        "realInvested": 1031034.472855
+      },
+      {
+        "month": 93,
+        "invested": 1333332.23,
+        "headlineValue": 1988386.036518,
+        "postTaxValue": 1918564.154393,
+        "realValue": 1221394.247524,
+        "realInvested": 1043440.374688
+      },
+      {
+        "month": 94,
+        "invested": 1352819.401,
+        "headlineValue": 2025992.312516,
+        "postTaxValue": 1953801.825884,
+        "realValue": 1237802.151469,
+        "realInvested": 1055786.182676
+      },
+      {
+        "month": 95,
+        "invested": 1372306.572,
+        "headlineValue": 2063941.274517,
+        "postTaxValue": 1989336.255457,
+        "realValue": 1254209.533653,
+        "realInvested": 1068072.187913
+      },
+      {
+        "month": 96,
+        "invested": 1393742.4601,
+        "headlineValue": 2104184.762337,
+        "postTaxValue": 2027134.755313,
+        "realValue": 1271849.42386,
+        "realInvested": 1081521.329298
+      },
+      {
+        "month": 97,
+        "invested": 1415178.3482,
+        "headlineValue": 2144794.967669,
+        "postTaxValue": 2065250.91431,
+        "realValue": 1289487.328787,
+        "realInvested": 1094905.323414
+      },
+      {
+        "month": 98,
+        "invested": 1436614.2363,
+        "headlineValue": 2185775.232216,
+        "postTaxValue": 2103687.627108,
+        "realValue": 1307123.691613,
+        "realInvested": 1108224.485834
+      },
+      {
+        "month": 99,
+        "invested": 1458050.1244,
+        "headlineValue": 2227128.928129,
+        "postTaxValue": 2142447.814742,
+        "realValue": 1324758.95481,
+        "realInvested": 1121479.130601
+      },
+      {
+        "month": 100,
+        "invested": 1479486.0125,
+        "headlineValue": 2268859.458292,
+        "postTaxValue": 2181534.424867,
+        "realValue": 1342393.560154,
+        "realInvested": 1134669.570235
+      },
+      {
+        "month": 101,
+        "invested": 1500921.9006,
+        "headlineValue": 2310970.256593,
+        "postTaxValue": 2220950.431998,
+        "realValue": 1360027.948735,
+        "realInvested": 1147796.115745
+      },
+      {
+        "month": 102,
+        "invested": 1522357.7887,
+        "headlineValue": 2353464.788215,
+        "postTaxValue": 2260698.837754,
+        "realValue": 1377662.560972,
+        "realInvested": 1160859.076633
+      },
+      {
+        "month": 103,
+        "invested": 1543793.6768,
+        "headlineValue": 2396346.549915,
+        "postTaxValue": 2300782.671107,
+        "realValue": 1395297.836619,
+        "realInvested": 1173858.7609
+      },
+      {
+        "month": 104,
+        "invested": 1565229.5649,
+        "headlineValue": 2439619.070315,
+        "postTaxValue": 2341204.988631,
+        "realValue": 1412934.214781,
+        "realInvested": 1186795.475057
+      },
+      {
+        "month": 105,
+        "invested": 1586665.453,
+        "headlineValue": 2483285.910192,
+        "postTaxValue": 2381968.874752,
+        "realValue": 1430572.133923,
+        "realInvested": 1199669.524129
+      },
+      {
+        "month": 106,
+        "invested": 1608101.3411,
+        "headlineValue": 2527350.662768,
+        "postTaxValue": 2423077.442003,
+        "realValue": 1448212.031882,
+        "realInvested": 1212481.211665
+      },
+      {
+        "month": 107,
+        "invested": 1629537.2292,
+        "headlineValue": 2571816.954011,
+        "postTaxValue": 2464533.831279,
+        "realValue": 1465854.345878,
+        "realInvested": 1225230.83974
+      },
+      {
+        "month": 108,
+        "invested": 1653116.70611,
+        "headlineValue": 2618832.03174,
+        "postTaxValue": 2508502.280902,
+        "realValue": 1484778.645827,
+        "realInvested": 1239187.495894
+      },
+      {
+        "month": 109,
+        "invested": 1676696.18302,
+        "headlineValue": 2666275.532881,
+        "postTaxValue": 2552841.935289,
+        "realValue": 1503703.864536,
+        "realInvested": 1253076.546393
+      },
+      {
+        "month": 110,
+        "invested": 1700275.65993,
+        "headlineValue": 2714151.361429,
+        "postTaxValue": 2597556.177031,
+        "realValue": 1522630.472723,
+        "realInvested": 1266898.318715
+      },
+      {
+        "month": 111,
+        "invested": 1723855.13684,
+        "headlineValue": 2762463.456953,
+        "postTaxValue": 2642648.419545,
+        "realValue": 1541558.940427,
+        "realInvested": 1280653.138756
+      },
+      {
+        "month": 112,
+        "invested": 1747434.61375,
+        "headlineValue": 2811215.794922,
+        "postTaxValue": 2688122.107351,
+        "realValue": 1560489.737018,
+        "realInvested": 1294341.330829
+      },
+      {
+        "month": 113,
+        "invested": 1771014.09066,
+        "headlineValue": 2860412.387033,
+        "postTaxValue": 2733980.716356,
+        "realValue": 1579423.331212,
+        "realInvested": 1307963.217679
+      },
+      {
+        "month": 114,
+        "invested": 1794593.56757,
+        "headlineValue": 2910057.281536,
+        "postTaxValue": 2780227.754144,
+        "realValue": 1598360.191078,
+        "realInvested": 1321519.120488
+      },
+      {
+        "month": 115,
+        "invested": 1818173.04448,
+        "headlineValue": 2960154.563574,
+        "postTaxValue": 2826866.760258,
+        "realValue": 1617300.784055,
+        "realInvested": 1335009.358878
+      },
+      {
+        "month": 116,
+        "invested": 1841752.52139,
+        "headlineValue": 3010708.355513,
+        "postTaxValue": 2873901.306498,
+        "realValue": 1636245.576962,
+        "realInvested": 1348434.250928
+      },
+      {
+        "month": 117,
+        "invested": 1865331.9983,
+        "headlineValue": 3061722.817285,
+        "postTaxValue": 2921334.997211,
+        "realValue": 1655195.03601,
+        "realInvested": 1361794.113172
+      },
+      {
+        "month": 118,
+        "invested": 1888911.47521,
+        "headlineValue": 3113202.14673,
+        "postTaxValue": 2969171.469589,
+        "realValue": 1674149.626811,
+        "realInvested": 1375089.260614
+      },
+      {
+        "month": 119,
+        "invested": 1912490.95212,
+        "headlineValue": 3165150.57994,
+        "postTaxValue": 3017414.393966,
+        "realValue": 1693109.814396,
+        "realInvested": 1388320.006731
+      },
+      {
+        "month": 120,
+        "invested": 1912490.95212,
+        "headlineValue": 3193992.914698,
+        "postTaxValue": 3042507.225205,
+        "realValue": 1698920.143281,
+        "realInvested": 1388320.006731
+      }
+    ],
+    "summary": {
+      "totalInvested": 1912490.95212,
+      "headlineValue": 3193992.914698,
+      "headlineProfit": 1281501.962578,
+      "postTaxValue": 3042507.225205,
+      "postTaxProfit": 1130016.273085,
+      "taxImpact": 151485.689493,
+      "realValue": 1698920.143281,
+      "realInvested": 1388320.006731,
+      "realProfit": 310600.13655,
+      "headlineXirr": 0.115,
+      "postTaxXirr": 0.104474,
+      "realReturn": 0.041957
+    }
+  }
+}

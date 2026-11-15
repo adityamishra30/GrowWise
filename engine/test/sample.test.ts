@@ -25,7 +25,7 @@ describe("GrowWise Engine - Foundation & Formatting Suite", () => {
   it("selects correct versioned tax rules as of date", () => {
     // Post Finance Act 2024 (effective 2024-07-23)
     const post2024Rules = getTaxRules("2024-08-01");
-    expect(post2024Rules.versionId).toBe("v2024_07");
+    expect(post2024Rules.versionId).toBe("2024-07-23");
     expect(post2024Rules.equityLtcgRate).toBe(0.125);
     expect(post2024Rules.equityLtcgExemptionLimit).toBe(125000);
     expect(post2024Rules.equityStcgRate).toBe(0.2);
@@ -33,7 +33,7 @@ describe("GrowWise Engine - Foundation & Formatting Suite", () => {
 
     // Pre Finance Act 2024 (e.g. 2022)
     const pre2024Rules = getTaxRules("2022-05-15");
-    expect(pre2024Rules.versionId).toBe("v2018_04");
+    expect(pre2024Rules.versionId).toBe("2018-04-01");
     expect(pre2024Rules.equityLtcgRate).toBe(0.1);
     expect(pre2024Rules.equityLtcgExemptionLimit).toBe(100000);
     expect(pre2024Rules.equityStcgRate).toBe(0.15);
@@ -42,22 +42,22 @@ describe("GrowWise Engine - Foundation & Formatting Suite", () => {
   it("loads configured instrument rules correctly", () => {
     const fdRule = getInstrumentRule("fd");
     expect(fdRule).toBeDefined();
-    expect(fdRule?.compoundingFrequency).toBe("quarterly");
-    expect(fdRule?.taxTreatment).toBe("slab_rate");
+    expect(fdRule?.creditEveryMonths).toBe(3);
+    expect(fdRule?.taxRule).toBe("slab");
 
     const ppfRule = getInstrumentRule("ppf");
     expect(ppfRule).toBeDefined();
     expect(ppfRule?.annualDepositCap).toBe(150000);
-    expect(ppfRule?.compoundingFrequency).toBe("yearly");
-    expect(ppfRule?.taxTreatment).toBe("exempt");
+    expect(ppfRule?.creditEveryMonths).toBe(12);
+    expect(ppfRule?.taxRule).toBe("exempt");
   });
 
   it("loads default illustrative rates with notes and senior citizen bonus", () => {
     const defaults = getDefaultRates();
     expect(defaults.rates.fd).toBe(7.1);
     expect(defaults.rates.ppf).toBe(7.1);
-    expect(defaults.seniorCitizenBonus).toBe(0.5);
-    expect(defaults.defaultInflation).toBe(6.0);
+    expect(defaults.seniorBonus).toBe(0.5);
+    expect(defaults.inflation).toBe(6.0);
     expect(defaults.rateNotes).toContain("illustrative");
     expect(defaults.rateNotes).toContain("PPF");
   });

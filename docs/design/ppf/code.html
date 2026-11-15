@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface":"#0d1c2e","on-primary":"#ffffff","tertiary-container":"#381a00","surface-dim":"#ccdbf3","surface-container-lowest":"#ffffff","secondary-container":"#82f5c1","primary-fixed":"#e3dfff","surface-variant":"#d5e3fc","surface-container":"#e6eeff","outline":"#787680","primary-fixed-dim":"#c4c1fb","secondary-fixed-dim":"#68dba9","inverse-surface":"#233144","surface":"#f8f9ff","on-secondary-fixed":"#002114","error":"#ba1a1a","error-container":"#ffdad6","on-primary-fixed":"#181445","on-tertiary-fixed-variant":"#6e3900","primary":"#070235","tertiary":"#170700","background":"#f8f9ff","tertiary-fixed-dim":"#ffb77d","on-tertiary":"#ffffff","inverse-on-surface":"#eaf1ff","on-surface-variant":"#47464f","on-secondary-container":"#00714e","primary-container":"#1e1b4b","on-tertiary-fixed":"#2f1500","secondary-fixed":"#85f8c4","surface-tint":"#5b598c","outline-variant":"#c8c5d0","tertiary-fixed":"#ffdcc3","inverse-primary":"#c4c1fb","surface-container-low":"#eff4ff","on-error-container":"#93000a","on-error":"#ffffff","on-primary-container":"#8683ba","on-secondary-fixed-variant":"#005137","surface-container-highest":"#d5e3fc","on-background":"#0d1c2e","on-primary-fixed-variant":"#444173","on-tertiary-container":"#cf7100","on-secondary":"#ffffff","surface-container-high":"#dce9ff","surface-bright":"#f8f9ff","secondary":"#006c4a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-mobile":"1rem","space-md":"1rem","margin-mobile":"1rem","space-xs":"0.25rem","gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","space-2xl":"3rem","margin":"2rem","space-sm":"0.5rem"},fontFamily:{"numeric-lg":["Inter"],"headline-xl":["Inter"],"numeric-md":["Inter"],"display-lg":["Inter"],"body-sm":["Inter"],"label-lg":["Inter"],"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-lg":["Inter"],"headline-xl-mobile":["Inter"],"display-lg-mobile":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"]},fontSize:{"numeric-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"numeric-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group" data-path="compare" href="#"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8"></path><path d="M14 8h7v7"></path></svg></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">GrowWise</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">India Fintech</span></div></a><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary font-label-lg rounded-lg shadow-sm"><div class="relative group"><button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span>Calculators</span><span class="material-symbols-outlined text-[18px]">expand_more</span></button></div><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="compare" href="#">Compare</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="live-rates" href="#">Live Rates</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="ai-advisor" href="#">AI Advisor</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="learn" href="#">Learn</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low rounded-lg p-space-xs border border-outline-variant/20"><button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-primary shadow-xs font-semibold" type="button">EN</button><button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface font-semibold" type="button">हि</button></div><button aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><a class="hidden sm:inline-flex items-center justify-center px-space-lg py-2 rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high border border-outline-variant/50 transition-colors" data-path="login" href="#">Login</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full bg-surface pb-space-2xl">
+<!-- Sticky / Sub-Header Context Bar -->
+<section class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-space-sm shadow-sm">
+<div class="max-w-[1440px] mx-auto px-margin flex flex-col md:flex-row md:items-center justify-between gap-space-sm text-on-surface">
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant flex-wrap">
+<a class="hover:text-primary transition-colors" href="#">Calculators</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Public Provident Fund (PPF) Calculator</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          Rates as of 13 Nov 2026 • MoF Notified 7.10% • 100% Sovereign Guarantee
+        </span>
+</div>
+</div>
+</section>
+<!-- Title & Action Command Bar -->
+<section class="w-full py-space-lg bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-1 max-w-3xl">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm tracking-wider uppercase">Sovereign Wealth Asset</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Sec 10(11) • EEE Tax Status</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight font-bold">Public Provident Fund (PPF) Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Calculate 15-year statutory EEE tax-free compounding, quarterly notified interest accumulation, and true inflation-adjusted purchasing power with institutional precision.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start lg:self-auto">
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm" id="btn-save">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+          Save Scenario
+        </button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm" id="btn-share">
+<span class="material-symbols-outlined text-[18px]">share</span>
+          Share Link
+        </button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-lg text-label-lg transition-colors shadow-sm" id="btn-export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+          Export CSV / PDF
+        </button>
+</div>
+</div>
+</section>
+<!-- Main 12-Column Grid (4:8 Split) -->
+<main class="w-full max-w-[1440px] mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN: 4 Columns (Parameters & Form Controls) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-20">
+<!-- Parameters Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Deposit Parameters</h2>
+</div>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" id="btn-reset">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span>
+              Reset
+            </button>
+</div>
+<!-- Frequency Segmented Control -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Deposit Mode</label>
+<div class="grid grid-cols-2 p-1 bg-surface-container rounded-lg gap-1">
+<button class="py-2 px-3 rounded-md font-label-md text-label-md font-semibold text-center bg-surface-container-lowest text-primary shadow-xs transition-all" id="mode-yearly">
+                Yearly (Lump sum)
+              </button>
+<button class="py-2 px-3 rounded-md font-label-md text-label-md font-medium text-center text-on-surface-variant hover:text-on-surface transition-all" id="mode-monthly">
+                Monthly (by 5th)
+              </button>
+</div>
+</div>
+<!-- Deposit Amount Input & Slider -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="input-deposit" id="label-deposit">Annual Contribution</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-numeric-md text-numeric-md text-on-surface-variant">₹</span>
+<input class="w-36 pl-7 pr-3 py-1.5 text-right font-numeric-md text-numeric-md font-semibold bg-surface-container-low rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-on-surface" id="input-deposit" type="text" value="1,50,000"/>
+</div>
+</div>
+<!-- Slider -->
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-[#7C3AED]" id="slider-deposit" max="150000" min="500" step="500" type="range" value="150000"/>
+<!-- Quick Chips -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<button class="chip-deposit px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" data-val="10000" type="button">₹10K</button>
+<button class="chip-deposit px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" data-val="25000" type="button">₹25K</button>
+<button class="chip-deposit px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" data-val="50000" type="button">₹50K</button>
+<button class="chip-deposit px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" data-val="100000" type="button">₹1.0L</button>
+<button class="chip-deposit active-chip px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm transition-colors" data-val="150000" type="button">₹1.5L (Max Limit)</button>
+</div>
+<!-- Excess Deposit Alert (Conditional Amber Box) -->
+<div class="hidden p-space-sm rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-start gap-2 text-body-sm font-body-sm leading-snug" id="excess-deposit-alert">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container mt-0.5">warning</span>
+<span><strong>Excess Limit Warning:</strong> Under Sec 80C and PPF Rules, max ₹1,50,000 per FY qualifies. Amounts deposited above ₹1.5L earn zero interest and are refunded.</span>
+</div>
+<!-- Inline Notes -->
+<div class="p-space-sm bg-surface-container-low/70 rounded-lg flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-semibold text-label-sm">Sec 80C Deduction Limit</span>
+</div>
+<p>Statutory rule: Min ₹500/yr, Max ₹1,50,000/yr. Deposits qualify for tax deduction under Section 80C.</p>
+<p class="text-[11px] text-tertiary font-medium">💡 Pro-Tip: Deposit before the 5th of the month to earn interest for that full month.</p>
+</div>
+</div>
+<!-- Existing PPF Balance -->
+<div class="flex flex-col gap-space-xs pt-2 border-t border-outline-variant/20">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="input-existing">Existing Balance (Optional)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-numeric-md text-numeric-md text-on-surface-variant">₹</span>
+<input class="w-32 pl-7 pr-3 py-1 text-right font-numeric-md text-numeric-md font-semibold bg-surface-container-low rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-on-surface" id="input-existing" type="text" value="0"/>
+</div>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-[#7C3AED]" id="slider-existing" max="1000000" min="0" step="10000" type="range" value="0"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Current accumulated corpus before this financial year</span>
+</div>
+<!-- Start Financial Year & Tenure -->
+<div class="grid grid-cols-2 gap-space-md pt-2 border-t border-outline-variant/20">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Start FY</label>
+<select class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="select-fy">
+<option selected="" value="2025">FY 2025-26</option>
+<option value="2026">FY 2026-27</option>
+<option value="2027">FY 2027-28</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Statutory Tenure</label>
+<div class="px-3 py-2 bg-surface-container-low rounded-lg text-on-surface font-numeric-md text-numeric-md font-semibold flex items-center justify-between">
+<span id="tenure-display">15 Years</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+</div>
+</div>
+</div>
+<!-- 5-Year Extension Toggle -->
+<div class="p-space-sm bg-surface-container rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Extend in 5-Year Blocks</span>
+<select class="px-2 py-1 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm rounded focus:outline-none" id="select-extension">
+<option selected="" value="15">15 Yrs (Default)</option>
+<option value="20">+5 Yrs (20 Years)</option>
+<option value="25">+10 Yrs (25 Years)</option>
+</select>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+              Partial loan allowed from Year 3 to 6; partial tax-free withdrawal permitted from Year 7 onwards.
+            </p>
+</div>
+<!-- Notified Interest Rate Indicator -->
+<div class="flex flex-col gap-1.5 p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold uppercase">Interest Rate</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-bold">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+                Notified Rate
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-primary font-bold">7.10% <span class="text-on-surface-variant font-body-md text-body-md">p.a.</span></span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Q3 FY26 Prescribed</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Resets quarterly by Dept of Economic Affairs. Compounded annually on March 31.</span>
+</div>
+<!-- Tax Slab & Inflation Reality Parameters -->
+<div class="flex flex-col gap-space-md pt-2 border-t border-outline-variant/20">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Investor Tax Slab</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+                100% Tax Immune
+              </span>
+</div>
+<select class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="select-tax-slab">
+<option value="0">0% (Nil Slab)</option>
+<option value="5">5% Bracket</option>
+<option value="10">10% Bracket</option>
+<option value="20">20% Bracket</option>
+<option selected="" value="31.2">30% Slab + 4% Cess (31.2% Effective)</option>
+</select>
+<!-- Inflation Assumption Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold" for="slider-inflation">Assumed CPI Inflation</label>
+<span class="font-numeric-md text-numeric-md text-primary font-bold" id="display-inflation">6.0%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-[#7C3AED]" id="slider-inflation" max="10" min="2" step="0.5" type="range" value="6"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>2% (Low)</span>
+<span>6% (RBI Historical)</span>
+<span>10% (High)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Facts Pill-Grid -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold tracking-wider">Statutory Highlights</span>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm">
+<div class="p-2 bg-surface-container-lowest rounded-lg flex flex-col">
+<span class="text-on-surface-variant">Lock-in Period</span>
+<span class="font-bold text-primary">15 Financial Years</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded-lg flex flex-col">
+<span class="text-on-surface-variant">Credit Risk</span>
+<span class="font-bold text-secondary">Zero (Sovereign)</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded-lg flex flex-col">
+<span class="text-on-surface-variant">Partial Loan</span>
+<span class="font-bold text-primary">From 3rd Year</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded-lg flex flex-col">
+<span class="text-on-surface-variant">Tax Free Cap</span>
+<span class="font-bold text-primary">₹1.5 Lakh / Year</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- RIGHT COLUMN: 8 Columns (Analytical Outputs & Deep Insights) -->
+<section class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- Sticky Reality Check Strip -->
+<div class="bg-gradient-to-r from-primary via-primary-container to-primary text-on-primary rounded-xl p-space-md shadow-md flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary text-[22px]">trending_up</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-secondary-fixed">Purchasing Power Reality Check</span>
+<p class="font-body-sm text-body-sm text-surface-container-high leading-snug">
+                With <strong>7.10% EEE tax-free compounding</strong>, PPF preserves purchasing power against <span id="strip-inflation">6.0%</span> inflation with ZERO tax drag. Net Real CAGR: <strong class="text-secondary-fixed">+1.04%</strong>.
+              </p>
+</div>
+</div>
+<div class="hidden sm:flex flex-col items-end shrink-0 pl-4 border-l border-on-primary/10">
+<span class="font-label-sm text-label-sm text-surface-container-high">Sovereign Protection</span>
+<span class="font-label-lg text-label-lg font-bold text-on-primary">100% Guaranteed</span>
+</div>
+</div>
+<!-- Three Headline Stat Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Total Invested -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Total Invested Principal</span>
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+</div>
+<span class="font-numeric-lg text-numeric-lg text-on-surface font-bold" id="metric-principal">₹22,50,000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="subtext-principal">₹1,50,000 across 15 FYs</span>
+</div>
+<!-- Total Sovereign Interest -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Total Sovereign Interest</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">military_tech</span>
+</div>
+<span class="font-numeric-lg text-numeric-lg text-secondary font-bold" id="metric-interest">₹18,18,209</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">100% Exempt (Sec 10(11))</span>
+</div>
+<!-- Maturity Corpus -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-2 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Maturity Corpus</span>
+<span class="material-symbols-outlined text-primary text-[20px]">savings</span>
+</div>
+<span class="font-numeric-lg text-numeric-lg text-primary font-bold" id="metric-maturity">₹40,68,209</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Govt of India Sovereign Guarantee</span>
+</div>
+</div>
+<!-- The 3-Step Real Wealth Waterfall Strip -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">The 3-Step Real Wealth Waterfall</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">How Sovereign EEE status shields your wealth from the twin thieves of income tax and inflation</p>
+</div>
+<span class="px-2.5 py-1 rounded bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+              Zero Tax Drag
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-2">
+<!-- Step 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold tracking-wider uppercase">Step 1 • Headline Value</span>
+<span class="font-numeric-lg text-numeric-lg text-on-surface font-bold" id="waterfall-step1">₹40,68,209</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cumulative 7.10% compounded annually on deposit schedule.</span>
+</div>
+<!-- Step 2 -->
+<div class="p-space-md rounded-xl bg-secondary-container/20 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-secondary-container font-bold tracking-wider uppercase">Step 2 • Post-Tax Value</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-[10px]">₹0 Tax Drag</span>
+</div>
+<span class="font-numeric-lg text-numeric-lg text-secondary font-bold" id="waterfall-step2">₹40,68,209</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-secondary-fixed-variant font-medium">100% tax-free under EEE regime. Zero tax deducted at maturity.</span>
+</div>
+<!-- Step 3 (Most Prominent Number) -->
+<div class="p-space-md rounded-xl bg-primary text-on-primary flex flex-col justify-between gap-3 shadow-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary-fixed font-bold tracking-wider uppercase">Step 3 • Real Purchasing Power</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[11px] font-bold">Defeats CPI</span>
+</div>
+<span class="font-display-lg text-headline-xl text-secondary-fixed font-extrabold tracking-tight" id="waterfall-step3">₹16,97,480</span>
+</div>
+<p class="font-body-sm text-body-sm text-surface-container-high leading-snug">
+                Value in today's money after <span id="waterfall-inflation-text">6.0%</span> annual inflation over <span id="waterfall-tenure-text">15</span> years (+1.04% real CAGR).
+              </p>
+</div>
+</div>
+</div>
+<!-- PPF (EEE) vs Taxable Bank FD Matrix -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Tax Immunity Advantage: PPF (EEE) vs Taxable Bank FD</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Simulating ₹1,50,000 yearly contribution in a Bank Fixed Deposit at the identical 7.10% rate</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold">
+              At 31.2% Tax Slab
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- PPF Column -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm border-l-4 border-l-[#7C3AED]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-[#7C3AED]"></span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">PPF (Exempt-Exempt-Exempt)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-bold">Winner</span>
+</div>
+<div class="flex flex-col gap-1 py-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Headline Maturity Corpus</span>
+<span class="font-headline-md text-headline-md font-bold text-primary" id="compare-ppf-maturity">₹40,68,209</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Tax Deducted</span>
+<span class="font-semibold text-secondary">₹0 (Zero)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Purchasing Power (Real ₹)</span>
+<span class="font-semibold text-on-surface" id="compare-ppf-real">₹16,97,480</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Sec 80C Deduction</span>
+<span class="font-semibold text-secondary">₹1.5L / yr Eligible</span>
+</div>
+</div>
+<!-- Taxable FD Column -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm border-l-4 border-l-error">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Taxable Bank FD (7.10%)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">Tax Drag</span>
+</div>
+<div class="flex flex-col gap-1 py-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Net Post-Tax Maturity Corpus</span>
+<span class="font-headline-md text-headline-md font-bold text-error" id="compare-fd-maturity">₹32,15,480</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Income Tax Drag Bite</span>
+<span class="font-semibold text-error" id="compare-tax-drag">-₹8,52,729</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Purchasing Power (Real ₹)</span>
+<span class="font-semibold text-on-surface" id="compare-fd-real">₹13,41,800</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm py-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">Sec 80C Benefit</span>
+<span class="font-semibold text-on-surface-variant">Only 5-yr lock FD</span>
+</div>
+</div>
+</div>
+<!-- Bottom Highlight Banner -->
+<div class="p-space-md rounded-lg bg-surface-container flex items-center gap-3">
+<span class="material-symbols-outlined text-[#7C3AED] text-[24px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">
+              PPF gives you <strong class="text-primary font-bold" id="compare-surplus">+₹8.52 Lakh extra corpus</strong> purely through sovereign tax immunity, even when earning the exact same nominal interest rate.
+            </span>
+</div>
+</div>
+<!-- Growth Projection Interactive Chart -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">PPF Corpus Accumulation Trajectory</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Visualizing Cumulative Deposits vs Compounded Sovereign Interest</p>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-label-sm">
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#c4c1fb]"></span> Total Invested
+              </span>
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#7C3AED]"></span> Sovereign Interest
+              </span>
+</div>
+</div>
+<!-- SVG Area Chart -->
+<div class="relative w-full h-72 bg-surface-container-low rounded-xl p-4 flex flex-col justify-end overflow-hidden">
+<!-- Background Grid Lines -->
+<div class="absolute inset-x-4 top-8 border-b border-outline-variant/20"></div>
+<div class="absolute inset-x-4 top-24 border-b border-outline-variant/20"></div>
+<div class="absolute inset-x-4 top-40 border-b border-outline-variant/20"></div>
+<div class="absolute inset-x-4 top-56 border-b border-outline-variant/20"></div>
+<!-- SVG Curves / Bars -->
+<svg class="w-full h-56 overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 240">
+<defs>
+<lineargradient id="interestGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#7C3AED" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#7C3AED" stop-opacity="0.3"></stop>
+</lineargradient>
+<lineargradient id="principalGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#c4c1fb" stop-opacity="0.95"></stop>
+<stop offset="100%" stop-color="#e3dfff" stop-opacity="0.8"></stop>
+</lineargradient>
+</defs>
+<!-- Principal Area -->
+<polygon fill="url(#principalGrad)" points="0,240 0,225 66,211 133,198 200,184 266,171 333,158 400,144 466,131 533,118 600,105 666,91 733,78 800,65 866,51 1000,24 1000,240"></polygon>
+<!-- Interest Area (Stacked on top) -->
+<polygon fill="url(#interestGrad)" points="0,225 66,206 133,184 200,161 266,136 333,110 400,83 466,54 533,23 600,0 666,0 733,0 800,0 866,0 1000,0 1000,24 866,51 800,65 733,78 666,91 600,105 533,118 466,131 400,144 333,158 266,171 200,184 133,198 66,211 0,225"></polygon>
+<!-- Milestone Point at Year 10 -->
+<circle cx="666" cy="74" fill="#1E1B4B" r="6" stroke="#ffffff" stroke-width="2.5"></circle>
+</svg>
+<!-- Year 10 Tooltip Indicator Box -->
+<div class="absolute left-[62%] top-6 bg-primary text-on-primary px-3 py-2 rounded-lg shadow-lg flex flex-col gap-0.5 text-left z-10">
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary-fixed">Year 10 Milestone</span>
+<span class="font-numeric-md text-numeric-md font-bold text-on-primary">₹22,96,000</span>
+<div class="flex items-center gap-2 text-[11px] text-surface-container-high">
+<span>Principal: ₹15.0L</span>
+<span>•</span>
+<span class="text-secondary-fixed">Interest: ₹7.96L</span>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="w-full flex justify-between pt-2 border-t border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">
+<span>Yr 1</span>
+<span>Yr 3</span>
+<span>Yr 5</span>
+<span>Yr 7 (Partial W/D)</span>
+<span>Yr 10</span>
+<span>Yr 12</span>
+<span>Yr 15 (Maturity)</span>
+</div>
+</div>
+</div>
+<!-- 15-Year Year-by-Year Schedule Table -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">15-Year Statutory Amortization Schedule</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual compounding cycle credited on March 31 with purchasing power degradation breakdown</p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors" id="btn-export-table">
+<span class="material-symbols-outlined text-[16px]">table_view</span>
+              Download CSV
+            </button>
+</div>
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-3">FY / Year</th>
+<th class="py-3 px-3 text-right">Opening Bal</th>
+<th class="py-3 px-3 text-right">Deposit</th>
+<th class="py-3 px-3 text-right">Interest (7.1%)</th>
+<th class="py-3 px-3 text-right">Closing Bal</th>
+<th class="py-3 px-3 text-right">Real Value (Today ₹)</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant/15" id="schedule-table-body">
+<!-- Dynamically populated rows -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Educational Bento Cards & Guidelines -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Bento 1: EEE Status -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">The EEE Supremacy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              PPF enjoys <strong>Exempt-Exempt-Exempt</strong> classification: deposits qualify under Section 80C, annual compound interest is non-taxable under Section 10(11), and final maturity proceeds are 100% tax-free.
+            </p>
+</div>
+<!-- Bento 2: Withdrawal & Extension -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Liquidity &amp; Extension</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Loans permissible between Year 3 and 6 (up to 25% of balance). Partial withdrawals allowed from Year 7 (up to 50%). On 15-year maturity, extend indefinitely in <strong>5-year blocks</strong> with or without fresh contributions.
+            </p>
+</div>
+<!-- Bento 3: 5th of the Month Rule -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#7C3AED] text-on-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">The 5th of Month Rule</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Interest is calculated on the minimum balance between the <strong>5th and the last day</strong> of each calendar month. Depositing on or before the 5th captures interest for that month; depositing on the 6th loses 30 days of growth.
+            </p>
+</div>
+</div>
+<!-- FAQ Accordion -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Frequently Asked Questions</h3>
+<div class="flex flex-col gap-2">
+<!-- FAQ 1 -->
+<details class="group bg-surface-container-low rounded-lg p-space-md [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex items-center justify-between cursor-pointer font-label-lg text-label-lg text-on-surface font-semibold">
+<span>Can Non-Resident Indians (NRIs) open a new PPF account?</span>
+<span class="material-symbols-outlined transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="pt-2 font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                NRIs cannot open a new PPF account. However, if a resident individual opened a PPF account prior to becoming an NRI, they can continue to maintain it until its 15-year maturity on a non-repatriable basis. Post maturity, NRIs cannot extend the account in 5-year blocks.
+              </p>
+</details>
+<!-- FAQ 2 -->
+<details class="group bg-surface-container-low rounded-lg p-space-md [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex items-center justify-between cursor-pointer font-label-lg text-label-lg text-on-surface font-semibold">
+<span>What happens if I deposit more than ₹1,50,000 in a financial year?</span>
+<span class="material-symbols-outlined transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="pt-2 font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Any deposit exceeding ₹1,50,000 in a single financial year (across all individual accounts including minor accounts combined) is considered an irregular deposit. The excess amount earns 0% interest and will be refunded by the bank or post office without any tax benefits.
+              </p>
+</details>
+<!-- FAQ 3 -->
+<details class="group bg-surface-container-low rounded-lg p-space-md [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex items-center justify-between cursor-pointer font-label-lg text-label-lg text-on-surface font-semibold">
+<span>How exactly is PPF interest calculated and compounded?</span>
+<span class="material-symbols-outlined transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="pt-2 font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Interest is computed monthly based on the lowest balance held between the close of the 5th day and the end of the month. However, the interest earned each month is accrued and credited to the account only once a year on March 31st, resulting in annual compounding.
+              </p>
+</details>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+  (function initPPFCalculator() {
+    const RATE = 0.071; // 7.10% Statutory Rate
+    
+    // State elements
+    const depositInput = document.getElementById('input-deposit');
+    const depositSlider = document.getElementById('slider-deposit');
+    const existingInput = document.getElementById('input-existing');
+    const existingSlider = document.getElementById('slider-existing');
+    const inflationSlider = document.getElementById('slider-inflation');
+    const inflationDisplay = document.getElementById('display-inflation');
+    const stripInflation = document.getElementById('strip-inflation');
+    const taxSlabSelect = document.getElementById('select-tax-slab');
+    const extensionSelect = document.getElementById('select-extension');
+    const tenureDisplay = document.getElementById('tenure-display');
+    const excessAlert = document.getElementById('excess-deposit-alert');
+    const modeYearly = document.getElementById('mode-yearly');
+    const modeMonthly = document.getElementById('mode-monthly');
+    const labelDeposit = document.getElementById('label-deposit');
+
+    // Output metric nodes
+    const metricPrincipal = document.getElementById('metric-principal');
+    const subtextPrincipal = document.getElementById('subtext-principal');
+    const metricInterest = document.getElementById('metric-interest');
+    const metricMaturity = document.getElementById('metric-maturity');
+    const waterfallStep1 = document.getElementById('waterfall-step1');
+    const waterfallStep2 = document.getElementById('waterfall-step2');
+    const waterfallStep3 = document.getElementById('waterfall-step3');
+    const waterfallInflationText = document.getElementById('waterfall-inflation-text');
+    const waterfallTenureText = document.getElementById('waterfall-tenure-text');
+    
+    // Comparison metrics
+    const compPpfMaturity = document.getElementById('compare-ppf-maturity');
+    const compPpfReal = document.getElementById('compare-ppf-real');
+    const compFdMaturity = document.getElementById('compare-fd-maturity');
+    const compFdReal = document.getElementById('compare-fd-real');
+    const compTaxDrag = document.getElementById('compare-tax-drag');
+    const compSurplus = document.getElementById('compare-surplus');
+    const tableBody = document.getElementById('schedule-table-body');
+
+    let depositMode = 'yearly'; // 'yearly' or 'monthly'
+
+    function formatINR(val) {
+      const rounded = Math.round(val);
+      return '₹' + rounded.toLocaleString('en-IN');
+    }
+
+    function parseINR(str) {
+      return Number(String(str).replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function calculate() {
+      let rawVal = parseINR(depositInput.value);
+      
+      // Mode adjustment: if monthly, annual equivalent is rawVal * 12
+      let annualContribution = depositMode === 'monthly' ? rawVal * 12 : rawVal;
+
+      // Excess validation
+      if (annualContribution > 150000) {
+        excessAlert.classList.remove('hidden');
+      } else {
+        excessAlert.classList.add('hidden');
+      }
+
+      // Bound contribution to max 1.5L for legal calculations
+      const cappedAnnualDeposit = Math.min(annualContribution, 150000);
+      const existingBal = parseINR(existingInput.value);
+      const tenure = parseInt(extensionSelect.value, 10) || 15;
+      const inflation = parseFloat(inflationSlider.value) / 100;
+      const taxSlab = parseFloat(taxSlabSelect.value) / 100;
+
+      tenureDisplay.innerText = tenure + ' Years';
+      inflationDisplay.innerText = (inflation * 100).toFixed(1) + '%';
+      stripInflation.innerText = (inflation * 100).toFixed(1) + '%';
+      waterfallInflationText.innerText = (inflation * 100).toFixed(1) + '%';
+      waterfallTenureText.innerText = tenure;
+
+      let currentBalance = existingBal;
+      let totalInvested = existingBal;
+      let tableRows = [];
+
+      // Bank FD simulation accumulator (post-tax compounding)
+      let fdPostTaxRate = RATE * (1 - taxSlab);
+      let fdBalance = existingBal;
+
+      for (let yr = 1; yr <= tenure; yr++) {
+        let opening = currentBalance;
+        let deposit = cappedAnnualDeposit;
+        totalInvested += deposit;
+
+        // PPF interest calculated annually on opening + deposit (assuming deposit done before 5th April / month)
+        let interest = (opening + deposit) * RATE;
+        let closing = opening + deposit + interest;
+        currentBalance = closing;
+
+        // FD compounding with annual tax bite
+        let fdInterestPostTax = (fdBalance + deposit) * fdPostTaxRate;
+        fdBalance = fdBalance + deposit + fdInterestPostTax;
+
+        // Discount for cumulative inflation
+        let realVal = closing / Math.pow(1 + inflation, yr);
+
+        tableRows.push({
+          year: yr,
+          opening,
+          deposit,
+          interest,
+          closing,
+          realVal
+        });
+      }
+
+      const totalInterest = currentBalance - totalInvested;
+      const finalRealVal = currentBalance / Math.pow(1 + inflation, tenure);
+      const fdTaxDrag = currentBalance - fdBalance;
+      const fdRealVal = fdBalance / Math.pow(1 + inflation, tenure);
+
+      // Render headline metrics
+      metricPrincipal.innerText = formatINR(totalInvested);
+      subtextPrincipal.innerText = formatINR(cappedAnnualDeposit) + ' across ' + tenure + ' FYs';
+      metricInterest.innerText = formatINR(totalInterest);
+      metricMaturity.innerText = formatINR(currentBalance);
+
+      // Waterfall
+      waterfallStep1.innerText = formatINR(currentBalance);
+      waterfallStep2.innerText = formatINR(currentBalance);
+      waterfallStep3.innerText = formatINR(finalRealVal);
+
+      // Comparison card
+      compPpfMaturity.innerText = formatINR(currentBalance);
+      compPpfReal.innerText = formatINR(finalRealVal);
+      compFdMaturity.innerText = formatINR(fdBalance);
+      compFdReal.innerText = formatINR(fdRealVal);
+      compTaxDrag.innerText = '-' + formatINR(fdTaxDrag);
+      compSurplus.innerText = '+' + (fdTaxDrag / 100000).toFixed(2) + ' Lakh extra';
+
+      // Render Schedule Table
+      let tableHTML = '';
+      tableRows.forEach(row => {
+        const isMaturityYear = row.year === tenure;
+        const rowClass = isMaturityYear ? 'bg-secondary-container/20 font-semibold' : 'hover:bg-surface-container-low transition-colors';
+        tableHTML += `
+          <tr class="${rowClass}">
+            <td class="py-2.5 px-3">FY ${2025 + row.year - 1}-${(2025 + row.year).toString().slice(-2)} (Yr ${row.year})</td>
+            <td class="py-2.5 px-3 text-right">${formatINR(row.opening)}</td>
+            <td class="py-2.5 px-3 text-right">${formatINR(row.deposit)}</td>
+            <td class="py-2.5 px-3 text-right text-secondary">${formatINR(row.interest)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-primary">${formatINR(row.closing)}</td>
+            <td class="py-2.5 px-3 text-right font-medium">${formatINR(row.realVal)}</td>
+          </tr>
+        `;
+      });
+      tableBody.innerHTML = tableHTML;
+    }
+
+    // Event Listeners for Deposit
+    depositSlider.addEventListener('input', (e) => {
+      depositInput.value = Number(e.target.value).toLocaleString('en-IN');
+      calculate();
+    });
+
+    depositInput.addEventListener('input', (e) => {
+      let num = parseINR(e.target.value);
+      depositSlider.value = Math.min(num, 150000);
+      calculate();
+    });
+
+    depositInput.addEventListener('blur', (e) => {
+      let num = parseINR(e.target.value);
+      depositInput.value = num.toLocaleString('en-IN');
+    });
+
+    // Existing Balance
+    existingSlider.addEventListener('input', (e) => {
+      existingInput.value = Number(e.target.value).toLocaleString('en-IN');
+      calculate();
+    });
+
+    existingInput.addEventListener('input', (e) => {
+      let num = parseINR(e.target.value);
+      existingSlider.value = num;
+      calculate();
+    });
+
+    existingInput.addEventListener('blur', (e) => {
+      let num = parseINR(e.target.value);
+      existingInput.value = num.toLocaleString('en-IN');
+    });
+
+    // Inflation Slider
+    inflationSlider.addEventListener('input', calculate);
+
+    // Dropdowns
+    taxSlabSelect.addEventListener('change', calculate);
+    extensionSelect.addEventListener('change', calculate);
+
+    // Quick chips
+    document.querySelectorAll('.chip-deposit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip-deposit').forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        const val = btn.getAttribute('data-val');
+        depositInput.value = Number(val).toLocaleString('en-IN');
+        depositSlider.value = val;
+        calculate();
+      });
+    });
+
+    // Mode Toggle
+    modeYearly.addEventListener('click', () => {
+      depositMode = 'yearly';
+      modeYearly.className = 'py-2 px-3 rounded-md font-label-md text-label-md font-semibold text-center bg-surface-container-lowest text-primary shadow-xs transition-all';
+      modeMonthly.className = 'py-2 px-3 rounded-md font-label-md text-label-md font-medium text-center text-on-surface-variant hover:text-on-surface transition-all';
+      labelDeposit.innerText = 'Annual Contribution';
+      depositSlider.max = '150000';
+      depositSlider.value = '150000';
+      depositInput.value = '1,50,000';
+      calculate();
+    });
+
+    modeMonthly.addEventListener('click', () => {
+      depositMode = 'monthly';
+      modeMonthly.className = 'py-2 px-3 rounded-md font-label-md text-label-md font-semibold text-center bg-surface-container-lowest text-primary shadow-xs transition-all';
+      modeYearly.className = 'py-2 px-3 rounded-md font-label-md text-label-md font-medium text-center text-on-surface-variant hover:text-on-surface transition-all';
+      labelDeposit.innerText = 'Monthly Contribution';
+      depositSlider.max = '12500';
+      depositSlider.value = '12500';
+      depositInput.value = '12,500';
+      calculate();
+    });
+
+    // Reset button
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      depositMode = 'yearly';
+      depositInput.value = '1,50,000';
+      depositSlider.max = '150000';
+      depositSlider.value = '150000';
+      existingInput.value = '0';
+      existingSlider.value = '0';
+      inflationSlider.value = '6';
+      taxSlabSelect.value = '31.2';
+      extensionSelect.value = '15';
+      calculate();
+    });
+
+    // Initial run
+    calculate();
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/30 py-space-2xl"><div class="max-w-[1440px] mx-auto px-margin flex flex-col gap-space-xl"><div class="p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/30"><div class="flex items-start gap-space-md"><span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5">shield_with_heart</span><div class="flex flex-col gap-1"><span class="font-label-lg text-label-lg text-on-surface">Regulatory &amp; Disclosure Notice</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">For information and education only. Not investment advice. Rates are illustrative defaults unless marked as notified. Market-linked returns are not guaranteed. Regulated products adhere to respective RBI, SEBI, and PFRDA guidelines.</p></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-md pt-space-md border-t border-outline-variant/20"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded bg-primary flex items-center justify-center"><svg class="w-3.5 h-3.5 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8"></path><path d="M14 8h7v7"></path></svg></div><span class="font-label-lg text-label-lg text-primary">GrowWise</span><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 GrowWise Financial Technologies Pvt Ltd. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="data-sources" href="#">Data sources</a></div></div></div></footer></body></html>

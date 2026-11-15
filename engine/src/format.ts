@@ -1,22 +1,14 @@
 export interface FormatINROptions {
-  /** Include paisa decimals (.00). Defaults to false */
   showPaisa?: boolean;
-  /** Explicitly prefix positive numbers with a '+' sign. Defaults to false */
   sign?: boolean;
 }
 
 export interface FormatCompactOptions {
-  /** Maximum decimal digits for compact notation. Defaults to 2 */
   decimals?: number;
 }
 
 /**
  * Formats a numeric value into the Indian Lakhs/Crores currency format (₹2,00,000).
- * Uses standard 'en-IN' locale formatting with currency symbol.
- *
- * @param amount Number to format
- * @param options Configuration options
- * @returns Formatted Indian Rupee string, e.g. "₹2,00,000"
  */
 export function formatINR(amount: number, options: FormatINROptions = {}): string {
   if (!Number.isFinite(amount)) return "₹0";
@@ -33,21 +25,14 @@ export function formatINR(amount: number, options: FormatINROptions = {}): strin
   });
 
   const formatted = formatter.format(absAmount);
-  const prefix = isNegative ? "-" : sign && amount > 0 ? "+" : "";
-
-  // en-IN Intl typically outputs "₹2,00,000" or "₹ 2,00,000" depending on environment.
-  // Standardize to "₹2,00,000" without space after symbol
   const normalized = formatted.replace(/^₹\s*/, "₹");
+  const prefix = isNegative ? "-" : sign && amount > 0 ? "+" : "";
 
   return isNegative ? `-${normalized}` : `${prefix}${normalized}`;
 }
 
 /**
  * Formats a numeric value into compact Indian notation (₹5.4 L, ₹1.25 Cr, ₹50 K).
- *
- * @param amount Number to format
- * @param options Configuration options (decimals, etc.)
- * @returns Compact formatted Indian Rupee string, e.g. "₹1.25 Cr", "₹5.4 L"
  */
 export function formatCompactINR(amount: number, options: FormatCompactOptions = {}): string {
   if (!Number.isFinite(amount)) return "₹0";
@@ -60,17 +45,14 @@ export function formatCompactINR(amount: number, options: FormatCompactOptions =
   let suffix: string;
 
   if (absAmount >= 10000000) {
-    // 1 Crore = 10,000,000
     const crores = absAmount / 10000000;
     formattedValue = trimTrailingZeros(crores.toFixed(decimals));
     suffix = " Cr";
   } else if (absAmount >= 100000) {
-    // 1 Lakh = 100,000
     const lakhs = absAmount / 100000;
     formattedValue = trimTrailingZeros(lakhs.toFixed(decimals));
     suffix = " L";
   } else if (absAmount >= 1000) {
-    // 1 Thousand = 1,000
     const thousands = absAmount / 1000;
     formattedValue = trimTrailingZeros(thousands.toFixed(decimals));
     suffix = " K";
@@ -83,26 +65,37 @@ export function formatCompactINR(amount: number, options: FormatCompactOptions =
   return isNegative ? `-${result}` : result;
 }
 
-/**
- * Strips superfluous trailing zeros from decimal representations (e.g. "5.40" -> "5.4", "5.00" -> "5")
- */
 function trimTrailingZeros(value: string): string {
   if (!value.includes(".")) return value;
   return value.replace(/\.?0+$/, "");
 }
 
 /**
- * Formats a percentage value (e.g. 12 -> "12.0%")
+ * Formats a raw number string into Indian comma grouping while typing in an input.
+ * e.g. "200000" -> "2,00,000"
  */
+export function formatIndianGrouping(val: string | number): string {
+  if (val === "" || val === null || val === undefined) return "";
+  const cleanStr = String(val).replace(/[^0-9.]/g, "");
+  const parts = cleanStr.split(".");
+  let intPart = parts[0];
+  const decPart = parts.length > 1 ? "." + parts[1] : "";
+
+  if (intPart.length > 3) {
+    const lastThree = intPart.substring(intPart.length - 3);
+    const otherNumbers = intPart.substring(0, intPart.length - 3);
+    intPart = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + lastThree;
+  }
+  return intPart + decPart;
+}
+
 export function formatPercentage(rate: number, decimals: number = 2): string {
   if (!Number.isFinite(rate)) return "0%";
   return `${rate.toFixed(decimals)}%`;
 }
 
-/**
- * Parses an INR string back to a numeric float value.
- */
-export function parseINR(value: string): number {
+export function parseINR(value: string | number): number {
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
   if (!value) return 0;
   const cleaned = value.replace(/[^0-9.-]/g, "");
   const parsed = parseFloat(cleaned);
