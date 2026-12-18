@@ -50,6 +50,31 @@ export default {
       maxWidth: {
         container: "1440px",
       },
+      boxShadow: {
+        // Used widely in the UI but previously undefined, so it rendered nothing.
+        xs: "0 1px 2px 0 rgb(15 23 42 / 0.04)",
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "scale-in": {
+          from: { opacity: "0", transform: "scale(0.97)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        // Replaces the tailwindcss-animate class names the markup used without
+        // the plugin installed, which meant dropdowns and toasts never animated.
+        "fade-in": "fade-in 150ms ease-out",
+        "scale-in": "scale-in 150ms ease-out",
+        "slide-up": "slide-up 200ms ease-out",
+      },
     },
   },
   plugins: [],

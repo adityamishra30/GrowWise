@@ -186,7 +186,7 @@ export const Home: React.FC = () => {
                       <span className="text-xs font-bold text-body tabular-nums block">
                         {formatCompactINR(fdReal)}
                       </span>
-                      <span className="text-[9px] px-1 py-0.2 rounded bg-red-500/10 text-red-600 font-bold">
+                      <span className="text-[9px] px-1 py-0.5 rounded bg-red-500/10 text-red-600 font-bold">
                         Loses Power
                       </span>
                     </div>
@@ -205,7 +205,7 @@ export const Home: React.FC = () => {
                       <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums block">
                         {formatCompactINR(sipReal)}
                       </span>
-                      <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-500/10 text-emerald-600 font-bold">
+                      <span className="text-[9px] px-1 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">
                         +{formatCompactINR(gap)} Real Gap
                       </span>
                     </div>

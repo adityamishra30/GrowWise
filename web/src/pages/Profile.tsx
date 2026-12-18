@@ -163,7 +163,7 @@ export const Profile: React.FC = () => {
 
       {/* Confirmation Modal for Data Wipe */}
       {showWipeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-md p-6 rounded-card border border-border bg-card shadow-2xl space-y-4">
             <div className="flex items-center gap-2 text-red-600">
               <AlertTriangle className="w-5 h-5" />
@@ -262,7 +262,7 @@ export const Profile: React.FC = () => {
                 <Bookmark className="w-4 h-4" />
                 <span>Saved Scenarios</span>
               </div>
-              <span className={`px-1.5 py-0.2 rounded-pill text-[10px] ${
+              <span className={`px-1.5 py-0.5 rounded-pill text-[10px] ${
                 activeTab === "scenarios" ? "bg-white/20 text-white" : "bg-page text-muted border border-border"
               }`}>
                 {scenarios.length}
@@ -318,7 +318,7 @@ export const Profile: React.FC = () => {
         <div className="lg:col-span-9 space-y-6">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
-            <div className="space-y-6 animate-in fade-in-50">
+            <div className="space-y-6 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-1">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
@@ -407,7 +407,7 @@ export const Profile: React.FC = () => {
 
           {/* TAB 2: SAVED SCENARIOS */}
           {activeTab === "scenarios" && (
-            <div className="space-y-6 animate-in fade-in-50">
+            <div className="space-y-6 animate-fade-in">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div>
                   <h3 className="text-base font-bold text-body">Saved Comparison Scenarios</h3>
@@ -530,7 +530,7 @@ export const Profile: React.FC = () => {
 
           {/* TAB 3: PREFERENCES */}
           {activeTab === "preferences" && (
-            <div className="space-y-6 animate-in fade-in-50">
+            <div className="space-y-6 animate-fade-in">
               <div className="pb-3 border-b border-border">
                 <h3 className="text-base font-bold text-body">Simulation &amp; Tax Preferences</h3>
                 <p className="text-xs text-muted">
@@ -647,7 +647,7 @@ export const Profile: React.FC = () => {
 
           {/* TAB 4: PRIVACY & DATA VAULT */}
           {activeTab === "privacy" && (
-            <div className="space-y-6 animate-in fade-in-50">
+            <div className="space-y-6 animate-fade-in">
               <div className="pb-3 border-b border-border">
                 <h3 className="text-base font-bold text-body">Privacy &amp; Data Ownership</h3>
                 <p className="text-xs text-muted">

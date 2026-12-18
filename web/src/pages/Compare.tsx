@@ -711,7 +711,7 @@ export const Compare: React.FC = () => {
                     <span className="text-xs font-bold text-purple-700 dark:text-purple-300 tabular-nums">
                       {defaults.rates.ppf}%
                     </span>
-                    <span className="text-[10px] px-1 py-0.2 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">
+                    <span className="text-[10px] px-1 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">
                       Notified
                     </span>
                   </div>

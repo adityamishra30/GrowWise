@@ -81,7 +81,7 @@ export const Navbar: React.FC = () => {
               <div className="flex flex-col">
                 <div className="flex items-baseline space-x-1">
                   <span className="font-bold text-lg tracking-tight text-body">GrowWise</span>
-                  <span className="text-xs font-semibold px-1.5 py-0.2 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="text-xs font-semibold px-1.5 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                     .in
                   </span>
                 </div>
@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
 
                 {/* Mega-Menu Dropdown (3 Columns) */}
                 {calcOpen && (
-                  <div className="absolute left-0 mt-2 w-[680px] rounded-card bg-card border border-border shadow-2xl p-6 z-50 animate-in fade-in-50 zoom-in-95">
+                  <div className="absolute left-0 mt-2 w-[680px] rounded-card bg-card border border-border shadow-2xl p-6 z-50 animate-scale-in">
                     <div className="grid grid-cols-3 gap-6">
                       {/* Column 1: Safe & Fixed */}
                       <div className="space-y-3">
@@ -134,7 +134,7 @@ export const Navbar: React.FC = () => {
                                 <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
                                   {c.name}
                                 </span>
-                                <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-page text-muted border border-border">
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
                                   {c.badge}
                                 </span>
                               </div>
@@ -163,7 +163,7 @@ export const Navbar: React.FC = () => {
                                 <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
                                   {c.name}
                                 </span>
-                                <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-page text-muted border border-border">
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
                                   {c.badge}
                                 </span>
                               </div>
@@ -179,7 +179,7 @@ export const Navbar: React.FC = () => {
                           <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-indigo-400">
                             Reality Check
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
                             Essential
                           </span>
                         </div>
@@ -298,7 +298,7 @@ export const Navbar: React.FC = () => {
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-card bg-card border border-border shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95">
+                  <div className="absolute right-0 mt-2 w-56 rounded-card bg-card border border-border shadow-xl p-2 z-50 animate-scale-in">
                     <div className="px-3 py-2 border-b border-border mb-1">
                       <p className="text-xs font-semibold text-body truncate">
                         {user.name || "Investor Account"}
