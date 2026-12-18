@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Building2,
   LineChart,
-  Coins,
   Scale,
   Percent,
   Flame,
@@ -46,17 +45,6 @@ export const Home: React.FC = () => {
   const fdReal = heroResult.results.fd?.summary.realValue ?? 0;
   const gap = Math.max(0, sipReal - fdReal);
   const totalInvested = heroMonthly * heroYears * 12;
-
-  // Waitlist state for AI Advisor
-  const [waitlistEmail, setWaitlistEmail] = useState("");
-  const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
-
-  const handleWaitlistSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (waitlistEmail) {
-      setWaitlistSubmitted(true);
-    }
-  };
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20">
@@ -553,7 +541,7 @@ export const Home: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Safe & Fixed */}
           <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-4 hover:border-primary/50 transition-all flex flex-col justify-between">
             <div className="space-y-3">
@@ -599,7 +587,7 @@ export const Home: React.FC = () => {
               </div>
               <h3 className="text-base font-bold text-body">Market-Linked</h3>
               <p className="text-xs text-muted leading-relaxed">
-                Systematic Investment Plans (SIP), Step-up Corpus Builder, and Lumpsum Mutual Funds.
+                Systematic Investment Plans (SIP) and Lumpsum Mutual Funds, taxed under Section 112A.
               </p>
             </div>
             <div className="pt-2 border-t border-border space-y-1.5 text-xs">
@@ -611,46 +599,10 @@ export const Home: React.FC = () => {
                 <span>Lumpsum Mutual Funds</span>
                 <ChevronRight className="w-3.5 h-3.5 text-muted" />
               </Link>
-              <Link to="/calculators/step-up-sip" className="flex items-center justify-between py-1 text-body hover:text-primary transition-colors">
-                <span>Step-Up SIP (Soon)</span>
-                <ChevronRight className="w-3.5 h-3.5 text-muted" />
-              </Link>
             </div>
           </div>
 
-          {/* Card 3: Gold & Income */}
-          <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-4 hover:border-primary/50 transition-all flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-control bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                  <Coins className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-pill bg-amber-500/10 text-amber-600">
-                  Hedge
-                </span>
-              </div>
-              <h3 className="text-base font-bold text-body">Gold &amp; Income</h3>
-              <p className="text-xs text-muted leading-relaxed">
-                Sovereign Gold Bonds (SGB), Corporate Debentures, and Systematic Withdrawal Plans (SWP).
-              </p>
-            </div>
-            <div className="pt-2 border-t border-border space-y-1.5 text-xs">
-              <Link to="/calculators/sgb" className="flex items-center justify-between py-1 text-body hover:text-primary transition-colors">
-                <span>Sovereign Gold Bonds</span>
-                <ChevronRight className="w-3.5 h-3.5 text-muted" />
-              </Link>
-              <Link to="/calculators/bonds" className="flex items-center justify-between py-1 text-body hover:text-primary transition-colors">
-                <span>Corp &amp; Govt Bonds</span>
-                <ChevronRight className="w-3.5 h-3.5 text-muted" />
-              </Link>
-              <Link to="/calculators/swp" className="flex items-center justify-between py-1 text-body hover:text-primary transition-colors">
-                <span>SWP Cashflow (Soon)</span>
-                <ChevronRight className="w-3.5 h-3.5 text-muted" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Card 4: Reality Check */}
+          {/* Card 3: Reality Check */}
           <div className="p-5 rounded-card border border-border bg-page shadow-sm space-y-4 hover:border-primary/50 transition-all flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -735,57 +687,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= 7. AI ADVISOR TEASER BANNER ================= */}
-      <section className="p-8 sm:p-10 rounded-card bg-primary text-white shadow-xl relative overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-          <div className="lg:col-span-8 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-pill bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider">
-                Coming Soon
-              </span>
-              <span className="text-xs text-white/80 font-medium">Cognitive Wealth Assistant</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              AI Portfolio Reality Advisor
-            </h2>
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-xl">
-              Ask natural conversational queries in plain English or Hindi: <em>&ldquo;Will my ₹25,000 monthly SIP beat education inflation for my daughter&apos;s foreign degree in 2038 after capital gains tax?&rdquo;</em>
-            </p>
-          </div>
-
-          <div className="lg:col-span-4">
-            {waitlistSubmitted ? (
-              <div className="p-4 rounded-control bg-white/10 border border-white/20 text-center space-y-1 text-xs">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 mx-auto" />
-                <span className="font-bold text-white block">You&apos;re on the priority waitlist!</span>
-                <span className="text-white/70">We will notify you when early access cohorts open.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleWaitlistSubmit} className="space-y-2">
-                <input
-                  type="email"
-                  required
-                  placeholder="investor@example.in"
-                  value={waitlistEmail}
-                  onChange={(e) => setWaitlistEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-control bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="w-full py-2 rounded-control bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition-colors shadow-sm"
-                >
-                  Join Early Access Waitlist
-                </button>
-                <span className="text-[10px] text-white/60 block text-center">
-                  Inviting 500 serious investors each cohort
-                </span>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= 8. BOTTOM CTA ================= */}
+      {/* ================= 7. BOTTOM CTA ================= */}
       <section className="text-center max-w-2xl mx-auto space-y-4 pt-4">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-body tracking-tight">
           Ready to uncover your true financial return?

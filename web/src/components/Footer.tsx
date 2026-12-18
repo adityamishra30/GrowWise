@@ -70,12 +70,7 @@ export const Footer: React.FC = () => {
                   Equity Lumpsum Mutual Funds
                 </Link>
               </li>
-              <li>
-                <Link to="/calculators/nsc" className="hover:text-body inline-flex items-center gap-1.5 transition-colors">
-                  <span>NSC & Post Office</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-page border border-border text-muted">Soon</span>
-                </Link>
-              </li>
+
             </ul>
           </div>
 
@@ -104,12 +99,6 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/rates" className="hover:text-body transition-colors">
                   Live Rates & Benchmarks
-                </Link>
-              </li>
-              <li>
-                <Link to="/advisor" className="hover:text-body inline-flex items-center gap-1.5 transition-colors">
-                  <span>AI Portfolio Advisor</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">Soon</span>
                 </Link>
               </li>
               <li>

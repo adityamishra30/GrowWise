@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import {
   ChevronDown,
   TrendingUp,
-  Sparkles,
   Languages,
   Menu,
   X,
@@ -13,7 +12,6 @@ import {
   LogOut,
   Building2,
   LineChart,
-  Coins,
   ArrowRight,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
@@ -57,29 +55,16 @@ export const Navbar: React.FC = () => {
     { name: "Bank FD Calculator", desc: "Cumulative & quarterly payout", href: "/calculators/fd", badge: "7.10% avg" },
     { name: "Bank RD Calculator", desc: "Monthly compounding matrix", href: "/calculators/rd", badge: "6.80% avg" },
     { name: "Govt PPF", desc: "Section 80C EEE exemption", href: "/calculators/ppf", badge: "7.10% notified" },
-    { name: "NSC & Post Office", desc: "5-year sovereign post accrual", href: "/calculators/nsc", badge: "Soon" },
-    { name: "SCSS & Sukanya", desc: "Senior Citizens & Sukanya", href: "/calculators/scss", badge: "Soon" },
   ];
 
   const marketCalculators = [
     { name: "Equity SIP", desc: "Disciplined monthly equity", href: "/calculators/sip", badge: "12% avg" },
-    { name: "Step-up SIP", desc: "Annual increment corpus", href: "/calculators/step-up-sip", badge: "Soon" },
     { name: "Lumpsum Mutual Funds", desc: "Point-to-point compound wealth", href: "/calculators/lumpsum", badge: "Market-linked" },
-    { name: "ELSS Tax Saver", desc: "3-year lock-in with 112A LTCG", href: "/calculators/elss", badge: "Soon" },
-    { name: "NPS Retirement", desc: "Tier-1 annuity & lump sum", href: "/calculators/nps", badge: "Soon" },
-  ];
-
-  const goldCalculators = [
-    { name: "Sovereign Gold Bonds", desc: "2.5% semi-annual + tax-free", href: "/calculators/sgb", badge: "Soon" },
-    { name: "Corp & Govt Bonds", desc: "Listed non-convertible debentures", href: "/calculators/bonds", badge: "Soon" },
-    { name: "Systematic Withdrawal", desc: "Tax-efficient post-retire cashflow", href: "/calculators/swp", badge: "Soon" },
   ];
 
   const realityCalculators = [
     { name: "Real Returns Engine", desc: "Net of tax & inflation erosion", href: "/real-returns", badge: "Essential" },
     { name: "Inflation Deflator", desc: "Future cost of Indian Rupee", href: "/inflation", badge: "CPI 6.0%" },
-    { name: "CAGR / XIRR Analyzer", desc: "Irregular cashflow diagnostics", href: "/cagr-xirr", badge: "Soon" },
-    { name: "Goal Planner", desc: "Education, home & FIRE targets", href: "/goals", badge: "Soon" },
   ];
 
   return (
@@ -126,10 +111,10 @@ export const Navbar: React.FC = () => {
                   />
                 </button>
 
-                {/* Mega-Menu Dropdown (4 Columns) */}
+                {/* Mega-Menu Dropdown (3 Columns) */}
                 {calcOpen && (
-                  <div className="absolute left-0 mt-2 w-[860px] rounded-card bg-card border border-border shadow-2xl p-6 z-50 animate-in fade-in-50 zoom-in-95">
-                    <div className="grid grid-cols-4 gap-6">
+                  <div className="absolute left-0 mt-2 w-[680px] rounded-card bg-card border border-border shadow-2xl p-6 z-50 animate-in fade-in-50 zoom-in-95">
+                    <div className="grid grid-cols-3 gap-6">
                       {/* Column 1: Safe & Fixed */}
                       <div className="space-y-3">
                         <div className="flex items-center gap-1.5 pb-1 border-b border-border text-primary dark:text-indigo-400">
@@ -188,36 +173,7 @@ export const Navbar: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Column 3: Gold & Income */}
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-1.5 pb-1 border-b border-border text-primary dark:text-indigo-400">
-                          <Coins className="w-4 h-4 text-amber-500" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-body">
-                            Gold & Income
-                          </span>
-                        </div>
-                        <div className="flex flex-col space-y-1">
-                          {goldCalculators.map((c) => (
-                            <Link
-                              key={c.href}
-                              to={c.href}
-                              className="p-2 rounded-control hover:bg-page transition-colors group block"
-                            >
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
-                                  {c.name}
-                                </span>
-                                <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-page text-muted border border-border">
-                                  {c.badge}
-                                </span>
-                              </div>
-                              <span className="text-[11px] text-muted line-clamp-1">{c.desc}</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Column 4: Reality Check */}
+                      {/* Column 3: Reality Check */}
                       <div className="space-y-3 p-3 rounded-card bg-page border border-border">
                         <div className="flex items-center justify-between pb-1 border-b border-border">
                           <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-indigo-400">
@@ -288,22 +244,6 @@ export const Navbar: React.FC = () => {
                 }`}
               >
                 Live Rates
-              </Link>
-
-              {/* AI Advisor */}
-              <Link
-                to="/advisor"
-                className={`flex items-center space-x-1.5 px-3 py-2 rounded-control text-sm font-medium transition-colors ${
-                  isActive("/advisor")
-                    ? "text-primary dark:text-indigo-400 font-semibold bg-page"
-                    : "text-muted hover:text-body hover:bg-page"
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>AI Advisor</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold">
-                  Soon
-                </span>
               </Link>
 
               {/* Learn */}
@@ -464,13 +404,6 @@ export const Navbar: React.FC = () => {
               className="block px-3 py-2 rounded-control text-sm font-medium text-body hover:bg-page"
             >
               Live Rates & Benchmarks
-            </Link>
-            <Link
-              to="/advisor"
-              className="flex items-center justify-between px-3 py-2 rounded-control text-sm font-medium text-body hover:bg-page"
-            >
-              <span>AI Advisor</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-amber-500/10 text-amber-600 font-semibold">Soon</span>
             </Link>
             <Link
               to="/learn"

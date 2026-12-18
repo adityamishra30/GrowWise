@@ -4,7 +4,6 @@ import {
   User as UserIcon,
   Bookmark,
   Sliders,
-  Bell,
   Lock,
   LogOut,
   ArrowRight,
@@ -284,24 +283,6 @@ export const Profile: React.FC = () => {
                 <span>Tax &amp; Preferences</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleTabChange("notifications")}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-control text-xs font-semibold transition-colors ${
-                activeTab === "notifications"
-                  ? "bg-primary text-white shadow-xs"
-                  : "text-muted hover:text-body hover:bg-page"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <Bell className="w-4 h-4" />
-                <span>Rate &amp; Rule Alerts</span>
-              </div>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-pill bg-amber-500/10 text-amber-600 font-semibold">
-                Soon
-              </span>
             </button>
 
             <button
@@ -664,51 +645,7 @@ export const Profile: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 4: NOTIFICATIONS */}
-          {activeTab === "notifications" && (
-            <div className="space-y-6 animate-in fade-in-50">
-              <div className="pb-3 border-b border-border">
-                <h3 className="text-base font-bold text-body">Rate &amp; Rule Alerts</h3>
-                <p className="text-xs text-muted">
-                  Stay informed when government notifications or tax regimes shift
-                </p>
-              </div>
-
-              <div className="rounded-card border border-border bg-card p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between p-3.5 rounded-control bg-page border border-border opacity-60">
-                  <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-body block">Quarterly Small Savings Rate Revisions</span>
-                    <span className="text-[11px] text-muted">Receive alerts when Ministry of Finance revises PPF, Sukanya, or SCSS rates</span>
-                  </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-pill bg-card border border-border text-muted font-semibold">
-                    Coming Soon
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between p-3.5 rounded-control bg-page border border-border opacity-60">
-                  <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-body block">RBI Repo Rate &amp; FD Benchmark Updates</span>
-                    <span className="text-[11px] text-muted">Quarterly updates on commercial bank fixed deposit averages</span>
-                  </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-pill bg-card border border-border text-muted font-semibold">
-                    Coming Soon
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between p-3.5 rounded-control bg-page border border-border opacity-60">
-                  <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-body block">Advance Tax &amp; TDS Filing Reminders</span>
-                    <span className="text-[11px] text-muted">Quarterly Section 194A TDS and advance tax milestone reminders</span>
-                  </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-pill bg-card border border-border text-muted font-semibold">
-                    Coming Soon
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 5: PRIVACY & DATA VAULT */}
+          {/* TAB 4: PRIVACY & DATA VAULT */}
           {activeTab === "privacy" && (
             <div className="space-y-6 animate-in fade-in-50">
               <div className="pb-3 border-b border-border">
