@@ -55,6 +55,51 @@ export const Profile: React.FC = () => {
     }
   });
 
+  /**
+   * Verdict for each saved scenario, computed once per scenario list change.
+   *
+   * These engine runs previously sat inside the render's .map(), so every
+   * re-render of this tab replayed the full comparison for every scenario:
+   * four instrument models plus four XIRR bisections each, with the equity
+   * model being O(months squared) per lot and run three times for the
+   * scenario bands.
+   *
+   * Scenarios come from localStorage and can be hand-edited or imported, so
+   * every figure is clamped before it reaches the engine, which rejects
+   * out-of-range input.
+   */
+  const scenarioVerdicts = useMemo(() => {
+    const verdicts = new Map<string, { winnerLabel: string; winnerReal: number }>();
+
+    for (const scen of scenarios) {
+      try {
+        const res = compare({
+          initialLumpsum: Math.max(0, Number(scen.inputs.lumpsum) || 0),
+          monthlyDeposit: Math.max(0, Number(scen.inputs.monthly) || 0),
+          tenureMonths: Math.min(50, Math.max(1, Number(scen.inputs.years) || 1)) * 12,
+          stepUpPercentage: Math.min(100, Math.max(0, Number(scen.inputs.stepUp) || 0)),
+          annualInflationRate: Math.min(
+            100,
+            Math.max(-50, Number(scen.inputs.inflation) || defaults.inflation)
+          ),
+          investorTaxSlabRate: Math.min(1, Math.max(0, Number(scen.inputs.taxSlab) || 0.3)),
+          isSeniorCitizen: scen.inputs.senior || false,
+          selectedInstruments: ["fd", "sip", "ppf", "rd"],
+        });
+
+        verdicts.set(scen.id, {
+          winnerLabel: res.results[res.verdict.bestInstrumentId]?.label ?? "Equity SIP",
+          winnerReal: res.verdict.bestRealValue,
+        });
+      } catch {
+        // A scenario too malformed to compute should not take down the tab.
+        verdicts.set(scen.id, { winnerLabel: "Unavailable", winnerReal: 0 });
+      }
+    }
+
+    return verdicts;
+  }, [scenarios, defaults.inflation]);
+
   // 2. Preferences State
   const [prefTaxSlab, setPrefTaxSlab] = useState<number>(() => {
     const saved = localStorage.getItem("growwise_default_tax_slab");
@@ -446,29 +491,9 @@ export const Profile: React.FC = () => {
                   {scenarios.map((scen) => {
                     const url = `/compare?lumpsum=${scen.inputs.lumpsum}&monthly=${scen.inputs.monthly}&years=${scen.inputs.years}&stepUp=${scen.inputs.stepUp || 0}&taxSlab=${scen.inputs.taxSlab || 0.3}&inflation=${scen.inputs.inflation || 6}&senior=${scen.inputs.senior || false}`;
 
-                    // Compute dynamic verdict for the card.
-                    // Scenarios come from localStorage and can be hand-edited or
-                    // imported, so every figure is clamped before it reaches the
-                    // engine, which rejects out-of-range input.
-                    const res = compare({
-                      initialLumpsum: Math.max(0, Number(scen.inputs.lumpsum) || 0),
-                      monthlyDeposit: Math.max(0, Number(scen.inputs.monthly) || 0),
-                      tenureMonths: Math.min(50, Math.max(1, Number(scen.inputs.years) || 1)) * 12,
-                      stepUpPercentage: Math.min(100, Math.max(0, Number(scen.inputs.stepUp) || 0)),
-                      annualInflationRate: Math.min(
-                        100,
-                        Math.max(-50, Number(scen.inputs.inflation) || defaults.inflation)
-                      ),
-                      investorTaxSlabRate: Math.min(
-                        1,
-                        Math.max(0, Number(scen.inputs.taxSlab) || 0.3)
-                      ),
-                      isSeniorCitizen: scen.inputs.senior || false,
-                      selectedInstruments: ["fd", "sip", "ppf", "rd"],
-                    });
-
-                    const winnerLabel = res.results[res.verdict.bestInstrumentId]?.label || "Equity SIP";
-                    const winnerReal = res.verdict.bestRealValue;
+                    const verdict = scenarioVerdicts.get(scen.id);
+                    const winnerLabel = verdict?.winnerLabel ?? "Equity SIP";
+                    const winnerReal = verdict?.winnerReal ?? 0;
 
                     return (
                       <div

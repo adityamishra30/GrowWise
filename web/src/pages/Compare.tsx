@@ -287,9 +287,15 @@ export const Compare: React.FC = () => {
     setToastMessage("Reset all parameters to default illustrative values");
   };
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setToastMessage("Link with your exact inputs copied to clipboard!");
+  const handleShare = async () => {
+    // The clipboard API rejects on an insecure origin or when permission is
+    // denied. The success toast used to appear regardless.
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setToastMessage("Link with your exact inputs copied to clipboard");
+    } catch {
+      setToastMessage("Could not copy automatically. Copy the address bar instead.");
+    }
   };
 
   const handleSaveScenario = () => {
@@ -1395,87 +1401,85 @@ interface CustomTooltipProps {
   taxSlab: number;
 }
 
-const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
+/** Row order and presentation for each instrument inside the tooltip. */
+const TOOLTIP_ROWS = [
+  { id: "sip" as const, label: "Equity SIP", dot: "bg-instrument-sip", text: "text-green-600 dark:text-green-400" },
+  { id: "ppf" as const, label: "Govt PPF", dot: "bg-instrument-ppf", text: "text-purple-600 dark:text-purple-400" },
+  { id: "fd" as const, label: "Bank FD", dot: "bg-instrument-fd", text: "text-blue-600 dark:text-blue-400" },
+  { id: "rd" as const, label: "Bank RD", dot: "bg-instrument-rd", text: "text-teal-600 dark:text-teal-400" },
+];
+
+const VIEW_MODE_CAPTION: Record<ViewMode, string> = {
+  nominal: "Headline value",
+  taxed: "After tax",
+  real: "Real value in today's ₹",
+};
+
+/**
+ * Chart tooltip.
+ *
+ * Reads the active view mode so the figure matches the line under the
+ * cursor. It previously received viewMode but ignored it, always printing
+ * the real value even when the chart was showing headline or after-tax.
+ */
+const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload, viewMode }) => {
   if (!active || !payload || payload.length === 0) return null;
 
   const data = payload[0].payload;
   const raw = data.raw;
 
+  const pickValue = (point: CalculationResult["series"][0]): number => {
+    if (viewMode === "nominal") return point.headlineValue;
+    if (viewMode === "taxed") return point.postTaxValue;
+    return point.realValue;
+  };
+
   return (
-    <div className="p-3.5 rounded-card bg-card/95 backdrop-blur-md border border-border shadow-xl space-y-2.5 text-xs min-w-[240px]">
-      <div className="flex items-center justify-between border-b border-border pb-1.5">
-        <span className="font-bold text-body">{data.label} Snapshot</span>
-        <span className="text-[11px] text-muted tabular-nums">
-          Invested: {formatCompactINR(data.invested)}
+    <div className="min-w-[250px] space-y-2.5 rounded-card border border-border bg-card/95 p-3.5 text-xs shadow-xl backdrop-blur-md">
+      <div className="space-y-1 border-b border-border pb-2">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-bold text-body">{data.label}</span>
+          <span className="tabular-nums text-muted">
+            Invested: {formatCompactINR(data.invested)}
+          </span>
+        </div>
+        <span className="block text-[11px] font-medium text-muted">
+          {VIEW_MODE_CAPTION[viewMode]}
         </span>
       </div>
 
       <div className="space-y-2">
-        {raw.sip && (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-instrument-sip"></span>
-              <span className="font-semibold text-body">Equity SIP</span>
-            </div>
-            <div className="text-right tabular-nums">
-              <span className="font-bold text-green-600 dark:text-green-400 block">
-                {formatINR(Math.round(raw.sip.realValue))}
-              </span>
-              <span className="text-[10px] text-muted block">
-                Nominal: {formatCompactINR(raw.sip.headlineValue)}
-              </span>
-            </div>
-          </div>
-        )}
+        {TOOLTIP_ROWS.map((row) => {
+          const point = raw[row.id];
+          if (!point) return null;
 
-        {raw.ppf && (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-instrument-ppf"></span>
-              <span className="font-semibold text-body">Govt PPF</span>
-            </div>
-            <div className="text-right tabular-nums">
-              <span className="font-bold text-purple-600 dark:text-purple-400 block">
-                {formatINR(Math.round(raw.ppf.realValue))}
-              </span>
-              <span className="text-[10px] text-muted block">Tax-free sovereign</span>
-            </div>
-          </div>
-        )}
+          const value = pickValue(point);
+          const erosion = point.headlineValue - point.realValue;
 
-        {raw.fd && (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-instrument-fd"></span>
-              <span className="font-semibold text-body">Bank FD</span>
-            </div>
-            <div className="text-right tabular-nums">
-              <span className="font-bold text-blue-600 dark:text-blue-400 block">
-                {formatINR(Math.round(raw.fd.realValue))}
-              </span>
-              <span className="text-[10px] text-red-500 block">
-                -{formatCompactINR(raw.fd.headlineValue - raw.fd.realValue)} drag
-              </span>
-            </div>
-          </div>
-        )}
+          return (
+            <div key={row.id} className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-1.5">
+                <span aria-hidden="true" className={`h-2 w-2 rounded-full ${row.dot}`} />
+                <span className="font-semibold text-body">{row.label}</span>
+              </div>
 
-        {raw.rd && (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-instrument-rd"></span>
-              <span className="font-semibold text-body">Bank RD</span>
+              <div className="text-right tabular-nums">
+                <span className={`block font-bold ${row.text}`}>
+                  {formatINR(Math.round(value))}
+                </span>
+                {viewMode === "real" && erosion > 0 ? (
+                  <span className="block text-[10px] text-red-500">
+                    -{formatCompactINR(erosion)} to tax and inflation
+                  </span>
+                ) : (
+                  <span className="block text-[10px] text-muted">
+                    Real: {formatCompactINR(point.realValue)}
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="text-right tabular-nums">
-              <span className="font-bold text-teal-600 dark:text-teal-400 block">
-                {formatINR(Math.round(raw.rd.realValue))}
-              </span>
-              <span className="text-[10px] text-red-500 block">
-                -{formatCompactINR(raw.rd.headlineValue - raw.rd.realValue)} drag
-              </span>
-            </div>
-          </div>
-        )}
+          );
+        })}
       </div>
     </div>
   );
