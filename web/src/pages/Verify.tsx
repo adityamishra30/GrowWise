@@ -1,7 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { ShieldCheck, ArrowRight, RotateCw, Check } from "lucide-react";
+import { Card } from "../components/ui";
 import { useAuth } from "../store/auth";
+
+const DEFAULT_RETURN_URL = "/profile";
+const CODE_LENGTH = 6;
+const RESEND_COUNTDOWN_SECONDS = 30;
+const EMPTY_DIGITS: string[] = ["", "", "", "", "", ""];
+
+/**
+ * Only same-site paths may be used as a post-verification redirect target,
+ * otherwise a crafted ?returnUrl= would send the user to another origin.
+ */
+const resolveReturnUrl = (raw: string | null | undefined): string => {
+  if (!raw) return DEFAULT_RETURN_URL;
+  return raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+};
 
 export const Verify: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -9,15 +24,20 @@ export const Verify: React.FC = () => {
   const navigate = useNavigate();
   const { verify, login } = useAuth();
 
-  const emailParam = searchParams.get("email") || (location.state as { email?: string })?.email || "";
+  const emailParam =
+    searchParams.get("email") || (location.state as { email?: string })?.email || "";
   const codeParam = (location.state as { code?: string })?.code || "";
-  const returnUrl = searchParams.get("returnUrl") || (location.state as { returnUrl?: string })?.returnUrl || "/profile";
+  const returnUrl = resolveReturnUrl(
+    searchParams.get("returnUrl") || (location.state as { returnUrl?: string })?.returnUrl
+  );
 
-  const [digits, setDigits] = useState(["", "", "", "", "", ""]);
+  const [digits, setDigits] = useState(EMPTY_DIGITS);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(codeParam ? `Demo mode: your verification code is ${codeParam}` : null);
-  const [countdown, setCountdown] = useState<number>(30);
+  const [toastMsg, setToastMsg] = useState<string | null>(
+    codeParam ? `Demo mode: your verification code is ${codeParam}` : null
+  );
+  const [countdown, setCountdown] = useState<number>(RESEND_COUNTDOWN_SECONDS);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   // 30s Countdown timer for resend
@@ -30,7 +50,7 @@ export const Verify: React.FC = () => {
 
   // Auto-fill code if passed in state/demo
   useEffect(() => {
-    if (codeParam && codeParam.length === 6) {
+    if (codeParam && codeParam.length === CODE_LENGTH) {
       setDigits(codeParam.split(""));
     }
   }, [codeParam]);
@@ -42,7 +62,7 @@ export const Verify: React.FC = () => {
     newDigits[index] = val;
     setDigits(newDigits);
 
-    if (val && index < 5) {
+    if (val && index < CODE_LENGTH - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   };
@@ -60,14 +80,14 @@ export const Verify: React.FC = () => {
     const pastedData = e.clipboardData.getData("text").trim();
     if (/^[0-9]{6}$/.test(pastedData)) {
       setDigits(pastedData.split(""));
-      inputRefs.current[5]?.focus();
+      inputRefs.current[CODE_LENGTH - 1]?.focus();
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const fullCode = digits.join("");
-    if (fullCode.length !== 6) {
+    if (fullCode.length !== CODE_LENGTH) {
       setError("Please enter the full 6-digit verification code");
       return;
     }
@@ -94,56 +114,64 @@ export const Verify: React.FC = () => {
       const { code } = await login(emailParam);
       setToastMsg(`Demo mode: your new code is ${code}`);
       setDigits(code.split(""));
-      setCountdown(30);
+      setCountdown(RESEND_COUNTDOWN_SECONDS);
     } catch {
       setError("Failed to resend code");
     }
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center py-12 px-4 sm:px-6">
+    <div className="flex min-h-[75vh] items-center justify-center px-4 py-12 sm:px-6">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-20 right-6 z-50 px-4 py-3 rounded-control bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-2xl flex items-center gap-2 text-sm font-medium animate-in fade-in slide-in-from-top-2">
-          <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+        <div className="animate-in fade-in slide-in-from-top-2 fixed right-6 top-20 z-50 flex items-center gap-2 rounded-control bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-2xl dark:bg-slate-100 dark:text-slate-900">
+          <Check className="h-4 w-4 text-emerald-400 dark:text-emerald-600" />
           <span>{toastMsg}</span>
         </div>
       )}
 
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
+      <div className="w-full max-w-md space-y-8">
+        <div className="space-y-2 text-center">
+          <div className="inline-flex items-center gap-1.5 rounded-pill border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <ShieldCheck className="h-3.5 w-3.5" />
             <span>VERIFICATION CODE</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-body tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
             Check your email
           </h1>
-          <p className="text-xs sm:text-sm text-muted">
+          <p className="text-sm text-muted">
             We sent a 6-digit confirmation code to{" "}
             <strong className="text-body">{emailParam || "your email"}</strong>.
           </p>
         </div>
 
-        <div className="p-6 sm:p-8 rounded-card border border-border bg-card shadow-sm space-y-5">
+        <Card className="space-y-8">
           {error && (
-            <div className="p-3 rounded-control bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs text-center">
+            <div
+              role="alert"
+              className="rounded-control border border-red-500/30 bg-red-500/10 p-3 text-center text-xs text-red-600 dark:text-red-400"
+            >
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="flex justify-between gap-2" onPaste={handlePaste}>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="flex justify-between gap-3" onPaste={handlePaste}>
               {digits.map((digit, idx) => (
                 <input
                   key={idx}
-                  ref={(el) => (inputRefs.current[idx] = el)}
+                  ref={(el) => {
+                    inputRefs.current[idx] = el;
+                  }}
                   type="text"
+                  inputMode="numeric"
                   maxLength={1}
+                  autoComplete={idx === 0 ? "one-time-code" : "off"}
+                  aria-label={`Verification code digit ${idx + 1}`}
                   value={digit}
                   onChange={(e) => handleDigitChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
-                  className="w-11 h-12 text-center text-lg font-bold rounded-control border border-border bg-page text-body focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all tabular-nums"
+                  className="h-12 w-11 rounded-control border border-border bg-page text-center text-lg font-bold tabular-nums text-body transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   data-numeric="tabular"
                 />
               ))}
@@ -152,36 +180,37 @@ export const Verify: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-control font-semibold text-sm text-white bg-primary hover:bg-primary-hover disabled:opacity-50 transition-colors shadow-sm flex items-center justify-center gap-2"
+              className="flex w-full items-center justify-center gap-2 rounded-control bg-primary py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:opacity-50"
             >
               <span>{loading ? "Verifying..." : "Verify & Sign in"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-border">
+          <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted">
             <span>Didn&apos;t receive the code?</span>
             <button
               type="button"
               disabled={countdown > 0}
               onClick={handleResend}
-              className="font-semibold text-primary dark:text-indigo-400 hover:underline disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+              className="flex items-center gap-1 font-semibold text-primary hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-indigo-400"
             >
-              <RotateCw className="w-3 h-3" />
+              <RotateCw className="h-3 w-3" />
               <span>{countdown > 0 ? `Resend code (${countdown}s)` : "Resend code"}</span>
             </button>
           </div>
 
-          <p className="text-[11px] text-muted text-center pt-2 border-t border-border/50">
-            <em>Demo Mode Hint:</em> Any generated code or standard test code <strong>123456</strong> is accepted.
+          <p className="border-t border-border/50 pt-4 text-center text-[11px] text-muted">
+            <em>Demo Mode Hint:</em> Any generated code or standard test code{" "}
+            <strong>123456</strong> is accepted.
           </p>
-        </div>
+        </Card>
 
-        <p className="text-center text-xs text-muted">
+        <p className="text-center text-sm text-muted">
           Wrong email address?{" "}
           <Link
             to={`/login?returnUrl=${encodeURIComponent(returnUrl)}`}
-            className="font-semibold text-primary dark:text-indigo-400 hover:underline"
+            className="font-semibold text-primary hover:underline dark:text-indigo-400"
           >
             Use a different email
           </Link>

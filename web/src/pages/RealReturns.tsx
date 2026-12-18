@@ -1,18 +1,45 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { TrendingUp, ArrowRight, Lightbulb, Sliders } from "lucide-react";
+import { TrendingUp, TrendingDown, ArrowRight, Lightbulb, Sliders } from "lucide-react";
+import { fd, getDefaultRates, getTaxRules, formatINR, formatCompactINR } from "@growwise/engine";
 import {
-  calculateFisherRealReturn,
-  calculateRealValue,
-  getDefaultRates,
-  formatINR,
-  formatCompactINR,
-  formatIndianGrouping,
-  parseINR,
-} from "@growwise/engine";
+  AmountField,
+  Badge,
+  Card,
+  CardHeader,
+  Disclosure,
+  FaqAccordion,
+  PageHeader,
+  RateField,
+  SliderField,
+  StatCard,
+  StatGrid,
+  TaxSlabField,
+} from "../components/ui";
+
+const FAQS = [
+  {
+    q: "Why is the real return lower than the advertised rate?",
+    a: "An advertised deposit rate is a pre-tax, pre-inflation number. Interest on a fixed deposit is taxed at your marginal slab plus health and education cess every year, and the rupees you finally receive buy less than the rupees you deposited. Subtracting both leaves the real return.",
+  },
+  {
+    q: "How is interest compounded here?",
+    a: "Quarterly, following the Reserve Bank of India (RBI) directions on interest rates on deposits. Interest accrues monthly on the credited balance and is added to the principal at the end of every quarter, so later quarters earn interest on the earlier interest.",
+  },
+  {
+    q: "When is tax deducted in this model?",
+    a: "Annually on the interest accrued during that year, at your marginal slab plus cess. Deducting tax each year rather than once at maturity also removes the compounding that the paid-out tax would otherwise have earned, which is why the total tax impact exceeds a simple slab percentage of the headline interest.",
+  },
+  {
+    q: "What does a negative real return mean?",
+    a: "Your post-tax balance grows in rupee terms but buys fewer goods than the amount you started with. The nominal account statement rises while purchasing power falls.",
+  },
+];
 
 export const RealReturns: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const taxRules = useMemo(() => getTaxRules(), []);
+  const cessPct = taxRules.cessRate * 100;
 
   const [principal, setPrincipal] = useState<number>(500000);
   const [nominalRate, setNominalRate] = useState<number>(7.1);
@@ -20,224 +47,220 @@ export const RealReturns: React.FC = () => {
   const [inflation, setInflation] = useState<number>(defaults.inflation);
   const [years, setYears] = useState<number>(5);
 
-  // Math
-  const effectiveTaxRate = taxSlab * 1.04; // including 4% cess
-  const postTaxRate = (nominalRate / 100) * (1 - effectiveTaxRate);
-  const grossInterest = principal * Math.pow(1 + nominalRate / 100, years) - principal;
-  const postTaxInterest = grossInterest * (1 - effectiveTaxRate);
-  const postTaxMaturity = principal + postTaxInterest;
-  const realValue = calculateRealValue(postTaxMaturity, inflation, years * 12);
-  const realPurchasingPowerGain = realValue - principal;
-  const fisherRealRate = calculateFisherRealReturn(postTaxRate, inflation);
+  // Use the shared engine rather than a local approximation, so this page and
+  // the FD calculator report the same post-tax figures for the same inputs.
+  const result = useMemo(
+    () =>
+      fd({
+        initialLumpsum: principal,
+        tenureMonths: Math.max(1, years) * 12,
+        annualRate: nominalRate,
+        investorTaxSlabRate: taxSlab,
+        annualInflationRate: inflation,
+      }),
+    [principal, years, nominalRate, taxSlab, inflation]
+  );
 
-  const isRealPositive = realPurchasingPowerGain >= 0;
+  const summary = result.summary;
+  const headlineGain = summary.headlineValue - summary.totalInvested;
+  const postTaxGain = summary.postTaxValue - summary.totalInvested;
+  const realGain = summary.realValue - summary.totalInvested;
+  const isRealPositive = realGain >= 0;
 
   return (
-    <div className="space-y-8 pb-16">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
-        <div>
-          <div className="flex items-center space-x-2 text-emerald-600 dark:text-emerald-400 mb-1">
-            <TrendingUp className="w-5 h-5" />
-            <span className="text-xs font-bold uppercase tracking-wider text-muted">
-              Reality Check Engine
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-body tracking-tight">
-            Real Returns Deep Dive
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Strip away nominal illusions. Calculate your true post-tax, inflation-adjusted wealth growth.
-          </p>
-        </div>
+    <div className="space-y-10 pb-20">
+      <PageHeader
+        eyebrow="Reality check engine"
+        icon={TrendingUp}
+        iconClassName="text-emerald-600 dark:text-emerald-400"
+        title="Real returns deep dive"
+        description="Strip away nominal illusions. See your true post-tax, inflation-adjusted wealth growth, calculated with the same engine as the FD calculator."
+        action={
+          <Link
+            to={`/compare?lumpsum=${principal}&monthly=0&years=${years}&taxSlab=${taxSlab}&inflation=${inflation}`}
+            className="inline-flex items-center gap-2 rounded-control bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
+          >
+            <span>Open master comparator</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        }
+      />
 
-        <Link
-          to={`/compare?lumpsum=${principal}&monthly=0&years=${years}&taxSlab=${taxSlab}&inflation=${inflation}`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-control font-semibold text-xs text-white bg-primary hover:bg-primary-hover shadow-sm transition-colors self-start md:self-auto"
-        >
-          <span>Open Master Comparator</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Inputs */}
+        <aside className="lg:col-span-5">
+          <Card className="space-y-7 lg:sticky lg:top-24">
+            <CardHeader
+              title="Parameters"
+              icon={Sliders}
+              badge={<Badge>Quarterly compounding</Badge>}
+            />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Inputs */}
-        <div className="lg:col-span-5 rounded-card border border-border bg-card p-5 sm:p-6 shadow-sm space-y-6">
-          <div className="flex items-center gap-2 pb-2 border-b border-border">
-            <Sliders className="w-4 h-4 text-primary dark:text-indigo-400" />
-            <h2 className="text-sm font-bold text-body uppercase tracking-wider">Parameters</h2>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label htmlFor="rr-principal" className="text-xs font-semibold text-body">
-                Investment Amount
-              </label>
-              <div className="relative">
-                <span className="absolute left-2.5 top-1.5 text-xs text-muted font-semibold">₹</span>
-                <input
-                  id="rr-principal"
-                  type="text"
-                  value={formatIndianGrouping(principal)}
-                  onChange={(e) => setPrincipal(Math.max(1000, parseINR(e.target.value)))}
-                  className="w-32 pl-6 pr-2.5 py-1 text-right text-xs font-bold rounded-control border border-border bg-page text-body tabular-nums"
-                />
-              </div>
-            </div>
-            <input
-              type="range"
-              min="10000"
-              max="5000000"
-              step="25000"
+            <AmountField
+              label="Investment amount"
               value={principal}
-              onChange={(e) => setPrincipal(Number(e.target.value))}
-              className="w-full accent-primary h-1.5 bg-page rounded-lg cursor-pointer"
+              onChange={setPrincipal}
+              min={10000}
+              max={5000000}
+              step={25000}
+              presets={[100000, 500000, 1000000, 2500000]}
             />
-          </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label htmlFor="rr-nom-rate" className="text-xs font-semibold text-body">
-                Nominal Gross Rate (% p.a.)
-              </label>
-              <div className="flex items-center gap-1">
-                <input
-                  id="rr-nom-rate"
-                  type="number"
-                  step="0.1"
-                  min="1"
-                  max="25"
-                  value={nominalRate}
-                  onChange={(e) => setNominalRate(Number(e.target.value))}
-                  className="w-16 px-2 py-1 text-right text-xs font-bold rounded-control border border-border bg-page text-body tabular-nums"
-                />
-                <span className="text-xs text-muted font-semibold">%</span>
-              </div>
-            </div>
-            <input
-              type="range"
-              min="3"
-              max="18"
-              step="0.1"
+            <RateField
+              label="Nominal gross rate"
               value={nominalRate}
-              onChange={(e) => setNominalRate(Number(e.target.value))}
-              className="w-full accent-primary h-1.5 bg-page rounded-lg cursor-pointer"
+              onChange={setNominalRate}
+              min={3}
+              max={18}
+              step={0.1}
             />
-          </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-body">Tenure</label>
-                <span className="text-xs font-bold text-primary dark:text-indigo-400 tabular-nums">
-                  {years} Yrs
-                </span>
-              </div>
-              <input
-                type="range"
-                min="1"
-                max="25"
-                value={years}
-                onChange={(e) => setYears(Number(e.target.value))}
-                className="w-full accent-primary h-1.5 bg-page rounded-lg cursor-pointer"
-              />
-            </div>
+            <SliderField
+              label="Tenure"
+              value={years}
+              onChange={setYears}
+              min={1}
+              max={25}
+              display={`${years} yr`}
+            />
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label htmlFor="rr-tax-slab" className="text-xs font-semibold text-body">
-                  Tax Bracket
-                </label>
-                <span className="text-xs font-bold text-primary dark:text-indigo-400 tabular-nums">
-                  {(taxSlab * 100).toFixed(0)}%
-                </span>
-              </div>
-              <select
-                id="rr-tax-slab"
-                value={taxSlab}
-                onChange={(e) => setTaxSlab(Number(e.target.value))}
-                className="w-full text-xs font-medium py-1.5 px-2 rounded-control border border-border bg-page text-body"
-              >
-                <option value={0.0}>0% Slab</option>
-                <option value={0.1}>10% Slab</option>
-                <option value={0.2}>20% Slab</option>
-                <option value={0.3}>30% Slab</option>
-              </select>
-            </div>
-          </div>
+            <TaxSlabField value={taxSlab} onChange={setTaxSlab} label="Tax bracket" />
 
-          <div className="space-y-1.5 pt-2 border-t border-border">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-body">CPI Inflation</label>
-              <span className="text-xs font-bold text-red-600 dark:text-red-400 tabular-nums">
-                {inflation.toFixed(1)}% / yr
-              </span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="12"
-              step="0.5"
+            <SliderField
+              label="CPI inflation"
               value={inflation}
-              onChange={(e) => setInflation(Number(e.target.value))}
-              className="w-full accent-red-600 h-1.5 bg-page rounded-lg cursor-pointer"
+              onChange={setInflation}
+              min={0}
+              max={12}
+              step={0.5}
+              display={`${inflation.toFixed(1)}% / yr`}
+              displayClassName="text-red-600 dark:text-red-400"
+              accentClassName="accent-red-600"
             />
-          </div>
-        </div>
+          </Card>
+        </aside>
 
-        {/* Right Output Decomposition */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-card border border-border bg-card shadow-sm space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
-                1. Headline Gain
-              </span>
-              <div className="text-xl font-bold text-body tabular-nums">
-                {formatINR(Math.round(grossInterest))}
+        {/* Output decomposition */}
+        <section className="space-y-8 lg:col-span-7">
+          <StatGrid>
+            <StatCard
+              label="1. Headline gain"
+              value={formatINR(Math.round(headlineGain))}
+              hint="What advertisements quote"
+            />
+            <StatCard
+              label="2. Post-tax gain"
+              value={formatINR(Math.round(postTaxGain))}
+              hint={`-${formatCompactINR(summary.taxImpact)} tax friction`}
+              hintClassName="text-amber-600 dark:text-amber-400"
+            />
+            <StatCard
+              label="3. Real value (today's ₹)"
+              value={formatINR(Math.round(summary.realValue))}
+              hint={`Against ${formatCompactINR(summary.totalInvested)} invested`}
+            />
+            <StatCard
+              emphasis
+              label="4. Real wealth delta"
+              value={formatINR(Math.round(realGain), { sign: true })}
+              valueClassName={
+                isRealPositive
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-red-600 dark:text-red-400"
+              }
+              hint={
+                <span
+                  className={`flex items-center gap-1 ${
+                    isRealPositive
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-red-600 dark:text-red-400"
+                  }`}
+                >
+                  {isRealPositive ? (
+                    <TrendingUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <TrendingDown className="h-3.5 w-3.5" />
+                  )}
+                  <span>{(summary.realReturn * 100).toFixed(2)}% / yr real rate</span>
+                </span>
+              }
+            />
+          </StatGrid>
+
+          <Card muted className="space-y-5">
+            <div className="flex items-center gap-2">
+              <Lightbulb className="h-5 w-5 text-amber-500" />
+              <h3 className="text-base font-bold text-body">The Fisher equation in practice</h3>
+            </div>
+
+            <div className="space-y-3.5 text-sm leading-relaxed text-muted">
+              <p>
+                <strong className="text-body">Growth.</strong> Interest accrues monthly on the
+                credited balance and is added to the principal every quarter, as RBI deposit
+                directions require. Tax at your marginal slab plus {cessPct.toFixed(0)}% health and
+                education cess is deducted on the interest accrued each year, so the rupees paid as
+                tax stop compounding from that point.
+              </p>
+              <p>
+                <strong className="text-body">Real return.</strong> Financial economics defines true
+                purchasing power growth through the exact Fisher relationship, applied here to the
+                post-tax internal rate of return:
+                <code className="mt-1.5 block rounded border border-border bg-card p-2.5 font-mono text-xs text-body">
+                  1 + r_real = (1 + post-tax XIRR) ÷ (1 + inflation)
+                </code>
+              </p>
+              <p>
+                When your post-tax return falls below the domestic CPI benchmark, your capital loses
+                purchasing power even though the nominal account statement shows positive
+                compounding.
+              </p>
+            </div>
+          </Card>
+
+          <Disclosure
+            title="Figures behind the decomposition"
+            description="The engine summary for the inputs above"
+            openLabel="View figures"
+            closeLabel="Hide figures"
+          >
+            <dl className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-2">
+              <div className="space-y-1">
+                <dt className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Pre-tax maturity
+                </dt>
+                <dd className="font-bold tabular-nums text-body">
+                  {formatINR(Math.round(summary.headlineValue))}
+                </dd>
               </div>
-              <span className="text-xs text-muted">What advertisements quote</span>
-            </div>
-
-            <div className="p-4 rounded-card border border-border bg-card shadow-sm space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 block">
-                2. Post-Tax Gain
-              </span>
-              <div className="text-xl font-bold text-body tabular-nums">
-                {formatINR(Math.round(postTaxInterest))}
+              <div className="space-y-1">
+                <dt className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Post-tax maturity
+                </dt>
+                <dd className="font-bold tabular-nums text-body">
+                  {formatINR(Math.round(summary.postTaxValue))}
+                </dd>
               </div>
-              <span className="text-xs text-amber-600">
-                -{formatCompactINR(grossInterest - postTaxInterest)} tax friction
-              </span>
-            </div>
-
-            <div className="p-4 rounded-card border border-border bg-card shadow-sm space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
-                3. Real Wealth Delta
-              </span>
-              <div className={`text-xl font-extrabold tabular-nums ${isRealPositive ? "text-emerald-600" : "text-red-600"}`}>
-                {formatINR(Math.round(realPurchasingPowerGain), { sign: true })}
+              <div className="space-y-1">
+                <dt className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Pre-tax annualised return
+                </dt>
+                <dd className="font-bold tabular-nums text-body">
+                  {(summary.headlineXirr * 100).toFixed(2)}%
+                </dd>
               </div>
-              <span className={`text-xs font-semibold ${isRealPositive ? "text-emerald-600" : "text-red-600"}`}>
-                {(fisherRealRate * 100).toFixed(2)}%/yr real rate
-              </span>
-            </div>
-          </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Post-tax annualised return
+                </dt>
+                <dd className="font-bold tabular-nums text-body">
+                  {(summary.postTaxXirr * 100).toFixed(2)}%
+                </dd>
+              </div>
+            </dl>
+          </Disclosure>
 
-          <div className="p-5 sm:p-6 rounded-card border border-border bg-page space-y-4">
-            <div className="flex items-center gap-2 text-primary dark:text-indigo-400">
-              <Lightbulb className="w-5 h-5 text-amber-500" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-body">
-                The Fisher Equation In Practice
-              </h3>
-            </div>
-            <p className="text-xs text-muted leading-relaxed">
-              Standard financial economics defines true purchasing power growth through the exact Fisher relationship:
-              <code className="block bg-card p-2 rounded border border-border mt-1.5 font-mono text-body text-[11px]">
-                1 + r_real = (1 + r_nominal × (1 - tax)) ÷ (1 + inflation)
-              </code>
-              When your post-tax return falls below the domestic CPI benchmark, your capital experiences silent purchasing erosion even though your nominal account statement shows positive compounding.
-            </p>
-          </div>
-        </div>
+          <FaqAccordion items={FAQS} title="Nominal versus real returns" />
+        </section>
       </div>
     </div>
   );

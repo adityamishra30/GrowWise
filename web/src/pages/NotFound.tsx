@@ -4,36 +4,37 @@ import { AlertCircle, Home, BarChart3 } from "lucide-react";
 
 export const NotFound: React.FC = () => {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center py-16 px-4 sm:px-6 lg:px-8 text-center">
-      <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center mb-6 shadow-sm">
-        <AlertCircle className="w-7 h-7" />
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-500 shadow-sm">
+        <AlertCircle className="h-7 w-7" />
       </div>
 
-      <div className="space-y-3 max-w-md">
-        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">
+      <div className="max-w-md space-y-2">
+        <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
           Error 404 • Page Not Found
         </span>
-        <h1 className="text-3xl font-extrabold text-body tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
           Page Not Located
         </h1>
-        <p className="text-sm text-muted leading-relaxed">
-          The requested path does not exist on GrowWise India. You can return to our verified financial tools below.
+        <p className="text-sm leading-relaxed text-muted">
+          The requested path does not exist on GrowWise India. You can return to our verified
+          financial tools below.
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-control font-semibold text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm text-sm"
+          className="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
         >
-          <Home className="w-4 h-4" />
+          <Home className="h-4 w-4" />
           <span>Go to Home</span>
         </Link>
         <Link
           to="/compare"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-control font-semibold text-body bg-card border border-border hover:bg-page transition-colors text-sm"
+          className="inline-flex items-center gap-2 rounded-control border border-border bg-card px-5 py-2.5 text-sm font-semibold text-body transition-colors hover:bg-page"
         >
-          <BarChart3 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <BarChart3 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>Master Comparator</span>
         </Link>
       </div>
