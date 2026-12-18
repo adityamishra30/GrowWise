@@ -2,6 +2,12 @@ import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules
 import { runBankModel } from "../core/bank-model.js";
 import { runEquityModel } from "../core/equity-model.js";
 import { buildDepositSchedule } from "../core/step-up.js";
+import {
+  validateAmount,
+  validateRatePct,
+  validateSlabRate,
+  validateTenureMonths,
+} from "../core/validate.js";
 import type {
   CalculationResult,
   CompareInput,
@@ -19,14 +25,17 @@ export function compare(input: CompareInput): CompareResult {
   const taxRules = getTaxRules(input.asOfDate);
   const asOf = input.asOfDate ?? defaults.asOf;
 
-  const tenureMonths = Math.max(1, input.tenureMonths);
-  const inflation = input.annualInflationRate ?? defaults.inflation;
-  const taxSlab = input.investorTaxSlabRate ?? 0.3;
+  const tenureMonths = validateTenureMonths(input.tenureMonths);
+  const inflation = validateRatePct(
+    input.annualInflationRate ?? defaults.inflation,
+    "annualInflationRate"
+  );
+  const taxSlab = validateSlabRate(input.investorTaxSlabRate ?? 0.3);
   const isSenior = input.isSeniorCitizen ?? false;
   const seniorBonus = isSenior ? defaults.seniorBonus : 0;
 
-  const initialLumpsum = input.initialLumpsum ?? 0;
-  const monthlyDeposit = input.monthlyDeposit ?? 0;
+  const initialLumpsum = validateAmount(input.initialLumpsum ?? 0, "initialLumpsum");
+  const monthlyDeposit = validateAmount(input.monthlyDeposit ?? 0, "monthlyDeposit");
   const stepUp = input.stepUpPercentage ?? 0;
 
   // 1. Standard unlimited cash flow schedule (for FD, RD, SIP, Lumpsum)

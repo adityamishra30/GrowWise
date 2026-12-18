@@ -1,13 +1,15 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Mail, ArrowRight, ShieldCheck, User } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Mail, ArrowRight, ShieldCheck, User, Check } from "lucide-react";
 import { useAuth } from "../store/auth";
 
 export const Register: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const returnUrl = searchParams.get("returnUrl") || "/profile";
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [demoCode, setDemoCode] = useState<string | null>(null);
+  const [demoToast, setDemoToast] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -17,8 +19,8 @@ export const Register: React.FC = () => {
     setLoading(true);
     try {
       const { code } = await login(email);
-      setDemoCode(code);
-      // Pre-save name in localStorage for demo
+      setDemoToast(`Demo mode: your verification code is ${code}`);
+
       if (name.trim()) {
         const dummyUser = {
           id: `usr_${Date.now()}`,
@@ -28,9 +30,12 @@ export const Register: React.FC = () => {
         };
         localStorage.setItem(`growwise_user_${email.trim().toLowerCase()}`, JSON.stringify(dummyUser));
       }
+
       setTimeout(() => {
-        navigate(`/verify?email=${encodeURIComponent(email)}`, { state: { email, code, name } });
-      }, 1000);
+        navigate(`/verify?email=${encodeURIComponent(email)}&returnUrl=${encodeURIComponent(returnUrl)}`, {
+          state: { email, code, name, returnUrl },
+        });
+      }, 1200);
     } finally {
       setLoading(false);
     }
@@ -38,6 +43,14 @@ export const Register: React.FC = () => {
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center py-12 px-4 sm:px-6">
+      {/* Toast Notification */}
+      {demoToast && (
+        <div className="fixed top-20 right-6 z-50 px-4 py-3 rounded-control bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-2xl flex items-center gap-2 text-sm font-medium animate-in fade-in slide-in-from-top-2">
+          <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+          <span>{demoToast}</span>
+        </div>
+      )}
+
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
@@ -53,12 +66,6 @@ export const Register: React.FC = () => {
         </div>
 
         <div className="p-6 sm:p-8 rounded-card border border-border bg-card shadow-sm space-y-5">
-          {demoCode && (
-            <div className="p-3 rounded-control bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center animate-pulse">
-              Demo mode: Your 6-digit verification code is <strong className="text-sm font-bold tracking-widest">{demoCode}</strong>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="reg-name" className="block text-xs font-semibold text-body">
@@ -114,7 +121,10 @@ export const Register: React.FC = () => {
 
         <p className="text-center text-xs text-muted">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-primary dark:text-indigo-400 hover:underline">
+          <Link
+            to={`/login?returnUrl=${encodeURIComponent(returnUrl)}`}
+            className="font-semibold text-primary dark:text-indigo-400 hover:underline"
+          >
             Log in instead
           </Link>
         </p>

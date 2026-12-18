@@ -1,22 +1,40 @@
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-growwise-dev-secret-key-change-in-production'
-)
+# python-dotenv is a declared dependency, but nothing loaded the file, so the
+# documented "copy .env.example to .env" workflow silently had no effect and
+# every insecure fallback below applied instead.
+load_dotenv(BASE_DIR / '.env')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
+# Defaults to off so that forgetting the variable fails safe rather than
+# exposing tracebacks, settings and SQL.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS_ENV = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,testserver")
-ALLOWED_HOSTS = [h.strip() for h in ALLOWED_HOSTS_ENV.split(",") if h.strip()]
-if DEBUG and "*" not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append("*")
+# SECURITY WARNING: keep the secret key used in production secret!
+# Outside DEBUG the key must come from the environment; there is no fallback,
+# because a known key makes session and CSRF tokens forgeable.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-dev-only-key-not-for-deployment'
+    else:
+        raise ImproperlyConfigured(
+            'DJANGO_SECRET_KEY must be set when DEBUG is off. '
+            'Generate one with: python -c "from django.core.management.utils '
+            'import get_random_secret_key; print(get_random_secret_key())"'
+        )
+
+# Host header validation stays explicit. Appending "*" under DEBUG disabled it
+# entirely, and a deploy that forgot DJANGO_DEBUG=False got that too.
+ALLOWED_HOSTS_ENV = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1')
+ALLOWED_HOSTS = [h.strip() for h in ALLOWED_HOSTS_ENV.split(',') if h.strip()]
 
 # Application definition
 INSTALLED_APPS = [
@@ -73,12 +91,21 @@ ASGI_APPLICATION = 'growwise.asgi.application'
 # Connects to PostgreSQL via environment variables with fallback to SQLite if DB_NAME is missing
 DB_NAME = os.environ.get('DB_NAME')
 if DB_NAME:
+    # No default password: a committed credential meant the "forgot to
+    # configure" path produced a working stack on a password that is public.
+    DB_PASSWORD = os.environ.get('DB_PASSWORD', '')
+    if not DB_PASSWORD:
+        raise ImproperlyConfigured(
+            'DB_PASSWORD must be set when DB_NAME selects PostgreSQL. '
+            'Unset DB_NAME to fall back to SQLite for local development.'
+        )
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': DB_NAME,
             'USER': os.environ.get('DB_USER', 'growwise_user'),
-            'PASSWORD': os.environ.get('DB_PASSWORD', 'growwise_secret_password'),
+            'PASSWORD': DB_PASSWORD,
             'HOST': os.environ.get('DB_HOST', 'localhost'),
             'PORT': os.environ.get('DB_PORT', '5432'),
         }
@@ -92,7 +119,9 @@ else:
     }
 
 # Password validation
-AUTH_PASSWORD_VALIDATION = [
+# Django reads AUTH_PASSWORD_VALIDATORS. The previous spelling was an unknown
+# setting, which Django ignores without error, so validation was disabled.
+AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
@@ -132,8 +161,32 @@ CELERY_TIMEZONE = 'Asia/Kolkata'
 
 # CORS
 CORS_ALLOW_ALL_ORIGINS = DEBUG
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    'CORS_ALLOWED_ORIGINS',
-    'http://localhost:5173,http://127.0.0.1:5173'
-).split(',')
+# Each origin is stripped: a value like "http://a.com, http://b.com" left a
+# leading space on the second entry, which never matched and failed silently
+# in the browser rather than on the server.
+CORS_ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173'
+    ).split(',')
+    if o.strip()
+]
+
+# Since Django 4.0 CSRF validates the Origin header, so the Vite dev server
+# needs to be listed or its first cookie-authenticated POST returns 403.
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+
+# HTTPS and cookie hardening, applied only outside DEBUG so local HTTP still works.
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Set when running behind a TLS-terminating proxy.
+    if os.environ.get('DJANGO_BEHIND_PROXY', 'False').lower() in ('true', '1', 'yes'):
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 

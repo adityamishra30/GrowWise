@@ -1,6 +1,12 @@
 import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
 import { runBankModel } from "../core/bank-model.js";
 import { buildDepositSchedule } from "../core/step-up.js";
+import {
+  validateAmount,
+  validateRatePct,
+  validateSlabRate,
+  validateTenureMonths,
+} from "../core/validate.js";
 import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
@@ -13,19 +19,25 @@ export function fd(input: EngineInput): CalculationResult {
   const rule = getInstrumentRule("fd");
   const taxRules = getTaxRules(input.asOfDate);
 
-  const baseRate = input.annualRate ?? defaults.rates.fd;
+  const baseRate = validateRatePct(input.annualRate ?? defaults.rates.fd, "annualRate");
   const seniorBonus = input.isSeniorCitizen ? defaults.seniorBonus : 0;
   const effectiveAnnualRate = baseRate + seniorBonus;
 
-  const tenureMonths = Math.max(1, input.tenureMonths);
-  const lumpsumAmount = input.initialLumpsum ?? 100000;
+  const tenureMonths = validateTenureMonths(input.tenureMonths);
+  const lumpsumAmount = validateAmount(input.initialLumpsum ?? 100000, "initialLumpsum");
+  const monthlyDeposit = validateAmount(input.monthlyDeposit ?? 0, "monthlyDeposit");
+  const investorSlabRate = validateSlabRate(input.investorTaxSlabRate ?? 0.3);
+  const annualInflationPct = validateRatePct(
+    input.annualInflationRate ?? defaults.inflation,
+    "annualInflationRate"
+  );
 
   // FD is traditionally a single lumpsum deposit at month 0.
   // If recurring monthlyDeposit is also provided (e.g. In unified comparison mode),
   // Every deposit is booked as its own sub-FD.
   const schedule = buildDepositSchedule({
     initialLumpsum: lumpsumAmount,
-    monthlyDeposit: input.monthlyDeposit ?? 0,
+    monthlyDeposit,
     tenureMonths,
     stepUpPercentage: input.stepUpPercentage ?? 0,
   });
@@ -39,8 +51,8 @@ export function fd(input: EngineInput): CalculationResult {
     creditEveryMonths: rule?.creditEveryMonths ?? 3,
     isTaxExempt: false,
     taxRules,
-    investorSlabRate: input.investorTaxSlabRate ?? 0.3,
-    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    investorSlabRate,
+    annualInflationPct,
     rejectedDeposits: schedule.rejectedDeposits,
     warnings: [],
     payoutMode: input.payoutMode ?? "cumulative",

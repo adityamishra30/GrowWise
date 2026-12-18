@@ -4,6 +4,7 @@ import { ThemeProvider } from "./store/theme";
 import { AuthProvider } from "./store/auth";
 import { Layout } from "./components/Layout";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 import { Home } from "./pages/Home";
 import { Compare } from "./pages/Compare";
@@ -50,7 +51,14 @@ export const App: React.FC = () => {
               <Route path="login" element={<Login />} />
               <Route path="register" element={<Register />} />
               <Route path="verify" element={<Verify />} />
-              <Route path="profile" element={<Profile />} />
+              <Route
+                path="profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                }
+              />
 
               {/* Legal & Statutory Pages */}
               <Route path="privacy" element={<Privacy />} />

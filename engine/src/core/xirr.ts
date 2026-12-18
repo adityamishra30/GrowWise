@@ -15,13 +15,19 @@ export function calculateMonthlyXIRR(
   terminalValue: number,
   tenureMonths: number
 ): number {
-  if (tenureMonths <= 0 || terminalValue <= 0) {
+  if (tenureMonths <= 0) {
     return 0;
   }
 
   const totalInvested = deposits.reduce((sum, d) => sum + d, 0);
   if (totalInvested <= 0) {
     return 0;
+  }
+
+  // A corpus wiped out entirely is a total loss, i.e. -100%. Reporting 0% here
+  // claimed the investor broke even on money they no longer have.
+  if (terminalValue <= 0) {
+    return -1;
   }
 
   // Fast path for single lumpsum at month 0

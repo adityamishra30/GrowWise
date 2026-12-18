@@ -48,9 +48,15 @@ export function calculateFixedIncomeTax(params: {
  * @returns Computed capital gains tax breakdown
  */
 export function calculateEquityTax(params: TaxCalculationParams): TaxResult {
-  // TODO (Phase 1): Implement full multi-installment FIFO tranche taxation for SIPs
   const { gainAmount, holdingMonths, taxRules } = params;
-  const isLongTerm = holdingMonths > taxRules.equityLongTermThresholdMonths;
+  const rulesRecord = taxRules as unknown as Record<string, number>;
+  const threshold =
+    rulesRecord.equityHoldingPeriodMonths ??
+    rulesRecord.equityLongTermThresholdMonths ??
+    12;
+  // Section 2(42A): short-term is "not more than" the threshold, so a holding of
+  // exactly 12 months is STCG. This matches the <= 12 months rule documented above.
+  const isLongTerm = holdingMonths > threshold;
 
   if (gainAmount <= 0) {
     return { taxPayable: 0, effectiveTaxRate: 0, cessPayable: 0, netPostTaxGain: gainAmount };

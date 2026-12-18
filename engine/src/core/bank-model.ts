@@ -199,50 +199,56 @@ function runBankPayoutModel(
   } = options;
 
   const N = deposits.length;
-  const principal = deposits[0] ?? 0;
   const rateDecimal = annualRatePct / 100;
+  const monthlyRate = rateDecimal / 12;
 
   const isMonthly = payoutMode === "monthly_payout";
-  const payoutPerPeriodPreTax = isMonthly
-    ? principal * (rateDecimal / 12)
-    : principal * (rateDecimal / 4);
-  const payoutPerPeriodPostTax = payoutPerPeriodPreTax * (1 - effectiveTaxRate);
+  const payoutEveryMonths = isMonthly ? 1 : 3;
 
+  // Interest is paid out rather than compounded, so it accrues on the running
+  // deposit balance. Reading only deposits[0] discarded every deposit after
+  // month 0, which left totalInvested and realInvested disagreeing with each other.
   const series: MonthlyDataPoint[] = [];
+  let balance = 0;
+  let cumulativeInvested = 0;
+  let paidOutPreTax = 0;
+  let accruedPreTax = 0;
+  let lastPayoutPreTax = 0;
 
   for (let m = 0; m <= N; m++) {
-    let completedPayouts = 0;
-    let fractionAccruedPreTax = 0;
-
-    if (isMonthly) {
-      completedPayouts = m;
-    } else {
-      completedPayouts = Math.floor(m / 3);
-      const remainingMonths = m % 3;
-      fractionAccruedPreTax = principal * (rateDecimal / 12) * remainingMonths;
+    if (m < N) {
+      balance += deposits[m];
+      cumulativeInvested += deposits[m];
     }
 
-    const totalPayoutsPreTax = completedPayouts * payoutPerPeriodPreTax;
-    const totalPayoutsPostTax = completedPayouts * payoutPerPeriodPostTax;
-    const fractionAccruedPostTax = fractionAccruedPreTax * (1 - effectiveTaxRate);
-
-    const headline = principal + totalPayoutsPreTax + fractionAccruedPreTax;
-    const postTax = principal + totalPayoutsPostTax + fractionAccruedPostTax;
+    // Payouts are treated as cash held aside, not reinvested.
+    const interestToDate = paidOutPreTax + accruedPreTax;
+    const headline = balance + interestToDate;
+    const postTax = balance + interestToDate * (1 - effectiveTaxRate);
     const real = calculateRealValue(postTax, annualInflationPct, m);
     const realInvested = calculateRealInvested(deposits, annualInflationPct, m < N ? m : N - 1);
 
     series.push({
       month: m,
-      invested: principal,
+      invested: cumulativeInvested,
       headlineValue: headline,
       postTaxValue: postTax,
       realValue: real,
       realInvested,
     });
+
+    if (m < N) {
+      accruedPreTax += balance * monthlyRate;
+      if ((m + 1) % payoutEveryMonths === 0) {
+        lastPayoutPreTax = accruedPreTax;
+        paidOutPreTax += accruedPreTax;
+        accruedPreTax = 0;
+      }
+    }
   }
 
   const finalPoint = series[N];
-  const totalInvested = principal;
+  const totalInvested = cumulativeInvested;
   const headlineValue = finalPoint.headlineValue;
   const headlineProfit = headlineValue - totalInvested;
   const postTaxValue = finalPoint.postTaxValue;
@@ -273,8 +279,6 @@ function runBankPayoutModel(
     warnings,
   };
 
-  const totalCompletedPayouts = isMonthly ? N : Math.floor(N / 3);
-
   return {
     instrumentId,
     label,
@@ -283,9 +287,11 @@ function runBankPayoutModel(
     summary,
     payoutDetails: {
       mode: payoutMode,
-      payoutPerPeriod: payoutPerPeriodPostTax,
-      totalPayoutsReceived: totalCompletedPayouts * payoutPerPeriodPostTax,
-      principal,
+      // With recurring deposits the payout grows as the balance grows, so this
+      // reports the most recent period's payout rather than a fixed figure.
+      payoutPerPeriod: lastPayoutPreTax * (1 - effectiveTaxRate),
+      totalPayoutsReceived: paidOutPreTax * (1 - effectiveTaxRate),
+      principal: totalInvested,
     },
   };
 }

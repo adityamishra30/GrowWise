@@ -1,6 +1,7 @@
 import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
 import { runBankModel } from "../core/bank-model.js";
 import { buildDepositSchedule } from "../core/step-up.js";
+import { validateAmount, validateRatePct, validateTenureMonths } from "../core/validate.js";
 import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
@@ -14,14 +15,18 @@ export function ppf(input: EngineInput): CalculationResult {
   const taxRules = getTaxRules(input.asOfDate);
 
   // PPF rate is the government-notified rate (cannot add senior bonus by law)
-  const annualRate = input.annualRate ?? defaults.rates.ppf;
-  const tenureMonths = Math.max(1, input.tenureMonths);
+  const annualRate = validateRatePct(input.annualRate ?? defaults.rates.ppf, "annualRate");
+  const tenureMonths = validateTenureMonths(input.tenureMonths);
+  const annualInflationPct = validateRatePct(
+    input.annualInflationRate ?? defaults.inflation,
+    "annualInflationRate"
+  );
 
   const annualCap = rule?.annualDepositCap ?? 150000;
 
   const schedule = buildDepositSchedule({
-    initialLumpsum: input.initialLumpsum ?? 0,
-    monthlyDeposit: input.monthlyDeposit ?? 12500,
+    initialLumpsum: validateAmount(input.initialLumpsum ?? 0, "initialLumpsum"),
+    monthlyDeposit: validateAmount(input.monthlyDeposit ?? 12500, "monthlyDeposit"),
     tenureMonths,
     stepUpPercentage: input.stepUpPercentage ?? 0,
     annualDepositCap: annualCap,
@@ -49,7 +54,7 @@ export function ppf(input: EngineInput): CalculationResult {
     isTaxExempt: true,
     taxRules,
     investorSlabRate: 0, // EEE tax exempt
-    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    annualInflationPct,
     rejectedDeposits: schedule.rejectedDeposits,
     warnings,
     payoutMode: "cumulative",

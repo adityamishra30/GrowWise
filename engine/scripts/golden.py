@@ -194,7 +194,9 @@ def run_equity_model(deposits, annual_rate, expense_ratio, inflation_pct, ltcg_r
             lot_val = amt * math.pow(1.0 + monthly_rate, held)
             head_val += lot_val
             gain = max(0.0, lot_val - amt)
-            if held >= 12:
+            # Section 2(42A): short-term is "not more than" 12 months, so a lot
+            # held for exactly 12 months is STCG.
+            if held > 12:
                 ltcg += gain
             else:
                 stcg += gain

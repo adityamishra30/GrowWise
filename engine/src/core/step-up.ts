@@ -31,17 +31,18 @@ export function buildDepositSchedule(options: ScheduleDepositsOptions): DepositS
     annualDepositCap = null,
   } = options;
 
-  const deposits: number[] = new Array(tenureMonths).fill(0);
+  const safeTenure = Math.max(0, Math.floor(tenureMonths || 0));
+  const deposits: number[] = new Array(safeTenure).fill(0);
   let totalRequested = 0;
   let totalAccepted = 0;
   let rejectedDeposits = 0;
 
   const stepUpDecimal = stepUpPercentage / 100;
-  const numYears = Math.ceil(tenureMonths / 12);
+  const numYears = Math.ceil(safeTenure / 12);
 
   for (let year = 0; year < numYears; year++) {
     const startMonth = year * 12;
-    const endMonth = Math.min(startMonth + 12, tenureMonths);
+    const endMonth = Math.min(startMonth + 12, safeTenure);
     const yearFactor = Math.pow(1 + stepUpDecimal, year);
     let acceptedInYear = 0;
 

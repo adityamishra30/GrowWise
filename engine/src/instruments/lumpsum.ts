@@ -1,6 +1,7 @@
 import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
 import { runEquityModel } from "../core/equity-model.js";
 import { buildDepositSchedule } from "../core/step-up.js";
+import { validateAmount, validateRatePct, validateTenureMonths } from "../core/validate.js";
 import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
@@ -12,12 +13,19 @@ export function lumpsum(input: EngineInput): CalculationResult {
   const rule = getInstrumentRule("lumpsum");
   const taxRules = getTaxRules(input.asOfDate);
 
-  const annualRate = input.annualRate ?? defaults.rates.lumpsum;
-  const expenseRatio = input.expenseRatio ?? defaults.expenseRatioDefaults.direct;
-  const tenureMonths = Math.max(1, input.tenureMonths);
+  const annualRate = validateRatePct(input.annualRate ?? defaults.rates.lumpsum, "annualRate");
+  const expenseRatio = validateRatePct(
+    input.expenseRatio ?? defaults.expenseRatioDefaults.direct,
+    "expenseRatio"
+  );
+  const tenureMonths = validateTenureMonths(input.tenureMonths);
+  const annualInflationPct = validateRatePct(
+    input.annualInflationRate ?? defaults.inflation,
+    "annualInflationRate"
+  );
 
   const schedule = buildDepositSchedule({
-    initialLumpsum: input.initialLumpsum ?? 100000,
+    initialLumpsum: validateAmount(input.initialLumpsum ?? 100000, "initialLumpsum"),
     monthlyDeposit: 0,
     tenureMonths,
   });
@@ -30,7 +38,7 @@ export function lumpsum(input: EngineInput): CalculationResult {
     annualRatePct: annualRate,
     expenseRatioPct: expenseRatio,
     taxRules,
-    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    annualInflationPct,
     applyTax: true,
     generateScenarioBands: true,
     scenarioSpread: defaults.equityScenarioSpread,

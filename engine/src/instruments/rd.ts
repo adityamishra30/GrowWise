@@ -1,6 +1,12 @@
 import { getDefaultRates, getInstrumentRule, getTaxRules } from "../config/rules.js";
 import { runBankModel } from "../core/bank-model.js";
 import { buildDepositSchedule } from "../core/step-up.js";
+import {
+  validateAmount,
+  validateRatePct,
+  validateSlabRate,
+  validateTenureMonths,
+} from "../core/validate.js";
 import type { CalculationResult, EngineInput } from "../types/index.js";
 
 /**
@@ -12,15 +18,20 @@ export function rd(input: EngineInput): CalculationResult {
   const rule = getInstrumentRule("rd");
   const taxRules = getTaxRules(input.asOfDate);
 
-  const baseRate = input.annualRate ?? defaults.rates.rd;
+  const baseRate = validateRatePct(input.annualRate ?? defaults.rates.rd, "annualRate");
   const seniorBonus = input.isSeniorCitizen ? defaults.seniorBonus : 0;
   const effectiveAnnualRate = baseRate + seniorBonus;
 
-  const tenureMonths = Math.max(1, input.tenureMonths);
+  const tenureMonths = validateTenureMonths(input.tenureMonths);
+  const investorSlabRate = validateSlabRate(input.investorTaxSlabRate ?? 0.3);
+  const annualInflationPct = validateRatePct(
+    input.annualInflationRate ?? defaults.inflation,
+    "annualInflationRate"
+  );
 
   const schedule = buildDepositSchedule({
-    initialLumpsum: input.initialLumpsum ?? 0,
-    monthlyDeposit: input.monthlyDeposit ?? 5000,
+    initialLumpsum: validateAmount(input.initialLumpsum ?? 0, "initialLumpsum"),
+    monthlyDeposit: validateAmount(input.monthlyDeposit ?? 5000, "monthlyDeposit"),
     tenureMonths,
     stepUpPercentage: input.stepUpPercentage ?? 0,
   });
@@ -34,8 +45,8 @@ export function rd(input: EngineInput): CalculationResult {
     creditEveryMonths: rule?.creditEveryMonths ?? 3,
     isTaxExempt: false,
     taxRules,
-    investorSlabRate: input.investorTaxSlabRate ?? 0.3,
-    annualInflationPct: input.annualInflationRate ?? defaults.inflation,
+    investorSlabRate,
+    annualInflationPct,
     rejectedDeposits: schedule.rejectedDeposits,
     warnings: [],
     payoutMode: "cumulative",

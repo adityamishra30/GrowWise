@@ -118,3 +118,28 @@ where $i$ is the annual inflation rate (default 6.0%) and $t$ is tenure in years
 ### Consequences
 
 - Retail investors instantly understand the erosion rate and can make decisions that preserve purchasing power.
+
+---
+
+## ADR 006: Stitch Design System & Local Auth Architecture
+
+### Status
+
+Accepted
+
+### Context
+
+GrowWise UI is aligned with Stitch design tokens and screens (`Project ID: 4030509579303822373`), featuring deep indigo brand surfaces (`#070235` / `#1e1b4b`), emerald gains (`#006c4a` / `#16a34a`), and instrument-specific visual identifiers (FD `#2563EB`, RD `#0D9488`, SIP `#16A34A`, PPF `#7C3AED`). The application requires stateful comparison sharing, profile preferences, and passwordless authentication prior to Django backend activation in Phase 4.
+
+### Decision
+
+1. **Design System**: Implemented clean React components matching Stitch layouts without external CDNs, using self-hosted `@fontsource-variable/inter` and Tailwind v3 CSS variables.
+2. **Local Auth Engine**: Utilizes a browser `LocalAuthService` managing mock 6-digit OTP verification with active session tokens stored in `localStorage`.
+3. **Deep State Serialization**: `/compare` syncs input vectors (`lumpsum`, `monthly`, `years`, `stepUp`, `taxSlab`, `inflation`, `instruments`) to URL search parameters for instantaneous 1-click sharing and scenario restoration.
+4. **Data Sovereignty**: The Profile workspace provides immediate JSON export ("Download my data") and complete cryptographic local purge ("Wipe all local data").
+
+### Consequences
+
+- Zero server latency for demo and local evaluation.
+- Full end-to-end functionality across all 7 user milestones without backend prerequisites.
+- Drop-in upgrade path when Django backend auth endpoints are wired in Phase 4.

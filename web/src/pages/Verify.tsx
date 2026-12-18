@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { ShieldCheck, ArrowRight, RotateCw } from "lucide-react";
+import { ShieldCheck, ArrowRight, RotateCw, Check } from "lucide-react";
 import { useAuth } from "../store/auth";
 
 export const Verify: React.FC = () => {
@@ -11,35 +11,56 @@ export const Verify: React.FC = () => {
 
   const emailParam = searchParams.get("email") || (location.state as { email?: string })?.email || "";
   const codeParam = (location.state as { code?: string })?.code || "";
+  const returnUrl = searchParams.get("returnUrl") || (location.state as { returnUrl?: string })?.returnUrl || "/profile";
 
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(codeParam ? `Demo code: ${codeParam}` : null);
+  const [toastMsg, setToastMsg] = useState<string | null>(codeParam ? `Demo mode: your verification code is ${codeParam}` : null);
+  const [countdown, setCountdown] = useState<number>(30);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Auto-fill code if present from state/demo
+  // 30s Countdown timer for resend
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [countdown]);
+
+  // Auto-fill code if passed in state/demo
   useEffect(() => {
     if (codeParam && codeParam.length === 6) {
       setDigits(codeParam.split(""));
     }
   }, [codeParam]);
 
+  // Handle digit input with auto-advance
   const handleDigitChange = (index: number, val: string) => {
     if (!/^[0-9]?$/.test(val)) return;
     const newDigits = [...digits];
     newDigits[index] = val;
     setDigits(newDigits);
 
-    // Auto-focus next input
     if (val && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
   };
 
+  // Handle Backspace navigation
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Backspace" && !digits[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  // Support pasting full 6-digit code
+  const handlePaste = (e: React.ClipboardEvent) => {
+    e.preventDefault();
+    const pastedData = e.clipboardData.getData("text").trim();
+    if (/^[0-9]{6}$/.test(pastedData)) {
+      setDigits(pastedData.split(""));
+      inputRefs.current[5]?.focus();
     }
   };
 
@@ -55,12 +76,12 @@ export const Verify: React.FC = () => {
     setError(null);
     try {
       await verify(emailParam || "demo@growwise.in", fullCode);
-      navigate("/profile");
+      navigate(returnUrl);
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError("Verification failed. Please try again.");
+        setError("Verification failed. Please try again. (Test code: 123456)");
       }
     } finally {
       setLoading(false);
@@ -68,11 +89,12 @@ export const Verify: React.FC = () => {
   };
 
   const handleResend = async () => {
-    if (!emailParam) return;
+    if (!emailParam || countdown > 0) return;
     try {
       const { code } = await login(emailParam);
-      setToastMsg(`New demo code: ${code}`);
+      setToastMsg(`Demo mode: your new code is ${code}`);
       setDigits(code.split(""));
+      setCountdown(30);
     } catch {
       setError("Failed to resend code");
     }
@@ -80,6 +102,14 @@ export const Verify: React.FC = () => {
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center py-12 px-4 sm:px-6">
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div className="fixed top-20 right-6 z-50 px-4 py-3 rounded-control bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-2xl flex items-center gap-2 text-sm font-medium animate-in fade-in slide-in-from-top-2">
+          <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+          <span>{toastMsg}</span>
+        </div>
+      )}
+
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
@@ -96,12 +126,6 @@ export const Verify: React.FC = () => {
         </div>
 
         <div className="p-6 sm:p-8 rounded-card border border-border bg-card shadow-sm space-y-5">
-          {toastMsg && (
-            <div className="p-3 rounded-control bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center animate-pulse">
-              Demo mode notification: <strong className="font-bold tracking-widest">{toastMsg}</strong>
-            </div>
-          )}
-
           {error && (
             <div className="p-3 rounded-control bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs text-center">
               {error}
@@ -109,7 +133,7 @@ export const Verify: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="flex justify-between gap-2">
+            <div className="flex justify-between gap-2" onPaste={handlePaste}>
               {digits.map((digit, idx) => (
                 <input
                   key={idx}
@@ -136,21 +160,29 @@ export const Verify: React.FC = () => {
           </form>
 
           <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-border">
-            <span>Didn't receive the code?</span>
+            <span>Didn&apos;t receive the code?</span>
             <button
               type="button"
+              disabled={countdown > 0}
               onClick={handleResend}
-              className="font-semibold text-primary dark:text-indigo-400 hover:underline flex items-center gap-1"
+              className="font-semibold text-primary dark:text-indigo-400 hover:underline disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
             >
               <RotateCw className="w-3 h-3" />
-              <span>Resend code</span>
+              <span>{countdown > 0 ? `Resend code (${countdown}s)` : "Resend code"}</span>
             </button>
           </div>
+
+          <p className="text-[11px] text-muted text-center pt-2 border-t border-border/50">
+            <em>Demo Mode Hint:</em> Any generated code or standard test code <strong>123456</strong> is accepted.
+          </p>
         </div>
 
         <p className="text-center text-xs text-muted">
           Wrong email address?{" "}
-          <Link to="/login" className="font-semibold text-primary dark:text-indigo-400 hover:underline">
+          <Link
+            to={`/login?returnUrl=${encodeURIComponent(returnUrl)}`}
+            className="font-semibold text-primary dark:text-indigo-400 hover:underline"
+          >
             Use a different email
           </Link>
         </p>

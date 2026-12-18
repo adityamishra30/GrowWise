@@ -167,7 +167,9 @@ function computeEquitySeries(params: ComputeEquitySeriesParams): MonthlyDataPoin
       headlineValue += lotValue;
 
       const gain = Math.max(0, lotValue - amount);
-      if (monthsHeld >= taxRules.equityHoldingPeriodMonths) {
+      // Section 2(42A): a holding of *not more than* 12 months is short-term,
+      // so a lot held for exactly the threshold is STCG, not LTCG.
+      if (monthsHeld > taxRules.equityHoldingPeriodMonths) {
         ltcgGains += gain;
       } else {
         stcgGains += gain;
