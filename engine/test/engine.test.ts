@@ -304,9 +304,12 @@ describe("Milestone 1: Master Comparator Logic", () => {
     // Verifying cash flow property requested in Quality Gates:
     // With lumpsum ₹2,00,000, monthly ₹10,000, 10 years, step-up 10%,
     // PPF accepted invested is capped at ₹12.3 Lakh, whereas other instruments are ~₹21.1 Lakh
+    // Under ADR 003 amendment (Phase 1.3), PPF receives the same 10% step-up as the other
+    // instruments, capped at ₹1,50,000 per investment year:
+    // Yr 1: ₹1.50L (capped), Yr 2: ₹1.32L, Yr 3: ₹1.452L, Yrs 4–10: ₹1.50L each = ₹14.772L
     const ppfInvestedLakh = comp.results.ppf.summary.totalInvested / 100000;
     const fdInvestedLakh = comp.results.fd.summary.totalInvested / 100000;
-    expect(ppfInvestedLakh).toBeCloseTo(12.3, 1);
+    expect(ppfInvestedLakh).toBeCloseTo(14.772, 2);
     expect(fdInvestedLakh).toBeCloseTo(21.16, 1);
 
     // Real <= After-tax <= Headline for every instrument
@@ -366,5 +369,94 @@ describe("Milestone 1: Indian Currency & Input Formatting Helpers", () => {
     expect(formatIndianGrouping("200000")).toBe("2,00,000");
     expect(formatIndianGrouping("10000000")).toBe("1,00,00,000");
     expect(formatIndianGrouping("5000")).toBe("5,000");
+  });
+});
+
+describe("Phase 1: Expense Ratio & PPF Parity", () => {
+  it("matches golden.json for sip_10k_10yr_stepup10_regular (1.5% expense ratio)", () => {
+    const gold = goldenData["sip_10k_10yr_stepup10_regular"];
+    const res = compare({
+      initialLumpsum: 0,
+      monthlyDeposit: 10000,
+      tenureMonths: 120,
+      stepUpPercentage: 10,
+      annualInflationRate: 6.0,
+      selectedInstruments: ["sip"],
+      customRates: { sip: 12.0 },
+      expenseRatioPct: 1.5,
+    });
+    assertClose(res.results.sip.summary.headlineValue, gold.summary.headlineValue, 1e-5);
+    assertClose(res.results.sip.summary.postTaxValue, gold.summary.postTaxValue, 1e-5);
+    assertClose(res.results.sip.summary.realValue, gold.summary.realValue, 1e-5);
+  });
+
+  it("compare() applies expenseRatioPct 0 vs 0.5 vs 1.5 accurately", () => {
+    const runWithCost = (expenseRatioPct: number) =>
+      compare({
+        initialLumpsum: 100000,
+        monthlyDeposit: 0,
+        tenureMonths: 120,
+        annualInflationRate: 6.0,
+        selectedInstruments: ["lumpsum"],
+        customRates: { lumpsum: 12.0 },
+        expenseRatioPct,
+      }).results.lumpsum;
+
+    const r0 = runWithCost(0);
+    const r05 = runWithCost(0.5);
+    const r15 = runWithCost(1.5);
+
+    expect(r0.summary.headlineValue).toBeGreaterThan(r05.summary.headlineValue);
+    expect(r05.summary.headlineValue).toBeGreaterThan(r15.summary.headlineValue);
+    expect(r0.summary.headlineValue).toBeCloseTo(100000 * Math.pow(1.12, 10), 2);
+    expect(r05.summary.headlineValue).toBeCloseTo(100000 * Math.pow(1.115, 10), 2);
+    expect(r15.summary.headlineValue).toBeCloseTo(100000 * Math.pow(1.105, 10), 2);
+  });
+
+  it("matches golden.json for ppf_capped_10yr_stepup10 and caps every year at ₹1,50,000", () => {
+    const gold = goldenData["ppf_capped_10yr_stepup10"];
+    const res = compare({
+      initialLumpsum: 200000,
+      monthlyDeposit: 10000,
+      tenureMonths: 120,
+      stepUpPercentage: 10,
+      investorTaxSlabRate: 0.3,
+      annualInflationRate: 6.0,
+      selectedInstruments: ["fd", "rd", "sip", "ppf"],
+      customRates: { ppf: 7.1 },
+    });
+
+    const ppfRes = res.results.ppf;
+    assertClose(ppfRes.summary.totalInvested, gold.summary.totalInvested, 1e-5);
+    assertClose(ppfRes.summary.rejectedDeposits, gold.rejectedDeposits, 1e-5);
+    assertClose(ppfRes.summary.headlineValue, gold.summary.headlineValue, 1e-5);
+    assertClose(ppfRes.summary.realValue, gold.summary.realValue, 1e-5);
+
+    // Every 12-month investment year (months 12y .. 12y+11) accepted deposits must be <= ₹1,50,000
+    for (let y = 0; y < 10; y++) {
+      const prevEnd = y === 0 ? 0 : ppfRes.series[y * 12 - 1].invested;
+      const yearEnd = ppfRes.series[(y + 1) * 12 - 1].invested;
+      const yearAccepted = yearEnd - prevEnd;
+      expect(yearAccepted).toBeLessThanOrEqual(150000 + 1e-6);
+      expect(yearAccepted).toBeGreaterThan(0);
+    }
+
+    // Because PPF received less capital due to the cap, verdict ranks by realReturn
+    expect(res.verdict.rankedBy).toBe("realReturn");
+    expect(ppfRes.summary.rejectedDeposits).toBeGreaterThan(0);
+  });
+
+  it("buildVerdict ranks by realValue when all selected instruments have equal totalInvested", () => {
+    const res = compare({
+      initialLumpsum: 50000,
+      monthlyDeposit: 5000,
+      tenureMonths: 120,
+      stepUpPercentage: 0,
+      investorTaxSlabRate: 0.3,
+      annualInflationRate: 6.0,
+      selectedInstruments: ["fd", "rd", "sip", "ppf"],
+    });
+    expect(res.verdict.rankedBy).toBe("realValue");
+    expect(res.results.ppf.summary.rejectedDeposits).toBe(0);
   });
 });

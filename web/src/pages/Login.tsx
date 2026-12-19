@@ -149,7 +149,7 @@ export const Login: React.FC = () => {
 
           <div className="relative flex items-center justify-center">
             <div className="w-full border-t border-border"></div>
-            <span className="absolute bg-card px-3 text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <span className="absolute bg-card px-3 text-xs font-semibold uppercase tracking-wider text-muted">
               or continue with
             </span>
           </div>
@@ -171,7 +171,7 @@ export const Login: React.FC = () => {
                 ))}
               </svg>
               <span>Continue with Google</span>
-              <span className="rounded-pill border border-border bg-card px-1.5 py-0.5 text-[10px]">
+              <span className="rounded-pill border border-border bg-card px-1.5 py-0.5 text-xs">
                 Soon
               </span>
             </button>

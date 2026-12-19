@@ -138,10 +138,12 @@ export interface CompareInput {
   investorTaxSlabRate?: number;
   selectedInstruments: string[]; // ['fd', 'rd', 'sip', 'ppf']
   customRates?: Record<string, number>; // override rates
+  expenseRatioPct?: number; // annual fund cost for equity (defaults to direct config)
   asOfDate?: string;
 }
 
 export interface StructuredVerdict {
+  rankedBy: "realValue" | "realReturn";
   bestInstrumentId: string;
   bestRealValue: number;
   fdRealValue: number | null;

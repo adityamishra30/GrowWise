@@ -69,6 +69,11 @@ The GrowWise Master Comparator applies the **exact same investor cash flows** (i
 - Eliminates unfair bias between instruments.
 - Enables true apples-to-apples wealth accumulation analysis.
 
+### Amendment (Phase 1 — PPF Step-Up Parity & Ranking Basis)
+
+- The comparator now applies the user's annual `stepUpPercentage` to **PPF as well**, so the statutory ₹1,50,000 annual deposit cap is the only difference between PPF's cash flows and the other instruments.
+- In `buildVerdict()`, when every selected instrument receives the same `totalInvested`, instruments are ranked by final `realValue` (`rankedBy: "realValue"`). When invested amounts differ (for example when PPF's annual cap rejects excess deposits), instruments are ranked by annualised `realReturn` (`rankedBy: "realReturn"`) so unequal capital does not distort the comparison.
+
 ---
 
 ## ADR 004: Post-Tax Valuation Timing (Accrual vs. Realization)

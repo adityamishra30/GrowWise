@@ -235,7 +235,7 @@ export const Profile: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-xl sm:text-2xl font-bold text-body">{userName}</h1>
-              <span className="px-2 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-500/20">
+              <span className="px-2 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-xs border border-emerald-500/20">
                 Verified Session
               </span>
             </div>
@@ -299,7 +299,7 @@ export const Profile: React.FC = () => {
                 <span>Saved Scenarios</span>
               </div>
               <span
-                className={`px-1.5 py-0.5 rounded-pill text-[10px] ${
+                className={`px-1.5 py-0.5 rounded-pill text-xs ${
                   activeTab === "scenarios"
                     ? "bg-white/20 text-white"
                     : "bg-page text-muted border border-border"
@@ -348,7 +348,7 @@ export const Profile: React.FC = () => {
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>DPDP Act 2023 Compliant</span>
             </div>
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-xs leading-relaxed">
               Your financial calculations execute strictly in your local browser sandbox.
             </p>
           </div>
@@ -361,7 +361,7 @@ export const Profile: React.FC = () => {
             <div className="space-y-6 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted block">
                     Saved Simulations
                   </span>
                   <div className="text-2xl font-bold text-body tabular-nums">
@@ -371,7 +371,7 @@ export const Profile: React.FC = () => {
                 </div>
 
                 <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted block">
                     Default Tax Slab
                   </span>
                   <div className="text-2xl font-bold text-primary dark:text-indigo-400 tabular-nums">
@@ -383,7 +383,7 @@ export const Profile: React.FC = () => {
                 </div>
 
                 <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted block">
                     Inflation Assumption
                   </span>
                   <div className="text-2xl font-bold text-red-600 dark:text-red-400 tabular-nums">
@@ -429,7 +429,7 @@ export const Profile: React.FC = () => {
                       >
                         <div>
                           <h4 className="text-xs font-bold text-body">{scen.name}</h4>
-                          <span className="text-[11px] text-muted">
+                          <span className="text-xs text-muted">
                             Saved on {new Date(scen.createdAt).toLocaleDateString("en-IN")} •{" "}
                             {scen.inputs.years} Years
                           </span>
@@ -504,7 +504,7 @@ export const Profile: React.FC = () => {
                           <div className="flex items-start justify-between">
                             <div>
                               <h4 className="text-sm font-bold text-body">{scen.name}</h4>
-                              <span className="text-[10px] text-muted">
+                              <span className="text-xs text-muted">
                                 Saved {new Date(scen.createdAt).toLocaleDateString("en-IN")}
                               </span>
                             </div>
@@ -598,7 +598,7 @@ export const Profile: React.FC = () => {
                     <span className="text-xs font-semibold text-body block">
                       Senior Citizen Status (≥ 60)
                     </span>
-                    <span className="text-[10px] text-muted">
+                    <span className="text-xs text-muted">
                       Autofills senior bonus (+0.50%) on FD &amp; RD
                     </span>
                   </div>
@@ -632,7 +632,7 @@ export const Profile: React.FC = () => {
                     onChange={(e) => setPrefInflation(Number(e.target.value))}
                     className="w-full accent-red-600 h-1.5 bg-page rounded-lg cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-muted">
+                  <div className="flex justify-between text-xs text-muted">
                     <span>2% (Target)</span>
                     <span>6% (Benchmark)</span>
                     <span>10% (Elevated)</span>
@@ -698,7 +698,7 @@ export const Profile: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-control bg-page border border-border">
                   <div className="space-y-1">
                     <h4 className="text-xs font-bold text-body">Export My Simulation Data</h4>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       Download a complete JSON file containing your saved scenarios, preferences,
                       and session tokens.
                     </p>
@@ -719,7 +719,7 @@ export const Profile: React.FC = () => {
                     <h4 className="text-xs font-bold text-red-600 dark:text-red-400">
                       Erase All Local Storage &amp; Sign Out
                     </h4>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       Permanently wipe all stored scenarios, preferences, and authentication tokens
                       from this browser.
                     </p>

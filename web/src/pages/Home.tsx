@@ -24,7 +24,15 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { compare, fd, getDefaultRates, formatCompactINR, formatINR } from "@growwise/engine";
+import {
+  calculateRealValue,
+  compare,
+  fd,
+  getDefaultRates,
+  getTaxRules,
+  formatCompactINR,
+  formatINR,
+} from "@growwise/engine";
 import {
   AmountField,
   Badge,
@@ -68,142 +76,6 @@ interface FrictionPoint {
   metricValueClassName: string;
 }
 
-const FRICTION_POINTS: readonly FrictionPoint[] = [
-  {
-    icon: Percent,
-    iconWrapperClassName: "bg-red-500/10 text-red-600",
-    title: "1. Tax Takes a Silent Bite",
-    body: "Bank FD and RD interest is added to your income and taxed at your marginal slab (up to 31.2%). That headline 7.10% FD collapses immediately to an effective 4.88% net return in hand.",
-    metricLabel: "Post-tax yield at 30% slab:",
-    metricValue: "4.88% p.a.",
-    metricValueClassName: "text-red-600",
-  },
-  {
-    icon: Flame,
-    iconWrapperClassName: "bg-amber-500/10 text-amber-600",
-    title: "2. Inflation Quietly Erodes",
-    body: (
-      <>
-        At an average Indian Consumer Price Index (CPI) of 6%, a ₹1 Crore corpus in 2040 will buy
-        only <strong>~₹38 Lakh</strong> worth of goods in today&apos;s purchasing power.
-      </>
-    ),
-    metricLabel: "Real worth of ₹1 Cr in 2040:",
-    metricValue: "~₹38.4 Lakh",
-    metricValueClassName: "text-body",
-  },
-  {
-    icon: ShieldCheck,
-    iconWrapperClassName: "bg-emerald-500/10 text-emerald-600",
-    title: "3. Horizon Eliminates Risk",
-    body: "Equity mutual funds carry short-term volatility, but over 7+ years, Section 112A equity compounding (12.5% LTCG above ₹1.25L) historically provides superior inflation defense.",
-    metricLabel: "Optimal Equity Horizon:",
-    metricValue: "7+ Years",
-    metricValueClassName: "text-emerald-600 dark:text-emerald-400",
-  },
-];
-
-interface CategoryCard {
-  icon: LucideIcon;
-  iconWrapperClassName: string;
-  badgeLabel: string;
-  badgeClassName: string;
-  title: string;
-  description: string;
-  muted?: boolean;
-  links: readonly { to: string; label: string; emphasis?: boolean }[];
-}
-
-const CATEGORIES: readonly CategoryCard[] = [
-  {
-    icon: Building2,
-    iconWrapperClassName: "bg-blue-500/10 text-instrument-fd",
-    badgeLabel: "Low Risk",
-    badgeClassName: "border-blue-500/20 bg-blue-500/10 text-blue-600",
-    title: "Safe & Fixed",
-    description:
-      "Bank Fixed Deposits, Recurring Deposits, Govt PPF, and National Savings Certificates.",
-    links: [
-      { to: "/calculators/fd", label: "Bank FD Calculator" },
-      { to: "/calculators/rd", label: "Bank RD Calculator" },
-      { to: "/calculators/ppf", label: "Govt PPF Calculator" },
-    ],
-  },
-  {
-    icon: LineChart,
-    iconWrapperClassName: "bg-green-500/10 text-instrument-sip",
-    badgeLabel: "High Wealth",
-    badgeClassName: "border-green-500/20 bg-green-500/10 text-green-600",
-    title: "Market-Linked",
-    description:
-      "Systematic Investment Plans (SIP) and Lumpsum Mutual Funds, taxed under Section 112A.",
-    links: [
-      { to: "/calculators/sip", label: "Mutual Fund SIP" },
-      { to: "/calculators/lumpsum", label: "Lumpsum Mutual Funds" },
-    ],
-  },
-  {
-    icon: Scale,
-    iconWrapperClassName: "bg-emerald-500/10 text-emerald-600",
-    badgeLabel: "Essential",
-    badgeClassName: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
-    title: "Reality Check",
-    description:
-      "Post-tax calculation engines, inflation deflation matrices, and multi-asset comparisons.",
-    muted: true,
-    links: [
-      { to: "/compare", label: "Master Comparator", emphasis: true },
-      { to: "/real-returns", label: "Real Returns Engine" },
-      { to: "/inflation", label: "Inflation Deflator" },
-    ],
-  },
-];
-
-const POPULAR_CALCULATORS = [
-  {
-    to: "/calculators/fd",
-    label: "Bank FD",
-    note: "7.10% avg",
-    noteClassName: "text-muted",
-    hoverClassName: "hover:border-instrument-fd/60",
-  },
-  {
-    to: "/calculators/sip",
-    label: "Equity SIP",
-    note: "12.0% est",
-    noteClassName: "text-emerald-600",
-    hoverClassName: "hover:border-instrument-sip/60",
-  },
-  {
-    to: "/calculators/rd",
-    label: "Bank RD",
-    note: "6.80% avg",
-    noteClassName: "text-muted",
-    hoverClassName: "hover:border-instrument-rd/60",
-  },
-  {
-    to: "/calculators/ppf",
-    label: "Govt PPF",
-    note: "7.10% EEE",
-    noteClassName: "text-purple-600",
-    hoverClassName: "hover:border-instrument-ppf/60",
-  },
-  {
-    to: "/real-returns",
-    label: "Real Returns",
-    note: "Post-Tax Math",
-    noteClassName: "text-muted",
-    hoverClassName: "hover:border-primary/60",
-  },
-  {
-    to: "/inflation",
-    label: "Inflation CPI",
-    note: "6.00% benchmark",
-    noteClassName: "text-red-500",
-    hoverClassName: "hover:border-amber-500/60",
-  },
-] as const;
-
 /** Engine real returns are fractions; render them as a signed percentage. */
 const formatRealReturn = (value: number | undefined): string =>
   typeof value === "number" && Number.isFinite(value)
@@ -212,6 +84,157 @@ const formatRealReturn = (value: number | undefined): string =>
 
 export const Home: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const taxRules = useMemo(() => getTaxRules(), []);
+
+  const frictionPoints = useMemo<readonly FrictionPoint[]>(() => {
+    const fdSample = fd({
+      initialLumpsum: 100000,
+      monthlyDeposit: 0,
+      tenureMonths: 12,
+      annualRate: defaults.rates.fd,
+      investorTaxSlabRate: 0.3,
+      annualInflationRate: defaults.inflation,
+    });
+    const postTaxYieldPct = (fdSample.summary.postTaxXirr * 100).toFixed(2);
+    const maxSlabPct = (0.3 * (1 + taxRules.cessRate) * 100).toFixed(1);
+    const oneCrReal15Y = calculateRealValue(10000000, defaults.inflation, 15 * 12);
+    const ltcgPct = (taxRules.equityLtcgRate * 100).toFixed(1);
+    const ltcgExemptCompact = formatCompactINR(taxRules.equityLtcgExemptionLimit);
+
+    return [
+      {
+        icon: Percent,
+        iconWrapperClassName: "bg-red-500/10 text-red-600",
+        title: "1. Tax Takes a Silent Bite",
+        body: `Bank FD and RD interest is added to your income and taxed at your marginal slab (up to ${maxSlabPct}% with cess). An illustrative ${defaults.rates.fd.toFixed(2)}% FD leaves an effective ${postTaxYieldPct}% post-tax return in one year at the 30% slab.`,
+        metricLabel: "Post-tax yield at 30% slab:",
+        metricValue: `${postTaxYieldPct}% p.a.`,
+        metricValueClassName: "text-red-600",
+      },
+      {
+        icon: Flame,
+        iconWrapperClassName: "bg-amber-500/10 text-amber-600",
+        title: "2. Inflation Quietly Erodes",
+        body: (
+          <>
+            At an illustrative inflation rate of {defaults.inflation.toFixed(1)}%, a ₹1 Crore corpus
+            15 years from now buys only <strong>{formatCompactINR(oneCrReal15Y)}</strong> worth of
+            goods in today&apos;s purchasing power.
+          </>
+        ),
+        metricLabel: "Real worth of ₹1 Cr in 15 yrs:",
+        metricValue: formatCompactINR(oneCrReal15Y),
+        metricValueClassName: "text-body",
+      },
+      {
+        icon: ShieldCheck,
+        iconWrapperClassName: "bg-emerald-500/10 text-emerald-600",
+        title: "3. Long Horizons Matter",
+        body: `Equity mutual funds carry short-term volatility; over long periods, equity has historically beaten inflation, with large year-to-year swings, and is not guaranteed to. Long-term gains above ${ltcgExemptCompact} are taxed at ${ltcgPct}% plus cess.`,
+        metricLabel: "LTCG holding threshold:",
+        metricValue: `> ${taxRules.equityHoldingPeriodMonths} Months`,
+        metricValueClassName: "text-emerald-600 dark:text-emerald-400",
+      },
+    ];
+  }, [defaults, taxRules]);
+
+  const categories = useMemo(
+    () => [
+      {
+        icon: Building2,
+        iconWrapperClassName: "bg-blue-500/10 text-instrument-fd",
+        badgeLabel: "Low Risk",
+        badgeClassName: "border-blue-500/20 bg-blue-500/10 text-blue-600",
+        title: "Safe & Fixed",
+        description:
+          "Bank Fixed Deposits, Recurring Deposits, and Govt PPF with predictable schedules.",
+        muted: false,
+        links: [
+          { to: "/calculators/fd", label: "Bank FD Calculator", emphasis: false },
+          { to: "/calculators/rd", label: "Bank RD Calculator", emphasis: false },
+          { to: "/calculators/ppf", label: "Govt PPF Calculator", emphasis: false },
+        ],
+      },
+      {
+        icon: LineChart,
+        iconWrapperClassName: "bg-green-500/10 text-instrument-sip",
+        badgeLabel: "Market-Linked",
+        badgeClassName: "border-green-500/20 bg-green-500/10 text-green-600",
+        title: "Market-Linked",
+        description:
+          "Systematic Investment Plans (SIP) and Lumpsum Mutual Funds, taxed under Section 112A.",
+        muted: false,
+        links: [
+          { to: "/calculators/sip", label: "Mutual Fund SIP", emphasis: false },
+          { to: "/calculators/lumpsum", label: "Lumpsum Mutual Funds", emphasis: false },
+        ],
+      },
+      {
+        icon: Scale,
+        iconWrapperClassName: "bg-emerald-500/10 text-emerald-600",
+        badgeLabel: "Essential",
+        badgeClassName: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+        title: "Reality Check",
+        description:
+          "Post-tax calculation engines, inflation deflation matrices, and multi-asset comparisons.",
+        muted: true,
+        links: [
+          { to: "/compare", label: "Master Comparator", emphasis: true },
+          { to: "/real-returns", label: "Real Returns Engine", emphasis: false },
+          { to: "/inflation", label: "Inflation Deflator", emphasis: false },
+        ],
+      },
+    ],
+    []
+  );
+
+  const popularCalculators = useMemo(
+    () => [
+      {
+        to: "/calculators/fd",
+        label: "Bank FD",
+        note: `${defaults.rates.fd.toFixed(2)}% avg`,
+        noteClassName: "text-muted",
+        hoverClassName: "hover:border-instrument-fd/60",
+      },
+      {
+        to: "/calculators/sip",
+        label: "Equity SIP",
+        note: `${defaults.rates.sip.toFixed(1)}% est`,
+        noteClassName: "text-emerald-600",
+        hoverClassName: "hover:border-instrument-sip/60",
+      },
+      {
+        to: "/calculators/rd",
+        label: "Bank RD",
+        note: `${defaults.rates.rd.toFixed(2)}% avg`,
+        noteClassName: "text-muted",
+        hoverClassName: "hover:border-instrument-rd/60",
+      },
+      {
+        to: "/calculators/ppf",
+        label: "Govt PPF",
+        note: `${defaults.rates.ppf.toFixed(2)}% EEE`,
+        noteClassName: "text-purple-600",
+        hoverClassName: "hover:border-instrument-ppf/60",
+      },
+      {
+        to: "/real-returns",
+        label: "Real Returns",
+        note: "Post-Tax Math",
+        noteClassName: "text-muted",
+        hoverClassName: "hover:border-primary/60",
+      },
+      {
+        to: "/inflation",
+        label: "Inflation CPI",
+        note: `${defaults.inflation.toFixed(2)}% benchmark`,
+        noteClassName: "text-red-500",
+        hoverClassName: "hover:border-amber-500/60",
+      },
+    ],
+    [defaults]
+  );
 
   // 1. Interactive Hero Mini-Calculator State
   const [heroMonthly, setHeroMonthly] = useState<number>(10000);
@@ -457,7 +480,7 @@ export const Home: React.FC = () => {
 
               {/* Live Comparison Output Strip */}
               <div className="space-y-4 rounded-control border border-border bg-page p-4">
-                <div className="flex items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-wider text-muted">
+                <div className="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-muted">
                   <span>Purchasing Power Delivered</span>
                   <span className="tabular-nums">
                     Total Invested: {formatCompactINR(totalInvested)}
@@ -519,7 +542,7 @@ export const Home: React.FC = () => {
                       </RechartsLineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="flex justify-between pt-0.5 text-[10px] text-muted">
+                  <div className="flex justify-between pt-0.5 text-xs text-muted">
                     <span>Year 0</span>
                     <span>Year {Math.round(heroYears / 2)}</span>
                     <span>Year {heroYears}</span>
@@ -737,7 +760,7 @@ export const Home: React.FC = () => {
             {/* Gap Analysis Waterfall (4 cols) */}
             <div className="space-y-5 border-border lg:col-span-4 lg:border-l lg:pl-8">
               <div className="space-y-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-red-600">
+                <span className="block text-xs font-bold uppercase tracking-wider text-red-600">
                   The Real Return Trap
                 </span>
                 <h3 className="text-base font-bold text-body">
@@ -807,7 +830,7 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {FRICTION_POINTS.map(
+          {frictionPoints.map(
             ({
               icon: Icon,
               iconWrapperClassName,
@@ -861,7 +884,7 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map(
+          {categories.map(
             ({
               icon: Icon,
               iconWrapperClassName,
@@ -920,14 +943,14 @@ export const Home: React.FC = () => {
           Popular Financial Calculators
         </h3>
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-          {POPULAR_CALCULATORS.map((item) => (
+          {popularCalculators.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               className={`block space-y-1 rounded-card border border-border bg-card p-4 text-center transition-all hover:shadow-xs ${item.hoverClassName}`}
             >
               <span className="block text-xs font-bold text-body">{item.label}</span>
-              <span className={`block text-[10px] ${item.noteClassName}`}>{item.note}</span>
+              <span className={`block text-xs ${item.noteClassName}`}>{item.note}</span>
             </Link>
           ))}
         </div>

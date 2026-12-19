@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "RD vs SIP: which is better for monthly savings?",
-    a: "RD offers 100% capital safety (backed by DICGC insurance up to ₹5L) and fixed returns. However, in higher tax brackets, RD returns often fail to beat inflation. Equity SIP carries market volatility but historically outpaces inflation over 7+ year horizons.",
+    a: "RD offers capital safety (backed by DICGC insurance up to ₹5L per depositor per bank) and fixed returns. In higher tax brackets, post-tax RD returns can fall below inflation. Equity SIP carries market volatility; over long periods, equity has historically beaten inflation, with large year-to-year swings, and is not guaranteed to.",
   },
 ];
 

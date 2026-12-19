@@ -287,9 +287,18 @@ def main():
     ppf_res["rejectedDeposits"] = rej8
     scenarios["ppf_capped_10yr"] = ppf_res
 
-    # Scenario 9: SIP ₹10,000/mo with 10% annual step-up, 10 years
+    # Scenario 9: SIP ₹10,000/mo with 10% annual step-up, 10 years, Direct 0.5% expense ratio
     dep9, _ = build_deposit_schedule(0, 10000.0, 120, 10.0)
     scenarios["sip_10k_10yr_stepup10"] = run_equity_model(dep9, 12.0, 0.5, 6.0)
+
+    # Scenario 10: SIP ₹10,000/mo with 10% annual step-up, 10 years, Regular 1.5% expense ratio
+    scenarios["sip_10k_10yr_stepup10_regular"] = run_equity_model(dep9, 12.0, 1.5, 6.0)
+
+    # Scenario 11: PPF ₹2,00,000 lumpsum + ₹10,000/mo, 10 years, 10% step-up, 7.1%, cap ₹1.5L
+    dep11, rej11 = build_deposit_schedule(200000.0, 10000.0, 120, 10.0, 150000.0)
+    ppf_stepup_res = run_bank_model(dep11, 7.1, 12, 0.0, True, 6.0)
+    ppf_stepup_res["rejectedDeposits"] = rej11
+    scenarios["ppf_capped_10yr_stepup10"] = ppf_stepup_res
 
     out_dir = Path(__file__).resolve().parent.parent / "test"
     out_dir.mkdir(parents=True, exist_ok=True)

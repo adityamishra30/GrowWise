@@ -198,7 +198,7 @@ export const PpfCalculator: React.FC = () => {
                 displayClassName="text-instrument-ppf"
                 accentClassName="accent-instrument-ppf"
               />
-              <div className="flex justify-between text-[10px] text-muted">
+              <div className="flex justify-between text-xs text-muted">
                 {TENURE_MARKERS.map((marker) => (
                   <span key={marker}>{marker}</span>
                 ))}

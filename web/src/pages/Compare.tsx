@@ -118,6 +118,10 @@ export const Compare: React.FC = () => {
     ppf: readNumberParam(searchParams, "rate_ppf", defaults.rates.ppf, 0, 100),
   }));
 
+  const [expenseRatioPct, setExpenseRatioPct] = useState<number>(() =>
+    readNumberParam(searchParams, "expenseRatio", defaults.expenseRatioDefaults.direct, 0, 5)
+  );
+
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     const val = searchParams.get("view") as ViewMode | null;
     return val !== null && VALID_VIEW_MODES.includes(val) ? val : "real";
@@ -141,6 +145,9 @@ export const Compare: React.FC = () => {
     if (customRates.rd !== defaults.rates.rd) params.set("rate_rd", customRates.rd.toString());
     if (customRates.sip !== defaults.rates.sip) params.set("rate_sip", customRates.sip.toString());
     if (customRates.ppf !== defaults.rates.ppf) params.set("rate_ppf", customRates.ppf.toString());
+    if (expenseRatioPct !== defaults.expenseRatioDefaults.direct) {
+      params.set("expenseRatio", expenseRatioPct.toString());
+    }
     if (viewMode !== "real") params.set("view", viewMode);
 
     setSearchParams(params, { replace: true });
@@ -154,6 +161,7 @@ export const Compare: React.FC = () => {
     isSenior,
     selectedInstruments,
     customRates,
+    expenseRatioPct,
     viewMode,
     defaults,
     setSearchParams,
@@ -184,6 +192,7 @@ export const Compare: React.FC = () => {
       isSeniorCitizen: isSenior,
       selectedInstruments,
       customRates,
+      expenseRatioPct,
     });
   }, [
     effectiveLumpsum,
@@ -195,6 +204,7 @@ export const Compare: React.FC = () => {
     isSenior,
     selectedInstruments,
     customRates,
+    expenseRatioPct,
   ]);
 
   // 3. Prepare Chart Data (Year 0..N)
@@ -298,6 +308,7 @@ export const Compare: React.FC = () => {
       sip: defaults.rates.sip,
       ppf: defaults.rates.ppf,
     });
+    setExpenseRatioPct(defaults.expenseRatioDefaults.direct);
     setViewMode("real");
     setToastMessage("Reset all parameters to default illustrative values");
   };
@@ -434,7 +445,7 @@ export const Compare: React.FC = () => {
                   Cash Flow Parameters
                 </h2>
               </div>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-pill">
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-pill">
                 Unified
               </span>
             </div>
@@ -482,7 +493,7 @@ export const Compare: React.FC = () => {
                     key={val}
                     type="button"
                     onClick={() => setLumpsum(val)}
-                    className={`px-2 py-0.5 rounded-pill text-[11px] font-medium transition-colors shrink-0 ${
+                    className={`px-2 py-0.5 rounded-pill text-xs font-medium transition-colors shrink-0 ${
                       lumpsum === val
                         ? "bg-primary text-white font-semibold shadow-xs"
                         : "bg-page text-muted hover:text-body border border-border"
@@ -529,7 +540,7 @@ export const Compare: React.FC = () => {
                     key={val}
                     type="button"
                     onClick={() => setMonthly(val)}
-                    className={`px-2 py-0.5 rounded-pill text-[11px] font-medium transition-colors shrink-0 ${
+                    className={`px-2 py-0.5 rounded-pill text-xs font-medium transition-colors shrink-0 ${
                       monthly === val
                         ? "bg-primary text-white font-semibold shadow-xs"
                         : "bg-page text-muted hover:text-body border border-border"
@@ -558,7 +569,7 @@ export const Compare: React.FC = () => {
                   onChange={(e) => setYears(Number(e.target.value))}
                   className="w-full accent-primary h-1.5 bg-page rounded-lg cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-muted pt-0.5">
+                <div className="flex justify-between text-xs text-muted pt-0.5">
                   {[3, 5, 10, 15, 20].map((y) => (
                     <button
                       key={y}
@@ -588,7 +599,7 @@ export const Compare: React.FC = () => {
                   onChange={(e) => setStepUp(Number(e.target.value))}
                   className="w-full accent-primary h-1.5 bg-page rounded-lg cursor-pointer"
                 />
-                <span className="text-[10px] text-muted block leading-tight pt-0.5">
+                <span className="text-xs text-muted block leading-tight pt-0.5">
                   Applies to SIP &amp; RD
                 </span>
               </div>
@@ -600,7 +611,7 @@ export const Compare: React.FC = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-body">
                   Compare Instruments
                 </span>
-                <span className="text-[11px] text-muted">Editable gross %</span>
+                <span className="text-xs text-muted">Editable gross %</span>
               </div>
 
               {/* Instrument 1: Bank FD */}
@@ -635,7 +646,7 @@ export const Compare: React.FC = () => {
                     <span className="text-xs font-medium text-muted">%</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-muted pl-6 block pt-0.5">
+                <span className="text-xs text-muted pl-6 block pt-0.5">
                   Quarterly compounding; taxed at marginal slab rate.
                 </span>
               </div>
@@ -672,7 +683,7 @@ export const Compare: React.FC = () => {
                     <span className="text-xs font-medium text-muted">%</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-muted pl-6 block pt-0.5">
+                <span className="text-xs text-muted pl-6 block pt-0.5">
                   Monthly recurring deposit with quarterly credit.
                 </span>
               </div>
@@ -709,7 +720,59 @@ export const Compare: React.FC = () => {
                     <span className="text-xs font-medium text-muted">%</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-muted pl-6 block pt-0.5">
+                <span className="text-xs text-muted pl-6 block pt-0.5 tabular-nums">
+                  {customRates.sip.toFixed(1)}% gross,{" "}
+                  {(customRates.sip - expenseRatioPct).toFixed(1)}% after{" "}
+                  {expenseRatioPct.toFixed(2)}% cost
+                </span>
+                <div className="mt-2 pl-6 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setExpenseRatioPct(defaults.expenseRatioDefaults.direct)}
+                      className={`px-2 py-0.5 rounded-pill text-xs font-semibold border transition-colors ${
+                        expenseRatioPct === defaults.expenseRatioDefaults.direct
+                          ? "bg-instrument-sip text-white border-instrument-sip"
+                          : "bg-card text-muted border-border hover:text-body"
+                      }`}
+                    >
+                      Direct ({defaults.expenseRatioDefaults.direct}%)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExpenseRatioPct(defaults.expenseRatioDefaults.regular)}
+                      className={`px-2 py-0.5 rounded-pill text-xs font-semibold border transition-colors ${
+                        expenseRatioPct === defaults.expenseRatioDefaults.regular
+                          ? "bg-instrument-sip text-white border-instrument-sip"
+                          : "bg-card text-muted border-border hover:text-body"
+                      }`}
+                    >
+                      Regular ({defaults.expenseRatioDefaults.regular}%)
+                    </button>
+                    <div className="flex items-center gap-1 ml-auto">
+                      <input
+                        type="number"
+                        aria-label="Equity expense ratio percent"
+                        step="0.1"
+                        min="0"
+                        max="5"
+                        value={expenseRatioPct}
+                        onChange={(e) => {
+                          const v = Number(e.target.value);
+                          if (Number.isFinite(v)) {
+                            setExpenseRatioPct(Math.min(5, Math.max(0, v)));
+                          }
+                        }}
+                        className="w-14 px-1.5 py-0.5 text-right text-xs font-bold rounded border border-border bg-card text-body tabular-nums"
+                      />
+                      <span className="text-xs text-muted">%</span>
+                    </div>
+                  </div>
+                  <span className="text-xs text-muted block">
+                    Yearly fund cost. It lowers your return.
+                  </span>
+                </div>
+                <span className="text-xs text-muted pl-6 block pt-1">
                   Section 112A LTCG (12.5% &gt; ₹1.25L exemption/yr).
                 </span>
               </div>
@@ -737,12 +800,12 @@ export const Compare: React.FC = () => {
                     <span className="text-xs font-bold text-purple-700 dark:text-purple-300 tabular-nums">
                       {defaults.rates.ppf}%
                     </span>
-                    <span className="text-[10px] px-1 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">
+                    <span className="text-xs px-1 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">
                       Notified
                     </span>
                   </div>
                 </div>
-                <div className="mt-2 p-2 rounded bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-800 dark:text-amber-300 leading-tight">
+                <div className="mt-2 p-2 rounded bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 leading-tight">
                   PPF has an annual statutory cap of ₹1,50,000 and 15-year tenure lock-in. Excess
                   deposits are rejected.
                 </div>
@@ -759,7 +822,7 @@ export const Compare: React.FC = () => {
                   Reality Check Anchor
                 </h3>
               </div>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-pill bg-page border border-border text-muted">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-pill bg-page border border-border text-muted">
                 FY 2026-27 CBDT
               </span>
             </div>
@@ -787,7 +850,7 @@ export const Compare: React.FC = () => {
                 <option value={0.2}>20% Slab + 4% Cess (20.80% Effective)</option>
                 <option value={0.3}>30% Slab + 4% Cess (31.20% Effective)</option>
               </select>
-              <p className="text-[10px] text-muted leading-relaxed">
+              <p className="text-xs text-muted leading-relaxed">
                 Applies to Bank FD and RD interest. Equity mutual funds follow Section 112A rules
                 (12.5% LTCG above ₹1.25L).
               </p>
@@ -810,12 +873,12 @@ export const Compare: React.FC = () => {
                 onChange={(e) => setInflation(Number(e.target.value))}
                 className="w-full accent-red-600 h-1.5 bg-page rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-muted">
+              <div className="flex justify-between text-xs text-muted">
                 <span>0% (Nominal)</span>
                 <span>6% (Historical CPI)</span>
                 <span>12% (High drag)</span>
               </div>
-              <p className="text-[10px] text-muted leading-relaxed">
+              <p className="text-xs text-muted leading-relaxed">
                 Discounts headline returns to compute true purchasing power in today's rupee terms:{" "}
                 <code>Real = Post-Tax / (1 + i)^t</code>.
               </p>
@@ -827,7 +890,7 @@ export const Compare: React.FC = () => {
                 <span className="text-xs font-semibold text-body block">
                   Senior Citizen (≥ 60 Years)
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-xs text-muted">
                   Adds +{defaults.seniorBonus}% preferential rate to FD &amp; RD
                 </span>
               </div>
@@ -853,7 +916,7 @@ export const Compare: React.FC = () => {
                 <Award className="w-5 h-5 text-emerald-400" />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 block">
                   Top Wealth Preserver &amp; Generator
                 </span>
                 <p className="text-base sm:text-lg font-bold text-white">
@@ -876,7 +939,7 @@ export const Compare: React.FC = () => {
             </div>
 
             <div className="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-emerald-800/80 sm:pl-5 shrink-0">
-              <span className="text-[11px] text-emerald-300 font-medium">Net Real XIRR</span>
+              <span className="text-xs text-emerald-300 font-medium">Net Real XIRR</span>
               <span className="text-lg font-extrabold text-white tabular-nums">
                 {bestInstResult
                   ? `${(bestInstResult.summary.realReturn * 100).toFixed(1)}% / yr`
@@ -1092,17 +1155,35 @@ export const Compare: React.FC = () => {
             </div>
 
             <p className="text-sm text-body leading-relaxed">
-              In today&apos;s purchasing power,{" "}
-              <strong className="font-bold">{bestInstResult?.label}</strong> delivers{" "}
+              In this scenario, <strong className="font-bold">{bestInstResult?.label}</strong>{" "}
+              delivers{" "}
               <strong className="text-emerald-600 dark:text-emerald-400 font-bold tabular-nums">
                 {formatINR(Math.round(verdict.bestRealValue))}
               </strong>{" "}
+              in today&apos;s purchasing power (
+              <strong className="tabular-nums">
+                {((bestInstResult?.summary.realReturn ?? 0) * 100).toFixed(2)}%/yr real
+              </strong>
+              ){" "}
               {fdResult && verdict.bestInstrumentId !== "fd" && (
                 <span>
-                  (+{formatCompactINR(bestAdvantage)} more than Bank FD) under these assumptions.
+                  ({bestAdvantage >= 0 ? "+" : ""}
+                  {formatCompactINR(bestAdvantage)} vs Bank FD) under these assumptions.
                 </span>
               )}
             </p>
+
+            {verdict.rankedBy === "realReturn" &&
+              (calculationResult.results.ppf?.summary.rejectedDeposits ?? 0) > 0 && (
+                <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-control p-2.5">
+                  PPF received{" "}
+                  <strong className="tabular-nums">
+                    {formatINR(Math.round(calculationResult.results.ppf.summary.rejectedDeposits))}
+                  </strong>{" "}
+                  less than the others because of the ₹1.5 lakh yearly limit, so instruments are
+                  ranked by real return, not final value.
+                </p>
+              )}
 
             {verdict.instrumentsLosingPurchasingPower.length > 0 && (
               <p className="text-xs text-red-600 dark:text-red-400 font-medium">
@@ -1118,8 +1199,9 @@ export const Compare: React.FC = () => {
             <div className="pt-2 text-xs text-muted flex items-center gap-1.5 border-t border-border">
               <Info className="w-3.5 h-3.5 text-muted shrink-0" />
               <span>
-                Short horizons (&lt; 3 years): Volatility makes debt/FD preferable. For horizons
-                &gt; 7 years, equity provides superior inflation hedging.
+                Over short horizons (under 3 years), market volatility can outweigh expected gains.
+                Over long periods, equity has historically beaten inflation, with large
+                year-to-year swings, and is not guaranteed to.
               </span>
             </div>
           </div>
@@ -1245,7 +1327,7 @@ export const Compare: React.FC = () => {
                         <tr>
                           <td className="p-3 font-bold text-body">Equity SIP (Mutual Funds)</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded-pill bg-red-500/10 text-red-600 font-semibold text-[10px]">
+                            <span className="px-2 py-0.5 rounded-pill bg-red-500/10 text-red-600 font-semibold text-xs">
                               High (Market-linked)
                             </span>
                           </td>
@@ -1260,7 +1342,7 @@ export const Compare: React.FC = () => {
                         <tr>
                           <td className="p-3 font-bold text-body">Public Provident Fund (PPF)</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 font-semibold text-[10px]">
+                            <span className="px-2 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 font-semibold text-xs">
                               Zero (Sovereign Guarantee)
                             </span>
                           </td>
@@ -1275,7 +1357,7 @@ export const Compare: React.FC = () => {
                         <tr>
                           <td className="p-3 font-bold text-body">Bank Fixed Deposit (FD)</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded-pill bg-blue-500/10 text-blue-600 font-semibold text-[10px]">
+                            <span className="px-2 py-0.5 rounded-pill bg-blue-500/10 text-blue-600 font-semibold text-xs">
                               Very Low (DICGC ₹5L cover)
                             </span>
                           </td>
@@ -1292,7 +1374,7 @@ export const Compare: React.FC = () => {
                         <tr>
                           <td className="p-3 font-bold text-body">Bank Recurring Deposit (RD)</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded-pill bg-teal-500/10 text-teal-600 font-semibold text-[10px]">
+                            <span className="px-2 py-0.5 rounded-pill bg-teal-500/10 text-teal-600 font-semibold text-xs">
                               Very Low (DICGC ₹5L cover)
                             </span>
                           </td>
@@ -1355,7 +1437,7 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
     >
       <div className="flex items-start justify-between">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted block">
             {rule?.riskLevel === "high"
               ? "Market Linked"
               : rule?.riskLevel === "very_low"
@@ -1363,7 +1445,7 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
                 : "Sovereign"}
           </span>
           <h4 className="text-base font-bold text-body leading-tight">{label}</h4>
-          <span className="text-[11px] text-muted">
+          <span className="text-xs text-muted">
             {instrumentId === "ppf"
               ? "EEE 100% Tax-Free"
               : instrumentId === "sip"
@@ -1373,7 +1455,7 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
         </div>
 
         <span
-          className={`text-[10px] px-2 py-0.5 rounded-pill font-semibold border ${
+          className={`text-xs px-2 py-0.5 rounded-pill font-semibold border ${
             rule?.riskLevel === "high"
               ? "bg-red-500/10 text-red-600 border-red-500/20"
               : rule?.riskLevel === "very_low"
@@ -1412,8 +1494,14 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
       </div>
 
       {/* Mini Waterfall Journey Bar */}
+      {summary.rejectedDeposits > 0 && (
+        <div className="p-2.5 rounded-control bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 tabular-nums">
+          Cap applied: <strong>{formatINR(Math.round(summary.rejectedDeposits))}</strong> rejected
+          above the ₹1.5L yearly limit.
+        </div>
+      )}
       <div className="p-3 rounded-control bg-page space-y-2 border border-border">
-        <div className="flex items-center justify-between text-[10px] font-bold text-muted uppercase tracking-wider">
+        <div className="flex items-center justify-between text-xs font-bold text-muted uppercase tracking-wider">
           <span>Corpus Journey Breakdown</span>
           <span>{isRealGain ? "Wealth Creator" : "Purchasing Power Drag"}</span>
         </div>
@@ -1436,7 +1524,7 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
           ></div>
         </div>
 
-        <div className="grid grid-cols-4 gap-1 text-[10px] tabular-nums">
+        <div className="grid grid-cols-4 gap-1 text-xs tabular-nums">
           <div>
             <span className="text-muted block">Invested</span>
             <strong className="text-body font-semibold">
@@ -1573,7 +1661,7 @@ const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload, vie
             Invested: {formatCompactINR(data.invested)}
           </span>
         </div>
-        <span className="block text-[11px] font-medium text-muted">
+        <span className="block text-xs font-medium text-muted">
           {VIEW_MODE_CAPTION[viewMode]}
         </span>
       </div>
@@ -1598,11 +1686,11 @@ const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload, vie
                   {formatINR(Math.round(value))}
                 </span>
                 {viewMode === "real" && erosion > 0 ? (
-                  <span className="block text-[10px] text-red-500">
+                  <span className="block text-xs text-red-500">
                     -{formatCompactINR(erosion)} to tax and inflation
                   </span>
                 ) : (
-                  <span className="block text-[10px] text-muted">
+                  <span className="block text-xs text-muted">
                     Real: {formatCompactINR(point.realValue)}
                   </span>
                 )}

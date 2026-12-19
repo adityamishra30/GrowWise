@@ -37,6 +37,10 @@ export function compare(input: CompareInput): CompareResult {
   const initialLumpsum = validateAmount(input.initialLumpsum ?? 0, "initialLumpsum");
   const monthlyDeposit = validateAmount(input.monthlyDeposit ?? 0, "monthlyDeposit");
   const stepUp = input.stepUpPercentage ?? 0;
+  const expenseRatioPct =
+    input.expenseRatioPct !== undefined
+      ? validateRatePct(input.expenseRatioPct, "expenseRatioPct")
+      : defaults.expenseRatioDefaults.direct;
 
   // 1. Standard unlimited cash flow schedule (for FD, RD, SIP, Lumpsum)
   const standardSchedule = buildDepositSchedule({
@@ -47,13 +51,14 @@ export function compare(input: CompareInput): CompareResult {
     annualDepositCap: null,
   });
 
-  // 2. PPF cash flow schedule (statutory cap of ₹1,50,000/yr; PPF does not have a step-up facility)
+  // 2. PPF cash flow schedule: applies the SAME stepped-up cash flows as every other
+  // instrument (ADR 003 amendment), with the statutory ₹1,50,000/yr cap as the only difference.
   const ppfRule = getInstrumentRule("ppf");
   const ppfSchedule = buildDepositSchedule({
     initialLumpsum,
     monthlyDeposit,
     tenureMonths,
-    stepUpPercentage: 0,
+    stepUpPercentage: stepUp,
     annualDepositCap: ppfRule?.annualDepositCap ?? 150000,
   });
 
@@ -102,7 +107,7 @@ export function compare(input: CompareInput): CompareResult {
         asOf,
         deposits: standardSchedule.deposits,
         annualRatePct: sipRate,
-        expenseRatioPct: defaults.expenseRatioDefaults.direct,
+        expenseRatioPct,
         taxRules,
         annualInflationPct: inflation,
         applyTax: true,
@@ -117,7 +122,7 @@ export function compare(input: CompareInput): CompareResult {
         asOf,
         deposits: standardSchedule.deposits,
         annualRatePct: lumpsumRate,
-        expenseRatioPct: defaults.expenseRatioDefaults.direct,
+        expenseRatioPct,
         taxRules,
         annualInflationPct: inflation,
         applyTax: true,
@@ -171,6 +176,7 @@ export function buildVerdict(results: Record<string, CalculationResult>): Struct
   const entries = Object.entries(results);
   if (entries.length === 0) {
     return {
+      rankedBy: "realValue",
       bestInstrumentId: "",
       bestRealValue: 0,
       fdRealValue: null,
@@ -181,14 +187,24 @@ export function buildVerdict(results: Record<string, CalculationResult>): Struct
     };
   }
 
-  // Sort descending by realValue
+  // If every selected instrument received the same total capital, rank by final realValue.
+  // Otherwise (e.g. PPF capped at ₹1.5L/yr), rank by annualised realReturn so unequal
+  // capital does not distort the ranking.
+  const firstInvested = entries[0][1].summary.totalInvested;
+  const allEqualInvested = entries.every(
+    ([, res]) => Math.abs(res.summary.totalInvested - firstInvested) < 0.01
+  );
+  const rankedBy: "realValue" | "realReturn" = allEqualInvested ? "realValue" : "realReturn";
+
   const rankings = entries
     .map(([id, res]) => ({
       instrumentId: id,
       realValue: res.summary.realValue,
       realReturn: res.summary.realReturn,
     }))
-    .sort((a, b) => b.realValue - a.realValue);
+    .sort((a, b) =>
+      rankedBy === "realValue" ? b.realValue - a.realValue : b.realReturn - a.realReturn
+    );
 
   const best = rankings[0];
   const fdResult = results.fd;
@@ -207,6 +223,7 @@ export function buildVerdict(results: Record<string, CalculationResult>): Struct
     .map((r) => r.instrumentId);
 
   return {
+    rankedBy,
     bestInstrumentId: best.instrumentId,
     bestRealValue: best.realValue,
     fdRealValue,

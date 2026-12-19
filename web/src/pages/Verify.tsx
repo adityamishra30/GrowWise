@@ -200,7 +200,7 @@ export const Verify: React.FC = () => {
             </button>
           </div>
 
-          <p className="border-t border-border/50 pt-4 text-center text-[11px] text-muted">
+          <p className="border-t border-border/50 pt-4 text-center text-xs text-muted">
             <em>Demo Mode Hint:</em> Any generated code or standard test code{" "}
             <strong>123456</strong> is accepted.
           </p>

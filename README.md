@@ -14,7 +14,8 @@ For ₹1,00,000 in a 7% FD for one year, a 30% slab investor ends with about ₹
 
 ## What it does
 
-- **Compare** FD, RD, SIP, PPF and lumpsum on identical investor cash flows (lumpsum plus a stepped-up monthly amount).
+- **Compare** FD, RD, SIP, PPF and lumpsum on identical investor cash flows (lumpsum plus a stepped-up monthly amount). When PPF hits its ₹1,50,000 annual cap, the verdict ranks by annualised real return instead of final value.
+- **Disclosed equity fund costs**: Direct (0.5%) / Regular (1.5%) toggle and editable expense ratio on the Master Comparator, persisted in the share link.
 - **Five calculators**, one per instrument, with year-by-year schedules.
 - **Real returns and inflation** views that discount future rupees to today's purchasing power.
 - **Shareable scenarios**: every input on the compare page lives in the URL.
@@ -29,45 +30,49 @@ The engine is the only place maths exists. Each decision below has an ADR in [`d
 | Engine has zero DOM or React dependencies            | Maths is testable alone, and the UI can never drift from it                |
 | Tax and instrument rules are versioned JSON          | Rule changes (for example Finance Act 2024) are data edits, not code edits |
 | RD compounds quarterly (ADR 002)                     | Matches how Indian banks compute RD interest                               |
-| One cash-flow baseline for all instruments (ADR 003) | A comparison is only fair if every option gets the same money              |
+| One cash-flow baseline for all instruments (ADR 003) | Same stepped-up cash flows (PPF capped at ₹1.5L/yr); unequal capital ranks by real return |
 | "Real" means today's rupees (ADR 005)                | Easier to reason about than future-rupee figures                           |
 
 ## How correct is it?
 
-Numbers are checked three ways, and all three run in CI. Details in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+Numbers are checked three ways. Details and the manual bank-calculator checklist are in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 | Check                             | Example                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
 | Closed-form formulas              | ₹1,00,000 at 12% for 10 years gives ₹3,10,584.82 in both the formula and the engine       |
-| Independent Python implementation | 9 scenarios in `engine/test/golden.json`, matched to 1e-6                                 |
-| Property-based tests (fast-check) | Tax never raises value, and real value never exceeds post-tax value, across random inputs |
+| Independent Python implementation | 11 scenarios in `engine/test/golden.json`, matched within `1e-5` relative tolerance       |
+| Regression & invariant tests      | 24 tests checking input validation, monotonicity (`Real <= Post-Tax <= Headline`), and bounds |
 
-The engine has 64 tests and 95% line coverage, with thresholds enforced in CI.
+The engine currently has **63 passing tests** across 4 test files (`npm test`).
 
 ## Performance
 
-Routes are code-split and charts load only where they are drawn.
+Routes are code-split with `React.lazy` and vendor libraries are split via Vite `manualChunks`. Measured from the latest production build (`npm run build`):
 
-|                       | Before           | After                                               |
-| --------------------- | ---------------- | --------------------------------------------------- |
-| Main JS bundle (gzip) | 239 KB, one file | 10 KB entry plus 60 KB React, page chunks on demand |
-| Largest chunk         | 889 KB           | 457 KB (charts, loaded on the compare page only)    |
+| Chunk                              | Raw size  | Gzip size |
+| ---------------------------------- | --------- | --------- |
+| App entry (`index-*.js`)           | 80.07 kB  | 21.26 kB  |
+| React vendor (`react-*.js`)        | 181.93 kB | 59.96 kB  |
+| Charts vendor (`recharts-*.js`)    | 457.12 kB | 120.61 kB |
+| Icons vendor (`icons-*.js`)        | 21.11 kB  | 4.59 kB   |
+| Master Comparator (`Compare-*.js`) | 43.47 kB  | 9.97 kB   |
+| Individual calculators (each)      | 6.79–9.68 kB | 2.94–3.96 kB |
+| Stylesheet (`index-*.css`)         | 41.08 kB  | 7.82 kB   |
 
 ## Architecture
 
-```
+```text
 engine/   TypeScript calculation engine (no DOM, no React)
   config/       versioned tax and instrument rules (JSON)
-  core/         compounding, step-up, XIRR, inflation
+  core/         compounding, step-up, XIRR, inflation, validation
   instruments/  fd, rd, sip, lumpsum, ppf, comparator
 web/      Vite + React + TypeScript + Tailwind
-docs/     ADRs, validation notes, design references
-backend/  Django scaffold (not wired in, see Limitations)
+docs/     ADRs, validation notes, architecture notes, design references
+backend/  Django 5.2 scaffold (not wired in, see Limitations)
+scripts/  Repository checks (e.g. minimum 12px font-size check)
 ```
 
-![GrowWise system design poster](docs/img/hld-poster.png)
-
-The detailed technical version is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+The detailed technical overview is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 Data flow: `config JSON -> engine -> web`. The web app imports the engine directly and never re-implements maths.
 
@@ -80,24 +85,25 @@ npm ci
 npm run dev        # http://localhost:5173
 ```
 
-| Command                                       | What it does                      |
-| --------------------------------------------- | --------------------------------- |
-| `npm test`                                    | Engine tests                      |
-| `npm run coverage`                            | Tests plus coverage thresholds    |
-| `npm run golden`                              | Regenerate the Python golden file |
-| `npm run lint` / `typecheck` / `format:check` | Static checks                     |
-| `npm run build`                               | Production build                  |
+| Command                                       | What it does                               |
+| --------------------------------------------- | ------------------------------------------ |
+| `npm test`                                    | Run the 63 engine tests (Vitest)           |
+| `npm run golden`                              | Regenerate `engine/test/golden.json`       |
+| `npm run lint`                                | ESLint across workspaces + min 12px check  |
+| `npm run typecheck`                           | TypeScript check across workspaces         |
+| `npm run format:check`                        | Prettier check                             |
+| `npm run build`                               | Production build                           |
 
 ## Limitations
 
 - **Rates are defaults, not live.** Bank rates come from `engine/src/config/default-rates.json`. Update them before relying on any result.
 - **Sign-in is a local demo.** Login uses a mock OTP and `localStorage` (ADR 006). There is no real account system or server.
-- **Backend is a scaffold.** `backend/` has Django apps with empty models and views, plus a Docker Compose file for Postgres and Redis. Nothing uses them yet.
+- **Backend is a scaffold.** `backend/` has Django 5.2 apps with empty models and views, plus a Docker Compose file for Postgres and Redis. Nothing in the web app calls them yet.
 - **Not validated against bank calculators.** Banks differ in day-count and rounding, so small differences are expected.
 - **Not financial advice.** Tax rules are simplified to slab rates and equity capital gains. Check with a qualified adviser.
 
 ## Roadmap
 
 1. Wire a real rates endpoint into the Django backend, with tests in CI.
-2. Compare numbers against published bank calculators.
-3. Web component tests and a browser smoke test.
+2. Complete the manual bank-calculator comparison checklist in `docs/VALIDATION.md`.
+3. Add web component tests and a browser smoke test.

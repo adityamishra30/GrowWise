@@ -1,6 +1,7 @@
 import React from "react";
 import type { LucideIcon } from "lucide-react";
 import { Shield, BookOpen, Database, FileText, AlertTriangle, CheckCircle } from "lucide-react";
+import { calculateRealValue, formatCompactINR, getDefaultRates } from "@growwise/engine";
 import { Badge, Card, PageHeader } from "../components/ui";
 
 interface LegalSection {
@@ -227,10 +228,14 @@ export const About: React.FC = () => (
           <strong>Income Tax</strong> and <strong>Inflation</strong>.
         </p>
         <p>
-          A ₹1 Crore headline corpus after 15 years sounds impressive, but when adjusted for 30% tax
-          brackets and 6% annual inflation, its actual purchasing power in today&apos;s money is
-          under ₹35 Lakh. GrowWise was created to bring unvarnished truth to Indian households
-          before they make multi-decade financial commitments.
+          A ₹1 Crore headline corpus 15 years from now sounds impressive, but at{" "}
+          {getDefaultRates().inflation.toFixed(1)}% illustrative annual inflation, its purchasing
+          power in today&apos;s money is only{" "}
+          <strong>
+            {formatCompactINR(calculateRealValue(10000000, getDefaultRates().inflation, 15 * 12))}
+          </strong>{" "}
+          (before accounting for any tax drag). GrowWise was created to show Indian households
+          post-tax, inflation-adjusted numbers clearly before multi-decade financial commitments.
         </p>
       </div>
 

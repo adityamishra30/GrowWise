@@ -13,7 +13,7 @@
     "build": "npm run build --workspaces",
     "test": "npm run test --workspace=engine",
     "golden": "npm run golden --workspace=engine",
-    "lint": "npm run lint --workspaces",
+    "lint": "npm run lint --workspaces && node scripts/check-min-font-size.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "typecheck": "npm run typecheck --workspaces"

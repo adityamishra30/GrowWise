@@ -54,7 +54,8 @@ export class LocalAuthService implements AuthService {
     const rawPending = localStorage.getItem(STORAGE_KEY_PENDING_CODE);
     const cleanEmail = email.trim().toLowerCase();
 
-    // Accept valid unexpired generated code or standard demo bypass '123456'
+    // Accept valid unexpired generated code. The shortcut code "123456" is
+    // strictly limited to local dev builds (import.meta.env.DEV).
     let isValid = false;
     if (rawPending) {
       try {
@@ -64,16 +65,20 @@ export class LocalAuthService implements AuthService {
           isValid = true;
         }
       } catch {
-        // Fall back to demo check
+        // Invalid pending entry; fall through
       }
     }
 
-    if (code.trim() === "123456") {
+    if (import.meta.env.DEV && code.trim() === "123456") {
       isValid = true;
     }
 
     if (!isValid) {
-      throw new Error("Invalid or expired 6-digit verification code. (Hint for demo: 123456)");
+      throw new Error(
+        import.meta.env.DEV
+          ? "Invalid or expired 6-digit verification code. (Dev hint: 123456)"
+          : "Invalid or expired 6-digit verification code."
+      );
     }
 
     // Retrieve or create user profile

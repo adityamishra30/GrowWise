@@ -161,7 +161,7 @@ export const Register: React.FC = () => {
             </button>
           </form>
 
-          <p className="text-center text-[11px] leading-relaxed text-muted">
+          <p className="text-center text-xs leading-relaxed text-muted">
             By signing up, you agree to our{" "}
             <Link to="/terms" className="underline hover:text-body">
               Terms

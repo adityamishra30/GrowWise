@@ -120,7 +120,7 @@ export const Navbar: React.FC = () => {
                     .in
                   </span>
                 </div>
-                <span className="hidden sm:inline-block text-[10px] text-muted -mt-0.5 tracking-tight">
+                <span className="hidden sm:inline-block text-xs text-muted -mt-0.5 tracking-tight">
                   Real returns after tax & inflation
                 </span>
               </div>
@@ -169,11 +169,11 @@ export const Navbar: React.FC = () => {
                                 <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
                                   {c.name}
                                 </span>
-                                <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
+                                <span className="text-xs px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
                                   {c.badge}
                                 </span>
                               </div>
-                              <span className="text-[11px] text-muted line-clamp-1">{c.desc}</span>
+                              <span className="text-xs text-muted line-clamp-1">{c.desc}</span>
                             </Link>
                           ))}
                         </div>
@@ -198,11 +198,11 @@ export const Navbar: React.FC = () => {
                                 <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
                                   {c.name}
                                 </span>
-                                <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
+                                <span className="text-xs px-1.5 py-0.5 rounded-pill bg-page text-muted border border-border">
                                   {c.badge}
                                 </span>
                               </div>
-                              <span className="text-[11px] text-muted line-clamp-1">{c.desc}</span>
+                              <span className="text-xs text-muted line-clamp-1">{c.desc}</span>
                             </Link>
                           ))}
                         </div>
@@ -214,7 +214,7 @@ export const Navbar: React.FC = () => {
                           <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-indigo-400">
                             Reality Check
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                          <span className="text-xs px-1.5 py-0.5 rounded-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
                             Essential
                           </span>
                         </div>
@@ -229,11 +229,11 @@ export const Navbar: React.FC = () => {
                                 <span className="text-xs font-semibold text-body group-hover:text-primary dark:group-hover:text-indigo-400">
                                   {c.name}
                                 </span>
-                                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+                                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
                                   {c.badge}
                                 </span>
                               </div>
-                              <span className="text-[11px] text-muted line-clamp-1">{c.desc}</span>
+                              <span className="text-xs text-muted line-clamp-1">{c.desc}</span>
                             </Link>
                           ))}
                         </div>
@@ -340,7 +340,7 @@ export const Navbar: React.FC = () => {
                       <p className="text-xs font-semibold text-body truncate">
                         {user.name || "Investor Account"}
                       </p>
-                      <p className="text-[11px] text-muted truncate">{user.email}</p>
+                      <p className="text-xs text-muted truncate">{user.email}</p>
                     </div>
 
                     <Link
@@ -413,7 +413,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Live Rates Benchmark Micro-Strip (Desktop) */}
-        <div className="hidden md:flex h-7 items-center justify-between border-t border-border/60 text-[11px] text-muted px-1">
+        <div className="hidden md:flex h-7 items-center justify-between border-t border-border/60 text-xs text-muted px-1">
           <div className="flex items-center gap-2">
             <span className="inline-flex w-1.5 h-1.5 rounded-pill bg-emerald-500 animate-pulse"></span>
             <span>
