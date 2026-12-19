@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useState } from "react";
-import { formatCompactINR, formatIndianGrouping, parseINR } from "@growwise/engine";
+import { formatCompactINR, formatIndianGrouping, formatINR, parseINR } from "@growwise/engine";
 
 /* ------------------------------------------------------------------ */
 /* Amount field                                                        */
@@ -36,19 +36,53 @@ export const AmountField: React.FC<AmountFieldProps> = ({
   hint,
 }) => {
   const id = useId();
+  const errorId = `${id}-error`;
   const [draft, setDraft] = useState<string | null>(null);
+  const [validationMsg, setValidationMsg] = useState<string | null>(null);
 
   // Reset the draft when the value changes from outside this field.
   useEffect(() => {
     setDraft(null);
   }, [value]);
 
+  const handleDraftChange = (raw: string) => {
+    setDraft(raw);
+    const trimmed = raw.replace(/[₹,\s]/g, "");
+    if (trimmed === "") {
+      setValidationMsg(`Enter an amount between ${formatINR(min)} and ${formatINR(max)}.`);
+      return;
+    }
+    const parsed = parseINR(raw);
+    if (!Number.isFinite(parsed) || raw.trim().startsWith("-")) {
+      setValidationMsg(`Enter a valid amount between ${formatINR(min)} and ${formatINR(max)}.`);
+    } else if (parsed < min) {
+      setValidationMsg(`Minimum amount is ${formatINR(min)}. Value will be adjusted.`);
+    } else if (parsed > max) {
+      setValidationMsg(`Maximum amount is ${formatINR(max)}. Value will be adjusted.`);
+    } else {
+      setValidationMsg(null);
+    }
+  };
+
   const commit = () => {
     if (draft === null) return;
-    const parsed = parseINR(draft);
-    const next = Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : min;
+    const rawTrimmed = draft.trim();
+    const parsed = rawTrimmed.startsWith("-") ? min - 1 : parseINR(draft);
+    if (!Number.isFinite(parsed) || parsed < min) {
+      setValidationMsg(`Adjusted to minimum allowed value (${formatINR(min)}).`);
+      setDraft(null);
+      onChange(min);
+      return;
+    }
+    if (parsed > max) {
+      setValidationMsg(`Adjusted to maximum allowed value (${formatINR(max)}).`);
+      setDraft(null);
+      onChange(max);
+      return;
+    }
+    setValidationMsg(null);
     setDraft(null);
-    onChange(next);
+    onChange(parsed);
   };
 
   return (
@@ -66,8 +100,10 @@ export const AmountField: React.FC<AmountFieldProps> = ({
             id={id}
             type="text"
             inputMode="numeric"
+            aria-invalid={validationMsg !== null}
+            aria-describedby={validationMsg ? errorId : undefined}
             value={draft ?? formatIndianGrouping(value)}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => handleDraftChange(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {
               if (e.key === "Enter") e.currentTarget.blur();
@@ -76,6 +112,12 @@ export const AmountField: React.FC<AmountFieldProps> = ({
           />
         </div>
       </div>
+
+      {validationMsg && (
+        <p id={errorId} role="alert" className="text-xs font-medium text-amber-700 dark:text-amber-400">
+          {validationMsg}
+        </p>
+      )}
 
       <input
         type="range"
@@ -195,18 +237,51 @@ export const RateField: React.FC<RateFieldProps> = ({
   step = 0.1,
 }) => {
   const id = useId();
+  const errorId = `${id}-error`;
   const [draft, setDraft] = useState<string | null>(null);
+  const [validationMsg, setValidationMsg] = useState<string | null>(null);
 
   useEffect(() => {
     setDraft(null);
   }, [value]);
 
+  const handleDraftChange = (raw: string) => {
+    setDraft(raw);
+    const trimmed = raw.trim();
+    if (trimmed === "") {
+      setValidationMsg(`Enter a rate between ${min}% and ${max}%.`);
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed)) {
+      setValidationMsg(`Enter a valid rate between ${min}% and ${max}%.`);
+    } else if (parsed < min) {
+      setValidationMsg(`Minimum rate is ${min}%. Value will be adjusted.`);
+    } else if (parsed > max) {
+      setValidationMsg(`Maximum rate is ${max}%. Value will be adjusted.`);
+    } else {
+      setValidationMsg(null);
+    }
+  };
+
   const commit = () => {
     if (draft === null) return;
-    const parsed = Number(draft);
-    const next = Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : min;
+    const parsed = Number(draft.trim());
+    if (!Number.isFinite(parsed) || parsed < min) {
+      setValidationMsg(`Adjusted to minimum allowed rate (${min}%).`);
+      setDraft(null);
+      onChange(min);
+      return;
+    }
+    if (parsed > max) {
+      setValidationMsg(`Adjusted to maximum allowed rate (${max}%).`);
+      setDraft(null);
+      onChange(max);
+      return;
+    }
+    setValidationMsg(null);
     setDraft(null);
-    onChange(next);
+    onChange(parsed);
   };
 
   return (
@@ -220,8 +295,10 @@ export const RateField: React.FC<RateFieldProps> = ({
             id={id}
             type="text"
             inputMode="decimal"
+            aria-invalid={validationMsg !== null}
+            aria-describedby={validationMsg ? errorId : undefined}
             value={draft ?? String(value)}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => handleDraftChange(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {
               if (e.key === "Enter") e.currentTarget.blur();
@@ -231,6 +308,11 @@ export const RateField: React.FC<RateFieldProps> = ({
           <span className="text-sm font-medium text-muted">%</span>
         </div>
       </div>
+      {validationMsg && (
+        <p id={errorId} role="alert" className="text-xs font-medium text-amber-700 dark:text-amber-400">
+          {validationMsg}
+        </p>
+      )}
       <input
         type="range"
         aria-label={`${label} slider`}

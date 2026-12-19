@@ -5,6 +5,7 @@ import { AuthProvider } from "./store/auth";
 import { Layout } from "./components/Layout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Home } from "./pages/Home";
 
 const Compare = lazy(() => import("./pages/Compare").then((m) => ({ default: m.Compare })));
@@ -62,8 +63,9 @@ export const App: React.FC = () => {
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
+          <ErrorBoundary>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
               <Route path="/" element={<Layout />}>
                 <Route index element={<Home />} />
                 <Route path="compare" element={<Compare />} />
@@ -101,8 +103,9 @@ export const App: React.FC = () => {
                 {/* Catch-all 404 Route */}
                 <Route path="*" element={<NotFound />} />
               </Route>
-            </Routes>
-          </Suspense>
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>

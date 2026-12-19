@@ -19,6 +19,15 @@ export interface AuthService {
 const STORAGE_KEY_USER = "growwise_auth_user";
 const STORAGE_KEY_TOKEN = "growwise_auth_token";
 const STORAGE_KEY_PENDING_CODE = "growwise_pending_code";
+const MAX_VERIFICATION_ATTEMPTS = 5;
+const CODE_TTL_MS = 10 * 60 * 1000;
+
+interface PendingCode {
+  email: string;
+  code: string;
+  expiresAt: number;
+  attempts: number;
+}
 
 export class LocalAuthService implements AuthService {
   getCurrentUser(): User | null {
@@ -37,15 +46,14 @@ export class LocalAuthService implements AuthService {
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     const isNewUser = !localStorage.getItem(`growwise_user_${cleanEmail}`);
 
-    // Store in localStorage for verification check
-    localStorage.setItem(
-      STORAGE_KEY_PENDING_CODE,
-      JSON.stringify({
-        email: cleanEmail,
-        code,
-        expiresAt: Date.now() + 10 * 60 * 1000, // 10 minutes
-      })
-    );
+    // Replacing any previous pending code also resets the attempt counter (resend).
+    const pending: PendingCode = {
+      email: cleanEmail,
+      code,
+      expiresAt: Date.now() + CODE_TTL_MS,
+      attempts: 0,
+    };
+    localStorage.setItem(STORAGE_KEY_PENDING_CODE, JSON.stringify(pending));
 
     return { code, isNewUser };
   }
@@ -53,23 +61,59 @@ export class LocalAuthService implements AuthService {
   async verifyCode(email: string, code: string): Promise<{ user: User; token: string }> {
     const rawPending = localStorage.getItem(STORAGE_KEY_PENDING_CODE);
     const cleanEmail = email.trim().toLowerCase();
+    const trimmedCode = code.trim();
 
     // Accept valid unexpired generated code. The shortcut code "123456" is
     // strictly limited to local dev builds (import.meta.env.DEV).
     let isValid = false;
+    let pending: PendingCode | null = null;
     if (rawPending) {
       try {
-        const pending = JSON.parse(rawPending);
-        const notExpired = typeof pending.expiresAt === "number" && Date.now() <= pending.expiresAt;
-        if (pending.email === cleanEmail && pending.code === code.trim() && notExpired) {
-          isValid = true;
+        const parsed = JSON.parse(rawPending) as Partial<PendingCode>;
+        if (
+          typeof parsed.email === "string" &&
+          typeof parsed.code === "string" &&
+          typeof parsed.expiresAt === "number"
+        ) {
+          pending = {
+            email: parsed.email,
+            code: parsed.code,
+            expiresAt: parsed.expiresAt,
+            attempts: typeof parsed.attempts === "number" ? parsed.attempts : 0,
+          };
         }
       } catch {
-        // Invalid pending entry; fall through
+        pending = null;
       }
     }
 
-    if (import.meta.env.DEV && code.trim() === "123456") {
+    if (pending && pending.email === cleanEmail) {
+      if (Date.now() > pending.expiresAt) {
+        localStorage.removeItem(STORAGE_KEY_PENDING_CODE);
+        throw new Error("Verification code has expired. Please request a new code.");
+      }
+
+      if (pending.attempts >= MAX_VERIFICATION_ATTEMPTS) {
+        localStorage.removeItem(STORAGE_KEY_PENDING_CODE);
+        throw new Error("Too many invalid attempts. Please request a new verification code.");
+      }
+
+      if (pending.code === trimmedCode) {
+        isValid = true;
+      } else {
+        const nextAttempts = pending.attempts + 1;
+        if (nextAttempts >= MAX_VERIFICATION_ATTEMPTS) {
+          localStorage.removeItem(STORAGE_KEY_PENDING_CODE);
+          throw new Error("Too many invalid attempts. Please request a new verification code.");
+        }
+        localStorage.setItem(
+          STORAGE_KEY_PENDING_CODE,
+          JSON.stringify({ ...pending, attempts: nextAttempts })
+        );
+      }
+    }
+
+    if (!isValid && import.meta.env.DEV && trimmedCode === "123456") {
       isValid = true;
     }
 

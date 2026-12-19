@@ -12,6 +12,8 @@
     "dev": "npm run dev --workspace=web",
     "build": "npm run build --workspaces",
     "test": "npm run test --workspace=engine",
+    "test:web": "npm run test --workspace=web",
+    "test:e2e": "npm run test:e2e --workspace=web",
     "coverage": "npm run coverage --workspace=engine",
     "golden": "npm run golden --workspace=engine",
     "lint": "npm run lint --workspaces && node scripts/check-min-font-size.mjs",
