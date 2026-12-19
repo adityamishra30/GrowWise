@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Flame, ArrowRight, ShieldCheck, Sliders } from "lucide-react";
-import { calculateRealValue, getDefaultRates, formatINR, formatCompactINR } from "@growwise/engine";
+import { calculateRealValue, formatINR, formatCompactINR } from "@growwise/engine";
+import { loadUserPreferences } from "../lib/preferences";
 import {
   AmountField,
   Badge,
@@ -21,10 +22,10 @@ const MILESTONE_YEARS = [1, 3, 5, 10, 15, 20];
 const CPI_MARKERS = ["2% (target floor)", "6% (historical benchmark)", "10% (elevated)"];
 
 export const Inflation: React.FC = () => {
-  const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   const [initialAmount, setInitialAmount] = useState<number>(1000000);
-  const [inflationRate, setInflationRate] = useState<number>(defaults.inflation);
+  const [inflationRate, setInflationRate] = useState<number>(savedPrefs.inflation);
   const [years, setYears] = useState<number>(10);
 
   const realValue = calculateRealValue(initialAmount, inflationRate, years * 12);

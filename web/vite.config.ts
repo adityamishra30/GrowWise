@@ -10,6 +10,17 @@ export default defineConfig({
       "@growwise/engine": path.resolve(__dirname, "../engine/src/index.ts"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          recharts: ["recharts"],
+          icons: ["lucide-react"],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     host: true,

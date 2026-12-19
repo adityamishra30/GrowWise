@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { loadUserPreferences } from "../../lib/preferences";
 import {
   AlertTriangle,
   ArrowRight,
@@ -50,10 +51,11 @@ const FAQS = [
 
 export const PpfCalculator: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   const [annualDeposit, setAnnualDeposit] = useState<number>(150000);
   const [tenureYears, setTenureYears] = useState<number>(15);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
 
   // PPF deposit is capped at ₹1,50,000 / year
   const isCapped = annualDeposit > 150000;

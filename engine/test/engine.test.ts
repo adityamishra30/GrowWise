@@ -205,7 +205,7 @@ describe("Milestone 1: Known Mathematical Values & Rules", () => {
       tenureMonths: 6,
     });
     const gain6mo = res6mo.summary.headlineValue - 1000000;
-    const expectedTax6mo = gain6mo * 0.20 * 1.04;
+    const expectedTax6mo = gain6mo * 0.2 * 1.04;
     const actualTax6mo = res6mo.summary.headlineValue - res6mo.summary.postTaxValue;
     expect(actualTax6mo).toBeCloseTo(expectedTax6mo, 2);
   });
@@ -266,7 +266,7 @@ describe("Milestone 1: Known Mathematical Values & Rules", () => {
     expect(rule2024.equityLtcgExemptionLimit).toBe(125000);
 
     const rule2020 = getTaxRules("2020-01-01");
-    expect(rule2020.equityLtcgRate).toBe(0.10);
+    expect(rule2020.equityLtcgRate).toBe(0.1);
     expect(rule2020.equityLtcgExemptionLimit).toBe(100000);
   });
 

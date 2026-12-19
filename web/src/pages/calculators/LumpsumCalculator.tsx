@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { TrendingUp, TrendingDown, Sliders, ArrowRight } from "lucide-react";
 import { lumpsum, getDefaultRates, formatINR, formatCompactINR } from "@growwise/engine";
+import { loadUserPreferences } from "../../lib/preferences";
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
@@ -45,13 +46,14 @@ const FAQS = [
 
 export const LumpsumCalculator: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   const [deposit, setDeposit] = useState<number>(100000);
   const [rate, setRate] = useState<number>(defaults.rates.lumpsum);
   const [years, setYears] = useState<number>(10);
   const [planType, setPlanType] = useState<"direct" | "regular">("direct");
-  const [taxSlab, setTaxSlab] = useState<number>(0.3);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [taxSlab, setTaxSlab] = useState<number>(savedPrefs.taxSlab);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
 
   const expenseRatio =
     planType === "direct"

@@ -9,6 +9,7 @@ import {
   formatCompactINR,
 } from "@growwise/engine";
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
+import { loadUserPreferences } from "../../lib/preferences";
 import {
   AmountField,
   Badge,
@@ -51,15 +52,16 @@ const FAQS = [
 export const RdCalculator: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
   const bankCategories = useMemo(() => getBankCategories(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   const [monthly, setMonthly] = useState<number>(5000);
   const [years, setYears] = useState<number>(5);
   const [months, setMonths] = useState<number>(0);
   const [selectedBankId, setSelectedBankId] = useState<string>("private_bank");
   const [customRate, setCustomRate] = useState<number>(defaults.rates.rd);
-  const [isSenior, setIsSenior] = useState<boolean>(false);
-  const [taxSlab, setTaxSlab] = useState<number>(0.3);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [isSenior, setIsSenior] = useState<boolean>(savedPrefs.isSenior);
+  const [taxSlab, setTaxSlab] = useState<number>(savedPrefs.taxSlab);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
 
   const handleBankChange = (bankId: string) => {
     setSelectedBankId(bankId);

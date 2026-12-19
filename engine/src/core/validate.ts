@@ -60,10 +60,7 @@ export function validateRatePct(value: number, field: string): number {
     );
   }
   if (value <= -100) {
-    throw new EngineInputError(
-      field,
-      `${field} must be greater than -100%, received ${value}`
-    );
+    throw new EngineInputError(field, `${field} must be greater than -100%, received ${value}`);
   }
   return value;
 }

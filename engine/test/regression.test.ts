@@ -88,9 +88,9 @@ describe("Input validation", () => {
 
   it("rejects a slab rate passed as a percentage instead of a fraction", () => {
     // 30 instead of 0.30 previously produced a negative post-tax corpus.
-    expect(() =>
-      fd({ initialLumpsum: 100000, tenureMonths: 12, investorTaxSlabRate: 30 })
-    ).toThrow(EngineInputError);
+    expect(() => fd({ initialLumpsum: 100000, tenureMonths: 12, investorTaxSlabRate: 30 })).toThrow(
+      EngineInputError
+    );
   });
 
   it("rejects negative deposit amounts", () => {

@@ -4,6 +4,14 @@ class HealthCheckTest(TestCase):
     def setUp(self):
         self.client = Client()
 
+    def test_api_root_endpoint(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data.get('service'), 'growwise-backend')
+        self.assertEqual(data.get('status'), 'running')
+        self.assertIn('endpoints', data)
+
     def test_health_check_endpoint(self):
         response = self.client.get('/api/health/')
         self.assertEqual(response.status_code, 200)

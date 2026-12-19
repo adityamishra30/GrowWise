@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Building2, Sliders, TrendingUp, TrendingDown, ArrowRight, ShieldCheck } from "lucide-react";
+import {
+  Building2,
+  Sliders,
+  TrendingUp,
+  TrendingDown,
+  ArrowRight,
+  ShieldCheck,
+} from "lucide-react";
 import {
   fd,
   getDefaultRates,
@@ -9,6 +16,7 @@ import {
   formatCompactINR,
 } from "@growwise/engine";
 import type { PayoutMode } from "@growwise/engine";
+import { loadUserPreferences } from "../../lib/preferences";
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
@@ -58,15 +66,16 @@ export const FdCalculator: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
   const bankCategories = useMemo(() => getBankCategories(), []);
 
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
   const [deposit, setDeposit] = useState<number>(100000);
   const [years, setYears] = useState<number>(5);
   const [months, setMonths] = useState<number>(0);
   const [selectedBankId, setSelectedBankId] = useState<string>("private_bank");
   const [customRate, setCustomRate] = useState<number>(defaults.rates.fd);
-  const [isSenior, setIsSenior] = useState<boolean>(false);
+  const [isSenior, setIsSenior] = useState<boolean>(savedPrefs.isSenior);
   const [payoutMode, setPayoutMode] = useState<PayoutMode>("cumulative");
-  const [taxSlab, setTaxSlab] = useState<number>(0.3);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [taxSlab, setTaxSlab] = useState<number>(savedPrefs.taxSlab);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
 
   const handleBankChange = (bankId: string) => {
     setSelectedBankId(bankId);

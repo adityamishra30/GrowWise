@@ -1,112 +1,103 @@
 # GrowWise India
 
-> Interactive investment comparison engine and analytics platform for Indian retail investors to compare returns across Fixed Deposits (FD), Recurring Deposits (RD), Systematic Investment Plans (SIP), Public Provident Fund (PPF), and Equity Lumpsum—revealing **REAL returns after tax and inflation**.
+Compare FD, RD, SIP, PPF and equity lumpsum on what you actually keep: **returns after tax and inflation, in today's rupees.**
 
----
+[![CI](https://github.com/adityamishra30/GrowWise/actions/workflows/ci.yml/badge.svg)](https://github.com/adityamishra30/GrowWise/actions/workflows/ci.yml) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Node](https://img.shields.io/badge/node-22%2B-339933)
 
-## Overview
+> Educational tool, not financial advice. See [Limitations](#limitations).
 
-Most financial calculators in India present headline, pre-tax numbers without factoring in marginal tax slabs or inflation compounding. **GrowWise India** calculates and graphs real post-tax purchasing power across investment vehicles using the same underlying cash flows for an objective comparison.
+## Why this exists
 
-GrowWise is strictly focused on **wealth growth and capital accumulation** (no loans, EMIs, or generic personal tax filing). It is designed exclusively as a responsive desktop-first web application.
+Most Indian calculators show the headline number. A 7% FD does not mean 7% to you. Interest is taxed at your slab, and prices rise every year.
 
----
+For ₹1,00,000 in a 7% FD for one year, a 30% slab investor ends with about ₹1,04,944 after tax. In today's money, with 6% inflation, that is about ₹99,004, which is **less than the amount invested**. GrowWise shows this number for every instrument, side by side, using the same cash flows.
 
-## Monorepo Folder Structure
+## What it does
+
+- **Compare** FD, RD, SIP, PPF and lumpsum on identical investor cash flows (lumpsum plus a stepped-up monthly amount).
+- **Five calculators**, one per instrument, with year-by-year schedules.
+- **Real returns and inflation** views that discount future rupees to today's purchasing power.
+- **Shareable scenarios**: every input on the compare page lives in the URL.
+- **Indian formatting** throughout (₹2,00,000 and ₹5.4 L), light and dark themes.
+
+## Design decisions
+
+The engine is the only place maths exists. Each decision below has an ADR in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+| Decision                                             | Why                                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| Engine has zero DOM or React dependencies            | Maths is testable alone, and the UI can never drift from it                |
+| Tax and instrument rules are versioned JSON          | Rule changes (for example Finance Act 2024) are data edits, not code edits |
+| RD compounds quarterly (ADR 002)                     | Matches how Indian banks compute RD interest                               |
+| One cash-flow baseline for all instruments (ADR 003) | A comparison is only fair if every option gets the same money              |
+| "Real" means today's rupees (ADR 005)                | Easier to reason about than future-rupee figures                           |
+
+## How correct is it?
+
+Numbers are checked three ways, and all three run in CI. Details in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+
+| Check                             | Example                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------- |
+| Closed-form formulas              | ₹1,00,000 at 12% for 10 years gives ₹3,10,584.82 in both the formula and the engine       |
+| Independent Python implementation | 9 scenarios in `engine/test/golden.json`, matched to 1e-6                                 |
+| Property-based tests (fast-check) | Tax never raises value, and real value never exceeds post-tax value, across random inputs |
+
+The engine has 64 tests and 95% line coverage, with thresholds enforced in CI.
+
+## Performance
+
+Routes are code-split and charts load only where they are drawn.
+
+|                       | Before           | After                                               |
+| --------------------- | ---------------- | --------------------------------------------------- |
+| Main JS bundle (gzip) | 239 KB, one file | 10 KB entry plus 60 KB React, page chunks on demand |
+| Largest chunk         | 889 KB           | 457 KB (charts, loaded on the compare page only)    |
+
+## Architecture
 
 ```
-GrowWise/
-├── engine/                # Shared TypeScript calculation engine (zero DOM/React dependencies)
-│   ├── src/
-│   │   ├── config/        # Versioned, data-driven tax and instrument rules
-│   │   ├── core/          # Mathematical primitives (compounding, step-up, XIRR, inflation)
-│   │   ├── instruments/   # Instrument-specific calculators (FD, RD, SIP, Lumpsum, PPF)
-│   │   ├── tax/           # Slab-based and capital gains tax calculators
-│   │   ├── types/         # TypeScript interfaces and return series schemas
-│   │   └── format.ts      # Indian currency and compact number formatters (₹2,00,000, ₹5.4 L)
-│   └── test/              # Vitest test suite and Phase 1 test specifications
-│
-├── web/                   # Web frontend (Vite + React + TypeScript + Tailwind CSS)
-│   ├── src/
-│   │   ├── components/    # Reusable UI controls, Navbar, Footer, and ThemeToggle
-│   │   ├── features/      # Feature modules (calculators, comparator, rates)
-│   │   ├── lib/           # Utility helpers and engine re-exports
-│   │   ├── pages/         # Route pages (Home, Compare, Calculators, Learn, Advisor)
-│   │   └── store/         # State management and theme context
-│   └── tailwind.config.js # CSS variable tokens for Light/Dark themes and instrument palettes
-│
-├── backend/               # Django + Django REST Framework service (Phase 4 integration)
-│   ├── growwise/          # Django project settings (DRF, Celery, Redis, PostgreSQL)
-│   ├── rates/             # Bank FD/RD and sovereign rates app
-│   ├── funds/             # Mutual fund NAV and benchmark data app
-│   ├── accounts/          # User authentication and preferences app
-│   ├── requirements.txt   # Python dependency specifications
-│   └── docker-compose.yml # PostgreSQL 16 & Redis 7 local infrastructure
-│
-├── docs/                  # Architecture blueprints and design decisions
-│   ├── PROJECT_BLUEPRINT.md # Master blueprint, release plan, and key rules
-│   ├── DECISIONS.md       # Architecture Decision Records (ADRs)
-│   └── design/            # Visual reference drop directory for Stitch UI exports
-│
-└── .github/workflows/
-    └── ci.yml             # GitHub Actions CI (lint, typecheck, test, build)
+engine/   TypeScript calculation engine (no DOM, no React)
+  config/       versioned tax and instrument rules (JSON)
+  core/         compounding, step-up, XIRR, inflation
+  instruments/  fd, rd, sip, lumpsum, ppf, comparator
+web/      Vite + React + TypeScript + Tailwind
+docs/     ADRs, validation notes, design references
+backend/  Django scaffold (not wired in, see Limitations)
 ```
 
----
+![GrowWise system design poster](docs/img/hld-poster.png)
 
-## Quick Setup & Development
+The detailed technical version is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-### Prerequisites
+Data flow: `config JSON -> engine -> web`. The web app imports the engine directly and never re-implements maths.
 
-- **Node.js**: v22+ (configured in `.nvmrc`)
-- **npm**: v10+
-- **Python**: 3.11+ (for `backend/`)
-- **Docker**: Optional, for running local PostgreSQL & Redis
+## Run locally
 
-### 1. Install Dependencies
+Requires Node 22+.
 
 ```bash
-npm install
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-### 2. Run Engine Tests
+| Command                                       | What it does                      |
+| --------------------------------------------- | --------------------------------- |
+| `npm test`                                    | Engine tests                      |
+| `npm run coverage`                            | Tests plus coverage thresholds    |
+| `npm run golden`                              | Regenerate the Python golden file |
+| `npm run lint` / `typecheck` / `format:check` | Static checks                     |
+| `npm run build`                               | Production build                  |
 
-```bash
-npm run test
-```
+## Limitations
 
-### 3. Start Web Dev Server
+- **Rates are defaults, not live.** Bank rates come from `engine/src/config/default-rates.json`. Update them before relying on any result.
+- **Sign-in is a local demo.** Login uses a mock OTP and `localStorage` (ADR 006). There is no real account system or server.
+- **Backend is a scaffold.** `backend/` has Django apps with empty models and views, plus a Docker Compose file for Postgres and Redis. Nothing uses them yet.
+- **Not validated against bank calculators.** Banks differ in day-count and rounding, so small differences are expected.
+- **Not financial advice.** Tax rules are simplified to slab rates and equity capital gains. Check with a qualified adviser.
 
-```bash
-npm run dev
-```
+## Roadmap
 
-Open `http://localhost:5173` in your browser.
-
-### 4. Monorepo Scripts
-
-- `npm run dev`: Start web frontend in development mode
-- `npm run build`: Build all workspaces (`engine` and `web`)
-- `npm run test`: Run calculation engine tests with Vitest
-- `npm run typecheck`: Run TypeScript compiler checks across all workspaces
-- `npm run lint`: Run ESLint across packages
-- `npm run format`: Format source files with Prettier
-
-### 5. Backend (Phase 4 Placeholder)
-
-To spin up local Postgres and Redis:
-
-```bash
-cd backend
-docker compose up -d
-```
-
----
-
-## Key Architectural Rules
-
-1. **Engine as Single Source of Truth**: All mathematical equations, compounding models, and tax rules reside in `engine/`. The frontend and backend never re-implement calculation logic.
-2. **Versioned Data-Driven Rules**: Tax regimes (pre/post Finance Act 2024), cess, and instrument rules are defined in timestamped JSON configuration files (`tax-rules.json`, `instrument-rules.json`).
-3. **Web-Only Architecture**: Responsive web application designed with a 1440px desktop ceiling. No mobile apps or mobile tab navigation.
-4. **Fair Comparison**: All instrument projections apply identical investor cash flows (lumpsum plus stepped-up monthly investment).
-5. **Real Returns**: "Real" purchasing power accounts for cumulative inflation and discounts future rupee values back to today's purchasing power.
+1. Wire a real rates endpoint into the Django backend, with tests in CI.
+2. Compare numbers against published bank calculators.
+3. Web component tests and a browser smoke test.

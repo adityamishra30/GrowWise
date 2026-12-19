@@ -9,12 +9,7 @@ export interface CtaBannerProps {
 }
 
 /** Closing call to action, repeated at the foot of every calculator. */
-export const CtaBanner: React.FC<CtaBannerProps> = ({
-  title,
-  description,
-  to,
-  actionLabel,
-}) => (
+export const CtaBanner: React.FC<CtaBannerProps> = ({ title, description, to, actionLabel }) => (
   <div className="flex flex-col items-center justify-between gap-5 rounded-card bg-primary p-6 text-white shadow-lg sm:flex-row sm:p-8">
     <div className="space-y-1.5 text-center sm:text-left">
       <h4 className="text-base font-bold text-white">{title}</h4>

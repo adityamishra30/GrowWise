@@ -65,7 +65,7 @@ export function calculateMonthlyXIRR(
     const mid = (low + high) / 2;
     const fMid = f(mid);
 
-    if (Math.abs(fMid) < 1e-9 || (high - low) < 1e-12) {
+    if (Math.abs(fMid) < 1e-9 || high - low < 1e-12) {
       return Math.pow(1 + mid, 12) - 1;
     }
 

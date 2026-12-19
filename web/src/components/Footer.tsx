@@ -23,7 +23,8 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="text-sm text-muted leading-relaxed max-w-sm">
-              Transparent, tax-aware, and inflation-adjusted wealth intelligence for Indian investors. Eliminating speculative gamification through mathematical honesty.
+              Transparent, tax-aware, and inflation-adjusted wealth intelligence for Indian
+              investors. Eliminating speculative gamification through mathematical honesty.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -70,7 +71,6 @@ export const Footer: React.FC = () => {
                   Equity Lumpsum Mutual Funds
                 </Link>
               </li>
-
             </ul>
           </div>
 
@@ -81,7 +81,10 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-sm text-muted">
               <li>
-                <Link to="/compare" className="hover:text-body font-medium text-primary dark:text-indigo-400 inline-flex items-center gap-1 transition-colors">
+                <Link
+                  to="/compare"
+                  className="hover:text-body font-medium text-primary dark:text-indigo-400 inline-flex items-center gap-1 transition-colors"
+                >
                   <span>Master Comparator</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -151,7 +154,10 @@ export const Footer: React.FC = () => {
             <span>Statutory Educational Disclaimer</span>
           </div>
           <p className="text-xs text-muted leading-relaxed">
-            GrowWise is an educational tool, not a SEBI-registered advisor. Calculations are illustrative. Rates are illustrative defaults unless marked as notified (e.g. PPF). Market investments are subject to risk. Past performance does not guarantee future returns. Verify with a qualified financial advisor before investing.
+            GrowWise is an educational tool, not a SEBI-registered advisor. Calculations are
+            illustrative. Rates are illustrative defaults unless marked as notified (e.g. PPF).
+            Market investments are subject to risk. Past performance does not guarantee future
+            returns. Verify with a qualified financial advisor before investing.
           </p>
         </div>
 

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { loadUserPreferences } from "../../lib/preferences";
 import {
   LineChart,
   Sliders,
@@ -51,14 +52,15 @@ const FAQS = [
 
 export const SipCalculator: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   const [monthly, setMonthly] = useState<number>(10000);
   const [rate, setRate] = useState<number>(defaults.rates.sip);
   const [years, setYears] = useState<number>(10);
   const [stepUp, setStepUp] = useState<number>(10);
   const [planType, setPlanType] = useState<"direct" | "regular">("direct");
-  const [taxSlab, setTaxSlab] = useState<number>(0.3);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [taxSlab, setTaxSlab] = useState<number>(savedPrefs.taxSlab);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
 
   const expenseRatio =
     planType === "direct"

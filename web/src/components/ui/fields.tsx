@@ -386,9 +386,7 @@ export function SegmentedField<T extends string>({
             aria-pressed={value === opt.value}
             onClick={() => onChange(opt.value)}
             className={`rounded px-2 py-1.5 text-xs font-semibold transition-colors ${
-              value === opt.value
-                ? "bg-card text-body shadow-xs"
-                : "text-muted hover:text-body"
+              value === opt.value ? "bg-card text-body shadow-xs" : "text-muted hover:text-body"
             }`}
           >
             {opt.label}

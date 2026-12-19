@@ -92,7 +92,8 @@ export function runEquityModel(options: EquityModelOptions): CalculationResult {
     warnings: [],
   };
 
-  let scenarioBands: { conservative: MonthlyDataPoint[]; optimistic: MonthlyDataPoint[] } | undefined;
+  let scenarioBands:
+    { conservative: MonthlyDataPoint[]; optimistic: MonthlyDataPoint[] } | undefined;
 
   if (generateScenarioBands) {
     const consRate = (annualRatePct + scenarioSpread.conservative - expenseRatioPct) / 100;
@@ -179,8 +180,7 @@ function computeEquitySeries(params: ComputeEquitySeriesParams): MonthlyDataPoin
     let postTaxValue = headlineValue;
     if (applyTax) {
       const taxableLtcg = Math.max(0, ltcgGains - taxRules.equityLtcgExemptionLimit);
-      const baseTax =
-        taxableLtcg * taxRules.equityLtcgRate + stcgGains * taxRules.equityStcgRate;
+      const baseTax = taxableLtcg * taxRules.equityLtcgRate + stcgGains * taxRules.equityStcgRate;
       const totalTax = baseTax * (1 + taxRules.cessRate);
       postTaxValue = headlineValue - totalTax;
     }

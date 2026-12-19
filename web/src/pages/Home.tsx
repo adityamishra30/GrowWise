@@ -15,7 +15,16 @@ import {
   ChevronRight,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { compare, getDefaultRates, formatCompactINR } from "@growwise/engine";
+import {
+  ResponsiveContainer,
+  LineChart as RechartsLineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+import { compare, fd, getDefaultRates, formatCompactINR, formatINR } from "@growwise/engine";
 import {
   AmountField,
   Badge,
@@ -48,24 +57,6 @@ interface Benchmark {
   dotClassName: string;
   valueClassName?: string;
 }
-
-const BENCHMARKS: readonly Benchmark[] = [
-  { label: "Bank FD:", value: "7.10% avg", dotClassName: "bg-instrument-fd" },
-  { label: "Bank RD:", value: "6.80% avg", dotClassName: "bg-instrument-rd" },
-  { label: "Govt PPF:", value: "7.10% (EEE)", dotClassName: "bg-instrument-ppf" },
-  {
-    label: "Equity SIP:",
-    value: "12.0% est",
-    dotClassName: "bg-instrument-sip",
-    valueClassName: "text-emerald-600 dark:text-emerald-400",
-  },
-  {
-    label: "Inflation (CPI):",
-    value: "6.00%",
-    dotClassName: "bg-red-500",
-    valueClassName: "text-red-600 dark:text-red-400",
-  },
-] as const;
 
 interface FrictionPoint {
   icon: LucideIcon;
@@ -255,6 +246,107 @@ export const Home: React.FC = () => {
   }`;
   const sipHint = `${formatRealReturn(sipRealReturn)} real/yr • +${formatCompactINR(gap)} real gap`;
 
+  const benchmarks = useMemo<Benchmark[]>(
+    () => [
+      {
+        label: "Bank FD:",
+        value: `${defaults.rates.fd.toFixed(2)}% avg`,
+        dotClassName: "bg-instrument-fd",
+      },
+      {
+        label: "Bank RD:",
+        value: `${defaults.rates.rd.toFixed(2)}% avg`,
+        dotClassName: "bg-instrument-rd",
+      },
+      {
+        label: "Govt PPF:",
+        value: `${defaults.rates.ppf.toFixed(2)}% (EEE)`,
+        dotClassName: "bg-instrument-ppf",
+      },
+      {
+        label: "Equity SIP:",
+        value: `${defaults.rates.sip.toFixed(1)}% est`,
+        dotClassName: "bg-instrument-sip",
+        valueClassName: "text-emerald-600 dark:text-emerald-400",
+      },
+      {
+        label: "Inflation (CPI):",
+        value: `${defaults.inflation.toFixed(2)}%`,
+        dotClassName: "bg-red-500",
+        valueClassName: "text-red-600 dark:text-red-400",
+      },
+    ],
+    [defaults]
+  );
+
+  // Live data for hero sparkline (annual points)
+  const heroSparkData = useMemo(() => {
+    const sipSeries = heroResult.results.sip?.series ?? [];
+    const fdSeries = heroResult.results.fd?.series ?? [];
+    const points = [];
+    for (let y = 0; y <= heroYears; y++) {
+      const idx = y * 12;
+      points.push({
+        label: `Y${y}`,
+        invested: sipSeries[idx]?.realInvested ?? 0,
+        fd: fdSeries[idx]?.realValue ?? 0,
+        sip: sipSeries[idx]?.realValue ?? 0,
+      });
+    }
+    return points;
+  }, [heroResult, heroYears]);
+
+  // Live 10-year Growth Race preview (₹10,000/mo, 30% slab, default rates)
+  const previewResult = useMemo(() => {
+    return compare({
+      initialLumpsum: 0,
+      monthlyDeposit: 10000,
+      tenureMonths: 120,
+      stepUpPercentage: 0,
+      annualInflationRate: defaults.inflation,
+      investorTaxSlabRate: 0.3,
+      selectedInstruments: ["fd", "rd", "ppf", "sip"],
+    });
+  }, [defaults.inflation]);
+
+  const previewChartData = useMemo(() => {
+    const fdS = previewResult.results.fd?.series ?? [];
+    const rdS = previewResult.results.rd?.series ?? [];
+    const ppfS = previewResult.results.ppf?.series ?? [];
+    const sipS = previewResult.results.sip?.series ?? [];
+    const pick = (pt?: { headlineValue: number; realValue: number }) =>
+      !pt ? 0 : previewMode === "real" ? pt.realValue : pt.headlineValue;
+    const rows = [];
+    for (let y = 0; y <= 10; y++) {
+      const idx = y * 12;
+      rows.push({
+        label: y === 0 ? "Start" : `Yr ${y}`,
+        invested: sipS[idx]?.invested ?? 0,
+        fd: pick(fdS[idx]),
+        rd: pick(rdS[idx]),
+        ppf: pick(ppfS[idx]),
+        sip: pick(sipS[idx]),
+      });
+    }
+    return rows;
+  }, [previewResult, previewMode]);
+
+  // Live FD "Real Return Trap" waterfall (₹10L lumpsum, 10 years, 30% slab)
+  const fdTrapResult = useMemo(() => {
+    return fd({
+      initialLumpsum: 1000000,
+      monthlyDeposit: 0,
+      tenureMonths: 120,
+      annualRate: defaults.rates.fd,
+      investorTaxSlabRate: 0.3,
+      annualInflationRate: defaults.inflation,
+    });
+  }, [defaults.rates.fd, defaults.inflation]);
+
+  const fdTrapLoss = Math.max(0, 1000000 - fdTrapResult.summary.realValue);
+  const fdTrapTaxDragPct =
+    (fdTrapResult.summary.headlineXirr - fdTrapResult.summary.postTaxXirr) * 100;
+
   return (
     <div className="space-y-16 pb-20 sm:space-y-24">
       {/* ================= 1. HERO SECTION ================= */}
@@ -391,20 +483,42 @@ export const Home: React.FC = () => {
                   />
                 </div>
 
-                {/* Mini Divergence SVG Sparkline */}
+                {/* Mini Divergence Sparkline (Engine-driven) */}
                 <div className="pt-1">
-                  <svg className="h-10 w-full overflow-visible" fill="none" viewBox="0 0 300 40">
-                    <path
-                      d="M0,32 Q150,26 300,20"
-                      stroke="#94A3B8"
-                      strokeDasharray="3 3"
-                      strokeWidth="1.5"
-                    ></path>
-                    <path d="M0,32 Q150,30 300,28" stroke="#2563EB" strokeWidth="2"></path>
-                    <path d="M0,32 Q150,18 300,6" stroke="#16A34A" strokeWidth="2.5"></path>
-                    <circle cx="300" cy="28" fill="#2563EB" r="3"></circle>
-                    <circle cx="300" cy="6" fill="#16A34A" r="3.5"></circle>
-                  </svg>
+                  <div className="h-14 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <RechartsLineChart
+                        data={heroSparkData}
+                        margin={{ top: 4, right: 6, left: 6, bottom: 2 }}
+                      >
+                        <Line
+                          type="monotone"
+                          dataKey="invested"
+                          stroke="#94A3B8"
+                          strokeDasharray="3 3"
+                          strokeWidth={1.25}
+                          dot={false}
+                          isAnimationActive={false}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="fd"
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                          dot={false}
+                          isAnimationActive={false}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="sip"
+                          stroke="#16A34A"
+                          strokeWidth={2.5}
+                          dot={false}
+                          isAnimationActive={false}
+                        />
+                      </RechartsLineChart>
+                    </ResponsiveContainer>
+                  </div>
                   <div className="flex justify-between pt-0.5 text-[10px] text-muted">
                     <span>Year 0</span>
                     <span>Year {Math.round(heroYears / 2)}</span>
@@ -438,7 +552,7 @@ export const Home: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              {BENCHMARKS.map((benchmark) => (
+              {benchmarks.map((benchmark) => (
                 <div
                   key={benchmark.label}
                   className="flex items-center gap-1.5 rounded-pill border border-border bg-card px-3 py-1 shadow-xs"
@@ -495,9 +609,10 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Trajectory Canvas (8 cols) */}
             <div className="space-y-4 lg:col-span-8">
-              <div className="flex items-center justify-between text-xs text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                 <span>
-                  Illustration: ₹10,000/mo SIP or ₹12L Initial in Safe Assets (10-Year Horizon)
+                  Illustration: ₹10,000/mo across every instrument (10-Year Horizon, 30% tax slab,{" "}
+                  {defaults.inflation.toFixed(1)}% CPI)
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
@@ -515,127 +630,107 @@ export const Home: React.FC = () => {
                 </div>
               </div>
 
-              {/* Graphic SVG Trajectory */}
-              <div className="relative flex h-64 w-full select-none flex-col justify-between rounded-xl bg-page p-4 sm:h-72">
-                <div className="flex justify-between border-b border-border/50 pb-1 text-[10px] text-muted">
-                  <span>₹25 Lakh</span>
-                  <span>
-                    {previewMode === "real" ? "Real Purchasing Power" : "Gross Headline Corpus"}
-                  </span>
-                </div>
-                <div className="flex justify-between border-b border-border/50 pb-1 text-[10px] text-muted">
-                  <span>₹18 Lakh</span>
-                </div>
-                <div className="flex justify-between border-b border-border/50 pb-1 text-[10px] text-muted">
-                  <span>₹12 Lakh (Invested Baseline)</span>
-                </div>
-                <div className="flex justify-between text-[10px] text-muted">
-                  <span>₹0</span>
-                </div>
-
-                <svg
-                  className="absolute inset-0 h-full w-full overflow-visible p-4"
-                  fill="none"
-                  viewBox="0 0 600 220"
-                >
-                  {/* Baseline: Invested */}
-                  <line
-                    stroke="#94A3B8"
-                    strokeDasharray="4 4"
-                    strokeWidth="1.5"
-                    x1="20"
-                    x2="560"
-                    y1="130"
-                    y2="130"
-                  ></line>
-
-                  {previewMode === "real" ? (
-                    <>
-                      {/* FD Line (dips below baseline due to tax + inflation) */}
-                      <path
-                        d="M20,130 C150,138 350,150 560,158"
-                        stroke="#2563EB"
-                        strokeWidth="2.5"
-                      ></path>
-                      {/* RD Line */}
-                      <path
-                        d="M20,130 C150,140 350,154 560,164"
-                        stroke="#0D9488"
-                        strokeDasharray="4 2"
-                        strokeWidth="2"
-                      ></path>
-                      {/* PPF Line (preserves purchasing power) */}
-                      <path
-                        d="M20,130 C150,128 350,124 560,120"
-                        stroke="#7C3AED"
-                        strokeWidth="2.5"
-                      ></path>
-                      {/* Equity SIP Line (accelerates above baseline) */}
-                      <path
-                        d="M20,130 C150,115 350,75 560,35"
-                        stroke="#16A34A"
-                        strokeWidth="3.5"
-                      ></path>
-
-                      <circle cx="560" cy="35" fill="#16A34A" r="5"></circle>
-                      <circle cx="560" cy="120" fill="#7C3AED" r="4"></circle>
-                      <circle cx="560" cy="158" fill="#2563EB" r="4"></circle>
-
-                      <text fill="#16A34A" fontSize="11" fontWeight="700" x="510" y="24">
-                        SIP: ₹14.65L Real
-                      </text>
-                      <text fill="#7C3AED" fontSize="10" fontWeight="600" x="510" y="112">
-                        PPF: ₹13.09L
-                      </text>
-                      <text fill="#2563EB" fontSize="10" fontWeight="600" x="510" y="176">
-                        FD: ₹10.16L
-                      </text>
-                    </>
-                  ) : (
-                    <>
-                      {/* Nominal Lines */}
-                      <path
-                        d="M20,130 C150,110 350,85 560,65"
-                        stroke="#2563EB"
-                        strokeWidth="2.5"
-                      ></path>
-                      <path
-                        d="M20,130 C150,112 350,90 560,70"
-                        stroke="#0D9488"
-                        strokeDasharray="4 2"
-                        strokeWidth="2"
-                      ></path>
-                      <path
-                        d="M20,130 C150,105 350,70 560,45"
-                        stroke="#7C3AED"
-                        strokeWidth="2.5"
-                      ></path>
-                      <path
-                        d="M20,130 C150,95 350,50 560,18"
-                        stroke="#16A34A"
-                        strokeWidth="3.5"
-                      ></path>
-
-                      <text fill="#16A34A" fontSize="11" fontWeight="700" x="500" y="14">
-                        SIP: ₹26.2L Gross
-                      </text>
-                      <text fill="#7C3AED" fontSize="10" fontWeight="600" x="500" y="40">
-                        PPF: ₹23.4L
-                      </text>
-                      <text fill="#2563EB" fontSize="10" fontWeight="600" x="500" y="60">
-                        FD: ₹18.2L
-                      </text>
-                    </>
-                  )}
-                </svg>
+              {/* Live Engine-Driven Recharts Trajectory */}
+              <div className="h-64 w-full rounded-xl bg-page p-3 sm:h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RechartsLineChart
+                    data={previewChartData}
+                    margin={{ top: 10, right: 16, left: 4, bottom: 4 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
+                    <XAxis
+                      dataKey="label"
+                      stroke="#94A3B8"
+                      tick={{ fontSize: 11, fill: "#64748b" }}
+                    />
+                    <YAxis
+                      stroke="#94A3B8"
+                      tick={{ fontSize: 11, fill: "#64748b" }}
+                      tickFormatter={(val: number) => formatCompactINR(val)}
+                      width={68}
+                    />
+                    <Tooltip
+                      formatter={(val: number, name: string) => [
+                        formatINR(Math.round(val)),
+                        name === "invested" ? "Total Invested" : name.toUpperCase(),
+                      ]}
+                      contentStyle={{
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        backgroundColor: "#0F172A",
+                        color: "#FFFFFF",
+                        border: "none",
+                      }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="invested"
+                      name="invested"
+                      stroke="#94A3B8"
+                      strokeDasharray="4 4"
+                      strokeWidth={1.5}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="fd"
+                      name="fd"
+                      stroke="#2563EB"
+                      strokeWidth={2.25}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="rd"
+                      name="rd"
+                      stroke="#0D9488"
+                      strokeDasharray="4 2"
+                      strokeWidth={2}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="ppf"
+                      name="ppf"
+                      stroke="#7C3AED"
+                      strokeWidth={2.25}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="sip"
+                      name="sip"
+                      stroke="#16A34A"
+                      strokeWidth={3}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                  </RechartsLineChart>
+                </ResponsiveContainer>
               </div>
 
-              <div className="flex justify-between px-2 text-xs text-muted">
-                <span>Year 1</span>
-                <span>Year 3</span>
-                <span>Year 5</span>
-                <span>Year 7</span>
-                <span>Year 10 (Maturity Horizon)</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-muted tabular-nums">
+                <span>
+                  {previewMode === "real" ? "Real value at Year 10:" : "Headline value at Year 10:"}
+                </span>
+                <div className="flex flex-wrap gap-3 font-semibold">
+                  <span className="text-instrument-sip">
+                    SIP: {formatCompactINR(previewChartData[10]?.sip ?? 0)}
+                  </span>
+                  <span className="text-instrument-ppf">
+                    PPF: {formatCompactINR(previewChartData[10]?.ppf ?? 0)}
+                  </span>
+                  <span className="text-instrument-fd">
+                    FD: {formatCompactINR(previewChartData[10]?.fd ?? 0)}
+                  </span>
+                  <span className="text-instrument-rd">
+                    RD: {formatCompactINR(previewChartData[10]?.rd ?? 0)}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -652,31 +747,37 @@ export const Home: React.FC = () => {
 
               <div className="space-y-2 rounded-control border border-border bg-page p-4 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-muted">Nominal FD Interest:</span>
-                  <span className="font-bold tabular-nums text-body">+7.10%</span>
+                  <span className="text-muted">Effective FD Yield (p.a.):</span>
+                  <span className="font-bold tabular-nums text-body">
+                    +{(fdTrapResult.summary.headlineXirr * 100).toFixed(2)}%
+                  </span>
                 </div>
                 <div className="flex items-center justify-between text-red-600">
                   <span>Tax Drag (30% + 4% Cess):</span>
-                  <span className="font-bold tabular-nums">-2.22%</span>
+                  <span className="font-bold tabular-nums">-{fdTrapTaxDragPct.toFixed(2)}%</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-border pb-2">
                   <span className="font-medium text-muted">Post-Tax Nominal Yield:</span>
-                  <span className="font-bold tabular-nums text-body">4.88%</span>
+                  <span className="font-bold tabular-nums text-body">
+                    {(fdTrapResult.summary.postTaxXirr * 100).toFixed(2)}%
+                  </span>
                 </div>
                 <div className="flex items-center justify-between text-red-600">
                   <span>Inflation Benchmark (CPI):</span>
-                  <span className="font-bold tabular-nums">-6.00%</span>
+                  <span className="font-bold tabular-nums">-{defaults.inflation.toFixed(2)}%</span>
                 </div>
                 <div className="flex items-center justify-between rounded border border-border bg-card p-2 pt-1.5 text-xs font-bold text-red-600">
                   <span>Net Real Purchasing Power:</span>
-                  <span className="tabular-nums">-1.06% / yr</span>
+                  <span className="tabular-nums">
+                    {formatRealReturn(fdTrapResult.summary.realReturn)} / yr
+                  </span>
                 </div>
               </div>
 
               <p className="text-xs leading-relaxed text-muted">
-                In 10 years, parking ₹10 Lakhs in an ordinary fixed deposit at the 30% tax slab
-                reduces your real purchasing capacity by roughly <strong>₹1,84,000</strong> compared
-                to day one.
+                In 10 years, parking ₹10 Lakhs in an ordinary fixed deposit at{" "}
+                {defaults.rates.fd.toFixed(1)}% (30% tax slab) reduces your real purchasing capacity
+                by <strong>{formatINR(Math.round(fdTrapLoss))}</strong> compared to day one.
               </p>
 
               <Link

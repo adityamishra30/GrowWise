@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import { loadUserPreferences } from "../lib/preferences";
 import {
   ComposedChart,
   Line,
@@ -68,6 +69,7 @@ function readNumberParam(
 export const Compare: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
 
   // 1. Initialize State from URL query params or defaults
   const [lumpsum, setLumpsum] = useState<number>(() =>
@@ -88,15 +90,16 @@ export const Compare: React.FC = () => {
   );
 
   const [taxSlab, setTaxSlab] = useState<number>(() =>
-    readNumberParam(searchParams, "taxSlab", 0.3, 0, 1)
+    readNumberParam(searchParams, "taxSlab", savedPrefs.taxSlab, 0, 1)
   );
 
   const [inflation, setInflation] = useState<number>(() =>
-    readNumberParam(searchParams, "inflation", defaults.inflation, -50, 100)
+    readNumberParam(searchParams, "inflation", savedPrefs.inflation, -50, 100)
   );
 
   const [isSenior, setIsSenior] = useState<boolean>(() => {
-    return searchParams.get("senior") === "true";
+    const param = searchParams.get("senior");
+    return param !== null ? param === "true" : savedPrefs.isSenior;
   });
 
   const [selectedInstruments, setSelectedInstruments] = useState<string[]>(() => {
@@ -225,8 +228,20 @@ export const Compare: React.FC = () => {
       // Scenario range for SIP (conservative to optimistic)
       const consPt = sipBands?.conservative[monthIdx];
       const optPt = sipBands?.optimistic[monthIdx];
-      const consVal = consPt ? (viewMode === "nominal" ? consPt.headlineValue : viewMode === "taxed" ? consPt.postTaxValue : consPt.realValue) : 0;
-      const optVal = optPt ? (viewMode === "nominal" ? optPt.headlineValue : viewMode === "taxed" ? optPt.postTaxValue : optPt.realValue) : 0;
+      const consVal = consPt
+        ? viewMode === "nominal"
+          ? consPt.headlineValue
+          : viewMode === "taxed"
+            ? consPt.postTaxValue
+            : consPt.realValue
+        : 0;
+      const optVal = optPt
+        ? viewMode === "nominal"
+          ? optPt.headlineValue
+          : viewMode === "taxed"
+            ? optPt.postTaxValue
+            : optPt.realValue
+        : 0;
 
       data.push({
         year: y,
@@ -359,7 +374,8 @@ export const Compare: React.FC = () => {
             Master Comparator
           </h1>
           <p className="text-sm text-muted mt-1">
-            Compare FD, RD, SIP, and PPF on one interactive graph with unified cash flows, post-tax deductions, and CPI deflation.
+            Compare FD, RD, SIP, and PPF on one interactive graph with unified cash flows, post-tax
+            deductions, and CPI deflation.
           </p>
         </div>
 
@@ -438,7 +454,9 @@ export const Compare: React.FC = () => {
                   Initial Lumpsum (Month 0)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-2.5 top-1.5 text-xs text-muted font-semibold">₹</span>
+                  <span className="absolute left-2.5 top-1.5 text-xs text-muted font-semibold">
+                    ₹
+                  </span>
                   <input
                     id="lumpsum-input"
                     type="text"
@@ -483,7 +501,9 @@ export const Compare: React.FC = () => {
                   Monthly Contribution
                 </label>
                 <div className="relative">
-                  <span className="absolute left-2.5 top-1.5 text-xs text-muted font-semibold">₹</span>
+                  <span className="absolute left-2.5 top-1.5 text-xs text-muted font-semibold">
+                    ₹
+                  </span>
                   <input
                     id="monthly-input"
                     type="text"
@@ -723,7 +743,8 @@ export const Compare: React.FC = () => {
                   </div>
                 </div>
                 <div className="mt-2 p-2 rounded bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-800 dark:text-amber-300 leading-tight">
-                  PPF has an annual statutory cap of ₹1,50,000 and 15-year tenure lock-in. Excess deposits are rejected.
+                  PPF has an annual statutory cap of ₹1,50,000 and 15-year tenure lock-in. Excess
+                  deposits are rejected.
                 </div>
               </div>
             </div>
@@ -767,16 +788,15 @@ export const Compare: React.FC = () => {
                 <option value={0.3}>30% Slab + 4% Cess (31.20% Effective)</option>
               </select>
               <p className="text-[10px] text-muted leading-relaxed">
-                Applies to Bank FD and RD interest. Equity mutual funds follow Section 112A rules (12.5% LTCG above ₹1.25L).
+                Applies to Bank FD and RD interest. Equity mutual funds follow Section 112A rules
+                (12.5% LTCG above ₹1.25L).
               </p>
             </div>
 
             {/* Inflation Slider */}
             <div className="space-y-1.5 pt-2 border-t border-border">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-body">
-                  Long-Term Inflation (CPI)
-                </label>
+                <label className="text-xs font-semibold text-body">Long-Term Inflation (CPI)</label>
                 <span className="text-xs font-bold text-red-600 dark:text-red-400 tabular-nums">
                   {inflation.toFixed(1)}% / yr
                 </span>
@@ -796,7 +816,8 @@ export const Compare: React.FC = () => {
                 <span>12% (High drag)</span>
               </div>
               <p className="text-[10px] text-muted leading-relaxed">
-                Discounts headline returns to compute true purchasing power in today's rupee terms: <code>Real = Post-Tax / (1 + i)^t</code>.
+                Discounts headline returns to compute true purchasing power in today's rupee terms:{" "}
+                <code>Real = Post-Tax / (1 + i)^t</code>.
               </p>
             </div>
 
@@ -857,7 +878,9 @@ export const Compare: React.FC = () => {
             <div className="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-emerald-800/80 sm:pl-5 shrink-0">
               <span className="text-[11px] text-emerald-300 font-medium">Net Real XIRR</span>
               <span className="text-lg font-extrabold text-white tabular-nums">
-                {bestInstResult ? `${(bestInstResult.summary.realReturn * 100).toFixed(1)}% / yr` : "N/A"}
+                {bestInstResult
+                  ? `${(bestInstResult.summary.realReturn * 100).toFixed(1)}% / yr`
+                  : "N/A"}
               </span>
             </div>
           </div>
@@ -963,7 +986,15 @@ export const Compare: React.FC = () => {
                     tickFormatter={(val) => formatCompactINR(val)}
                     width={65}
                   />
-                  <Tooltip content={<CustomChartTooltip viewMode={viewMode} inflation={inflation} taxSlab={taxSlab} />} />
+                  <Tooltip
+                    content={
+                      <CustomChartTooltip
+                        viewMode={viewMode}
+                        inflation={inflation}
+                        taxSlab={taxSlab}
+                      />
+                    }
+                  />
 
                   {/* Shaded SIP Scenario Dispersion Band */}
                   {selectedInstruments.includes("sip") && (
@@ -1042,7 +1073,11 @@ export const Compare: React.FC = () => {
             <div className="p-3.5 rounded-control bg-amber-500/10 border border-amber-500/20 text-body flex items-start gap-2.5">
               <Info className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
               <div className="text-xs text-muted leading-relaxed">
-                <strong className="text-body font-semibold">SEBI Statutory Notice:</strong> Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. 12% is an editable illustrative assumption and is not a promised or guaranteed return. Equity market returns may fluctuate and can be negative in the short term.
+                <strong className="text-body font-semibold">SEBI Statutory Notice:</strong> Mutual
+                fund investments are subject to market risks. Read all scheme-related documents
+                carefully. 12% is an editable illustrative assumption and is not a promised or
+                guaranteed return. Equity market returns may fluctuate and can be negative in the
+                short term.
               </div>
             </div>
           </div>
@@ -1057,7 +1092,8 @@ export const Compare: React.FC = () => {
             </div>
 
             <p className="text-sm text-body leading-relaxed">
-              In today&apos;s purchasing power, <strong className="font-bold">{bestInstResult?.label}</strong> delivers{" "}
+              In today&apos;s purchasing power,{" "}
+              <strong className="font-bold">{bestInstResult?.label}</strong> delivers{" "}
               <strong className="text-emerald-600 dark:text-emerald-400 font-bold tabular-nums">
                 {formatINR(Math.round(verdict.bestRealValue))}
               </strong>{" "}
@@ -1070,15 +1106,20 @@ export const Compare: React.FC = () => {
 
             {verdict.instrumentsLosingPurchasingPower.length > 0 && (
               <p className="text-xs text-red-600 dark:text-red-400 font-medium">
-                Note: {verdict.instrumentsLosingPurchasingPower.map((i) => calculationResult.results[i]?.label).join(", ")}{" "}
-                fail to beat inflation after accounting for your {taxSlab * 100}% tax slab, resulting in negative real returns against inflation.
+                Note:{" "}
+                {verdict.instrumentsLosingPurchasingPower
+                  .map((i) => calculationResult.results[i]?.label)
+                  .join(", ")}{" "}
+                fail to beat inflation after accounting for your {taxSlab * 100}% tax slab,
+                resulting in negative real returns against inflation.
               </p>
             )}
 
             <div className="pt-2 text-xs text-muted flex items-center gap-1.5 border-t border-border">
               <Info className="w-3.5 h-3.5 text-muted shrink-0" />
               <span>
-                Short horizons (&lt; 3 years): Volatility makes debt/FD preferable. For horizons &gt; 7 years, equity provides superior inflation hedging.
+                Short horizons (&lt; 3 years): Volatility makes debt/FD preferable. For horizons
+                &gt; 7 years, equity provides superior inflation hedging.
               </span>
             </div>
           </div>
@@ -1116,7 +1157,11 @@ export const Compare: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 text-xs font-semibold text-primary dark:text-indigo-400">
                 <span>{tableExpanded ? "Collapse" : "Expand Table"}</span>
-                {tableExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                {tableExpanded ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
               </div>
             </button>
 
@@ -1130,16 +1175,24 @@ export const Compare: React.FC = () => {
                         <th className="py-2.5 px-3">Timeline</th>
                         <th className="py-2.5 px-3">Invested Principal</th>
                         {selectedInstruments.includes("fd") && (
-                          <th className="py-2.5 px-3 text-instrument-fd">FD ({viewMode.toUpperCase()})</th>
+                          <th className="py-2.5 px-3 text-instrument-fd">
+                            FD ({viewMode.toUpperCase()})
+                          </th>
                         )}
                         {selectedInstruments.includes("rd") && (
-                          <th className="py-2.5 px-3 text-instrument-rd">RD ({viewMode.toUpperCase()})</th>
+                          <th className="py-2.5 px-3 text-instrument-rd">
+                            RD ({viewMode.toUpperCase()})
+                          </th>
                         )}
                         {selectedInstruments.includes("sip") && (
-                          <th className="py-2.5 px-3 text-instrument-sip">SIP ({viewMode.toUpperCase()})</th>
+                          <th className="py-2.5 px-3 text-instrument-sip">
+                            SIP ({viewMode.toUpperCase()})
+                          </th>
                         )}
                         {selectedInstruments.includes("ppf") && (
-                          <th className="py-2.5 px-3 text-instrument-ppf">PPF ({viewMode.toUpperCase()})</th>
+                          <th className="py-2.5 px-3 text-instrument-ppf">
+                            PPF ({viewMode.toUpperCase()})
+                          </th>
                         )}
                       </tr>
                     </thead>
@@ -1147,7 +1200,9 @@ export const Compare: React.FC = () => {
                       {chartData.map((row) => (
                         <tr key={row.year} className="hover:bg-page transition-colors">
                           <td className="py-2 px-3 font-semibold">{row.label}</td>
-                          <td className="py-2 px-3 text-muted">{formatINR(Math.round(row.invested))}</td>
+                          <td className="py-2 px-3 text-muted">
+                            {formatINR(Math.round(row.invested))}
+                          </td>
                           {selectedInstruments.includes("fd") && (
                             <td className="py-2 px-3">{formatINR(Math.round(row.fd))}</td>
                           )}
@@ -1197,7 +1252,9 @@ export const Compare: React.FC = () => {
                           <td className="p-3">Open-ended (No statutory lock-in)</td>
                           <td className="p-3">12.5% LTCG above ₹1.25L exemption; STCG @ 20%</td>
                           <td className="p-3 text-right font-bold text-green-600 tabular-nums">
-                            {calculationResult.results.sip ? `${(calculationResult.results.sip.summary.realReturn * 100).toFixed(1)}% / yr` : "N/A"}
+                            {calculationResult.results.sip
+                              ? `${(calculationResult.results.sip.summary.realReturn * 100).toFixed(1)}% / yr`
+                              : "N/A"}
                           </td>
                         </tr>
                         <tr>
@@ -1210,7 +1267,9 @@ export const Compare: React.FC = () => {
                           <td className="p-3">15 Years mandatory</td>
                           <td className="p-3">Exempt-Exempt-Exempt (EEE); 0% tax friction</td>
                           <td className="p-3 text-right font-bold text-purple-600 tabular-nums">
-                            {calculationResult.results.ppf ? `${(calculationResult.results.ppf.summary.realReturn * 100).toFixed(1)}% / yr` : "N/A"}
+                            {calculationResult.results.ppf
+                              ? `${(calculationResult.results.ppf.summary.realReturn * 100).toFixed(1)}% / yr`
+                              : "N/A"}
                           </td>
                         </tr>
                         <tr>
@@ -1221,9 +1280,13 @@ export const Compare: React.FC = () => {
                             </span>
                           </td>
                           <td className="p-3">7 days to 10 years</td>
-                          <td className="p-3">Taxed at Marginal Slab rate; 10% TDS under Sec 194A</td>
+                          <td className="p-3">
+                            Taxed at Marginal Slab rate; 10% TDS under Sec 194A
+                          </td>
                           <td className="p-3 text-right font-bold text-red-600 tabular-nums">
-                            {calculationResult.results.fd ? `${(calculationResult.results.fd.summary.realReturn * 100).toFixed(1)}% / yr` : "N/A"}
+                            {calculationResult.results.fd
+                              ? `${(calculationResult.results.fd.summary.realReturn * 100).toFixed(1)}% / yr`
+                              : "N/A"}
                           </td>
                         </tr>
                         <tr>
@@ -1234,9 +1297,13 @@ export const Compare: React.FC = () => {
                             </span>
                           </td>
                           <td className="p-3">6 months to 10 years</td>
-                          <td className="p-3">Taxed at Marginal Slab rate; 10% TDS under Sec 194A</td>
+                          <td className="p-3">
+                            Taxed at Marginal Slab rate; 10% TDS under Sec 194A
+                          </td>
                           <td className="p-3 text-right font-bold text-red-600 tabular-nums">
-                            {calculationResult.results.rd ? `${(calculationResult.results.rd.summary.realReturn * 100).toFixed(1)}% / yr` : "N/A"}
+                            {calculationResult.results.rd
+                              ? `${(calculationResult.results.rd.summary.realReturn * 100).toFixed(1)}% / yr`
+                              : "N/A"}
                           </td>
                         </tr>
                       </tbody>
@@ -1264,15 +1331,17 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
   const rule = getInstrumentRule(instrumentId);
 
   const isRealGain = summary.realProfit >= 0;
-  const realColor = isRealGain ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400";
+  const realColor = isRealGain
+    ? "text-emerald-600 dark:text-emerald-400"
+    : "text-red-600 dark:text-red-400";
   const borderColor =
     instrumentId === "fd"
       ? "border-instrument-fd/40"
       : instrumentId === "rd"
-      ? "border-instrument-rd/40"
-      : instrumentId === "sip"
-      ? "border-instrument-sip/40"
-      : "border-instrument-ppf/40";
+        ? "border-instrument-rd/40"
+        : instrumentId === "sip"
+          ? "border-instrument-sip/40"
+          : "border-instrument-ppf/40";
 
   // Calculate percentages for the mini waterfall bar
   const total = summary.headlineValue > 0 ? summary.headlineValue : 1;
@@ -1281,19 +1350,25 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
   const taxPct = Math.max(0, (summary.taxImpact / total) * 100);
 
   return (
-    <div className={`p-5 rounded-card border bg-card shadow-sm space-y-4 ${borderColor} relative overflow-hidden`}>
+    <div
+      className={`p-5 rounded-card border bg-card shadow-sm space-y-4 ${borderColor} relative overflow-hidden`}
+    >
       <div className="flex items-start justify-between">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
-            {rule?.riskLevel === "high" ? "Market Linked" : rule?.riskLevel === "very_low" ? "DICGC Insured" : "Sovereign"}
+            {rule?.riskLevel === "high"
+              ? "Market Linked"
+              : rule?.riskLevel === "very_low"
+                ? "DICGC Insured"
+                : "Sovereign"}
           </span>
           <h4 className="text-base font-bold text-body leading-tight">{label}</h4>
           <span className="text-[11px] text-muted">
             {instrumentId === "ppf"
               ? "EEE 100% Tax-Free"
               : instrumentId === "sip"
-              ? "12.5% LTCG above ₹1.25L"
-              : `Taxed at ${(taxSlab * 100).toFixed(0)}% slab rate`}
+                ? "12.5% LTCG above ₹1.25L"
+                : `Taxed at ${(taxSlab * 100).toFixed(0)}% slab rate`}
           </span>
         </div>
 
@@ -1302,11 +1377,15 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
             rule?.riskLevel === "high"
               ? "bg-red-500/10 text-red-600 border-red-500/20"
               : rule?.riskLevel === "very_low"
-              ? "bg-blue-500/10 text-blue-600 border-blue-500/20"
-              : "bg-purple-500/10 text-purple-600 border-purple-500/20"
+                ? "bg-blue-500/10 text-blue-600 border-blue-500/20"
+                : "bg-purple-500/10 text-purple-600 border-purple-500/20"
           }`}
         >
-          {rule?.riskLevel === "high" ? "High Risk" : rule?.riskLevel === "very_low" ? "Low Risk" : "Sovereign"}
+          {rule?.riskLevel === "high"
+            ? "High Risk"
+            : rule?.riskLevel === "very_low"
+              ? "Low Risk"
+              : "Sovereign"}
         </span>
       </div>
 
@@ -1319,10 +1398,15 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
           <span className="text-xs text-muted font-medium">in today&apos;s money</span>
         </div>
         <div className={`flex items-center gap-1 text-xs font-semibold ${realColor} tabular-nums`}>
-          {isRealGain ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+          {isRealGain ? (
+            <TrendingUp className="w-3.5 h-3.5" />
+          ) : (
+            <TrendingDown className="w-3.5 h-3.5" />
+          )}
           <span>
-            {isRealGain ? "+" : ""}{formatCompactINR(summary.realProfit)} (
-            {(summary.realReturn * 100).toFixed(1)}%/yr real)
+            {isRealGain ? "+" : ""}
+            {formatCompactINR(summary.realProfit)} ({(summary.realReturn * 100).toFixed(1)}%/yr
+            real)
           </span>
         </div>
       </div>
@@ -1335,27 +1419,47 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
         </div>
 
         <div className="w-full h-2 rounded-full overflow-hidden flex bg-border">
-          <div className="h-full bg-slate-500" style={{ width: `${investedPct}%` }} title="Invested"></div>
-          <div className="h-full bg-emerald-500" style={{ width: `${gainPct}%` }} title="Gross Gain"></div>
-          <div className="h-full bg-amber-500" style={{ width: `${taxPct}%` }} title="Tax Drag"></div>
+          <div
+            className="h-full bg-slate-500"
+            style={{ width: `${investedPct}%` }}
+            title="Invested"
+          ></div>
+          <div
+            className="h-full bg-emerald-500"
+            style={{ width: `${gainPct}%` }}
+            title="Gross Gain"
+          ></div>
+          <div
+            className="h-full bg-amber-500"
+            style={{ width: `${taxPct}%` }}
+            title="Tax Drag"
+          ></div>
         </div>
 
         <div className="grid grid-cols-4 gap-1 text-[10px] tabular-nums">
           <div>
             <span className="text-muted block">Invested</span>
-            <strong className="text-body font-semibold">{formatCompactINR(summary.totalInvested)}</strong>
+            <strong className="text-body font-semibold">
+              {formatCompactINR(summary.totalInvested)}
+            </strong>
           </div>
           <div>
             <span className="text-muted block">Gross</span>
-            <strong className="text-emerald-600 dark:text-emerald-400 font-semibold">+{formatCompactINR(summary.headlineProfit)}</strong>
+            <strong className="text-emerald-600 dark:text-emerald-400 font-semibold">
+              +{formatCompactINR(summary.headlineProfit)}
+            </strong>
           </div>
           <div>
             <span className="text-muted block">Tax Drag</span>
-            <strong className="text-amber-600 dark:text-amber-400 font-semibold">-{formatCompactINR(summary.taxImpact)}</strong>
+            <strong className="text-amber-600 dark:text-amber-400 font-semibold">
+              -{formatCompactINR(summary.taxImpact)}
+            </strong>
           </div>
           <div>
             <span className="text-muted block">Real Base</span>
-            <strong className={`font-semibold ${realColor}`}>{formatCompactINR(summary.realValue)}</strong>
+            <strong className={`font-semibold ${realColor}`}>
+              {formatCompactINR(summary.realValue)}
+            </strong>
           </div>
         </div>
       </div>
@@ -1363,10 +1467,16 @@ const InstrumentScorecard: React.FC<ScorecardProps> = ({ result, taxSlab }) => {
       {/* Bottom strip: Headline & Post-Tax */}
       <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-border tabular-nums">
         <span>
-          Headline: <strong className="text-body font-semibold">{formatCompactINR(summary.headlineValue)}</strong>
+          Headline:{" "}
+          <strong className="text-body font-semibold">
+            {formatCompactINR(summary.headlineValue)}
+          </strong>
         </span>
         <span>
-          Post-Tax: <strong className="text-body font-semibold">{formatCompactINR(summary.postTaxValue)}</strong>
+          Post-Tax:{" "}
+          <strong className="text-body font-semibold">
+            {formatCompactINR(summary.postTaxValue)}
+          </strong>
         </span>
       </div>
     </div>
@@ -1403,10 +1513,30 @@ interface CustomTooltipProps {
 
 /** Row order and presentation for each instrument inside the tooltip. */
 const TOOLTIP_ROWS = [
-  { id: "sip" as const, label: "Equity SIP", dot: "bg-instrument-sip", text: "text-green-600 dark:text-green-400" },
-  { id: "ppf" as const, label: "Govt PPF", dot: "bg-instrument-ppf", text: "text-purple-600 dark:text-purple-400" },
-  { id: "fd" as const, label: "Bank FD", dot: "bg-instrument-fd", text: "text-blue-600 dark:text-blue-400" },
-  { id: "rd" as const, label: "Bank RD", dot: "bg-instrument-rd", text: "text-teal-600 dark:text-teal-400" },
+  {
+    id: "sip" as const,
+    label: "Equity SIP",
+    dot: "bg-instrument-sip",
+    text: "text-green-600 dark:text-green-400",
+  },
+  {
+    id: "ppf" as const,
+    label: "Govt PPF",
+    dot: "bg-instrument-ppf",
+    text: "text-purple-600 dark:text-purple-400",
+  },
+  {
+    id: "fd" as const,
+    label: "Bank FD",
+    dot: "bg-instrument-fd",
+    text: "text-blue-600 dark:text-blue-400",
+  },
+  {
+    id: "rd" as const,
+    label: "Bank RD",
+    dot: "bg-instrument-rd",
+    text: "text-teal-600 dark:text-teal-400",
+  },
 ];
 
 const VIEW_MODE_CAPTION: Record<ViewMode, string> = {

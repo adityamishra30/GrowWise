@@ -32,15 +32,16 @@ export class LocalAuthService implements AuthService {
   }
 
   async sendVerificationCode(email: string): Promise<{ code: string; isNewUser: boolean }> {
+    const cleanEmail = email.trim().toLowerCase();
     // Generate simulated 6-digit code for demo mode
     const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const isNewUser = !localStorage.getItem(`growwise_user_${email}`);
+    const isNewUser = !localStorage.getItem(`growwise_user_${cleanEmail}`);
 
     // Store in localStorage for verification check
     localStorage.setItem(
       STORAGE_KEY_PENDING_CODE,
       JSON.stringify({
-        email: email.trim().toLowerCase(),
+        email: cleanEmail,
         code,
         expiresAt: Date.now() + 10 * 60 * 1000, // 10 minutes
       })
@@ -53,12 +54,13 @@ export class LocalAuthService implements AuthService {
     const rawPending = localStorage.getItem(STORAGE_KEY_PENDING_CODE);
     const cleanEmail = email.trim().toLowerCase();
 
-    // Accept valid generated code or standard demo bypass '123456'
+    // Accept valid unexpired generated code or standard demo bypass '123456'
     let isValid = false;
     if (rawPending) {
       try {
         const pending = JSON.parse(rawPending);
-        if (pending.email === cleanEmail && pending.code === code.trim()) {
+        const notExpired = typeof pending.expiresAt === "number" && Date.now() <= pending.expiresAt;
+        if (pending.email === cleanEmail && pending.code === code.trim() && notExpired) {
           isValid = true;
         }
       } catch {

@@ -74,7 +74,7 @@ describe("Phase 1 Known-Value Benchmark Test Suite", () => {
       tenureMonths: 6,
     });
     const gainStcg = resStcg.summary.headlineValue - 1000000;
-    const taxStcg = gainStcg * 0.20 * 1.04;
+    const taxStcg = gainStcg * 0.2 * 1.04;
     expect(resStcg.summary.headlineValue - resStcg.summary.postTaxValue).toBeCloseTo(taxStcg, 2);
   });
 });

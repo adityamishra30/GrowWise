@@ -15,11 +15,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useAuth } from "../store/auth";
-import {
-  getDefaultRates,
-  formatCompactINR,
-  compare,
-} from "@growwise/engine";
+import { loadUserPreferences, saveUserPreferences } from "../lib/preferences";
+import { getDefaultRates, formatCompactINR, compare } from "@growwise/engine";
 
 interface SavedScenario {
   id: string;
@@ -101,23 +98,11 @@ export const Profile: React.FC = () => {
   }, [scenarios, defaults.inflation]);
 
   // 2. Preferences State
-  const [prefTaxSlab, setPrefTaxSlab] = useState<number>(() => {
-    const saved = localStorage.getItem("growwise_default_tax_slab");
-    return saved !== null ? Number(saved) : 0.3;
-  });
-
-  const [prefSenior, setPrefSenior] = useState<boolean>(() => {
-    return localStorage.getItem("growwise_default_senior") === "true";
-  });
-
-  const [prefInflation, setPrefInflation] = useState<number>(() => {
-    const saved = localStorage.getItem("growwise_default_inflation");
-    return saved !== null ? Number(saved) : defaults.inflation;
-  });
-
-  const [prefCurrency, setPrefCurrency] = useState<"compact" | "full">(() => {
-    return (localStorage.getItem("growwise_default_currency") as "compact" | "full") || "compact";
-  });
+  const initialPrefs = useMemo(() => loadUserPreferences(), []);
+  const [prefTaxSlab, setPrefTaxSlab] = useState<number>(initialPrefs.taxSlab);
+  const [prefSenior, setPrefSenior] = useState<boolean>(initialPrefs.isSenior);
+  const [prefInflation, setPrefInflation] = useState<number>(initialPrefs.inflation);
+  const [prefCurrency, setPrefCurrency] = useState<"compact" | "full">(initialPrefs.currency);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showWipeModal, setShowWipeModal] = useState<boolean>(false);
@@ -144,10 +129,12 @@ export const Profile: React.FC = () => {
   // Save Preferences
   const handleSavePreferences = (e: React.FormEvent) => {
     e.preventDefault();
-    localStorage.setItem("growwise_default_tax_slab", prefTaxSlab.toString());
-    localStorage.setItem("growwise_default_senior", prefSenior.toString());
-    localStorage.setItem("growwise_default_inflation", prefInflation.toString());
-    localStorage.setItem("growwise_default_currency", prefCurrency);
+    saveUserPreferences({
+      taxSlab: prefTaxSlab,
+      isSenior: prefSenior,
+      inflation: prefInflation,
+      currency: prefCurrency,
+    });
     setToastMessage("Preferences saved successfully!");
   };
 
@@ -215,7 +202,9 @@ export const Profile: React.FC = () => {
               <h3 className="text-base font-bold text-body">Erase All Local Data?</h3>
             </div>
             <p className="text-xs text-muted leading-relaxed">
-              This action will permanently delete all your saved scenarios, custom tax slabs, and session tokens stored in this browser under the Digital Personal Data Protection (DPDP) Act. You will be logged out immediately.
+              This action will permanently delete all your saved scenarios, custom tax slabs, and
+              session tokens stored in this browser under the Digital Personal Data Protection
+              (DPDP) Act. You will be logged out immediately.
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
@@ -250,7 +239,9 @@ export const Profile: React.FC = () => {
                 Verified Session
               </span>
             </div>
-            <p className="text-xs text-muted">{user?.email} • Member since {memberSince}</p>
+            <p className="text-xs text-muted">
+              {user?.email} • Member since {memberSince}
+            </p>
           </div>
         </div>
 
@@ -307,9 +298,13 @@ export const Profile: React.FC = () => {
                 <Bookmark className="w-4 h-4" />
                 <span>Saved Scenarios</span>
               </div>
-              <span className={`px-1.5 py-0.5 rounded-pill text-[10px] ${
-                activeTab === "scenarios" ? "bg-white/20 text-white" : "bg-page text-muted border border-border"
-              }`}>
+              <span
+                className={`px-1.5 py-0.5 rounded-pill text-[10px] ${
+                  activeTab === "scenarios"
+                    ? "bg-white/20 text-white"
+                    : "bg-page text-muted border border-border"
+                }`}
+              >
                 {scenarios.length}
               </span>
             </button>
@@ -382,7 +377,9 @@ export const Profile: React.FC = () => {
                   <div className="text-2xl font-bold text-primary dark:text-indigo-400 tabular-nums">
                     {(prefTaxSlab * 100).toFixed(0)}% Slab
                   </div>
-                  <span className="text-xs text-muted">{(prefTaxSlab * 1.04 * 100).toFixed(1)}% with cess</span>
+                  <span className="text-xs text-muted">
+                    {(prefTaxSlab * 1.04 * 100).toFixed(1)}% with cess
+                  </span>
                 </div>
 
                 <div className="p-5 rounded-card border border-border bg-card shadow-sm space-y-1">
@@ -433,7 +430,8 @@ export const Profile: React.FC = () => {
                         <div>
                           <h4 className="text-xs font-bold text-body">{scen.name}</h4>
                           <span className="text-[11px] text-muted">
-                            Saved on {new Date(scen.createdAt).toLocaleDateString("en-IN")} • {scen.inputs.years} Years
+                            Saved on {new Date(scen.createdAt).toLocaleDateString("en-IN")} •{" "}
+                            {scen.inputs.years} Years
                           </span>
                         </div>
                         <Link
@@ -457,7 +455,8 @@ export const Profile: React.FC = () => {
                 <div>
                   <h3 className="text-base font-bold text-body">Saved Comparison Scenarios</h3>
                   <p className="text-xs text-muted">
-                    Restore and inspect your previous simulation runs with full cash flows and tax parameters
+                    Restore and inspect your previous simulation runs with full cash flows and tax
+                    parameters
                   </p>
                 </div>
                 <Link
@@ -475,7 +474,8 @@ export const Profile: React.FC = () => {
                   <div className="space-y-1">
                     <h4 className="text-base font-bold text-body">No Saved Scenarios Found</h4>
                     <p className="text-xs text-muted max-w-sm mx-auto">
-                      Run any comparison in the Master Comparator and click &ldquo;Save&rdquo; to store it locally here.
+                      Run any comparison in the Master Comparator and click &ldquo;Save&rdquo; to
+                      store it locally here.
                     </p>
                   </div>
                   <Link
@@ -522,15 +522,20 @@ export const Profile: React.FC = () => {
                             <div className="flex justify-between text-muted">
                               <span>Inputs:</span>
                               <strong className="text-body font-semibold">
-                                {formatCompactINR(scen.inputs.monthly)}/m + {formatCompactINR(scen.inputs.lumpsum)}
+                                {formatCompactINR(scen.inputs.monthly)}/m +{" "}
+                                {formatCompactINR(scen.inputs.lumpsum)}
                               </strong>
                             </div>
                             <div className="flex justify-between text-muted">
                               <span>Horizon:</span>
-                              <strong className="text-body font-semibold">{scen.inputs.years} Years</strong>
+                              <strong className="text-body font-semibold">
+                                {scen.inputs.years} Years
+                              </strong>
                             </div>
                             <div className="flex justify-between items-center pt-1 border-t border-border">
-                              <span className="text-emerald-600 font-semibold">Top Wealth Generator:</span>
+                              <span className="text-emerald-600 font-semibold">
+                                Top Wealth Generator:
+                              </span>
                               <strong className="text-emerald-600 font-extrabold tabular-nums">
                                 {winnerLabel} ({formatCompactINR(winnerReal)})
                               </strong>
@@ -563,7 +568,10 @@ export const Profile: React.FC = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleSavePreferences} className="space-y-5 rounded-card border border-border bg-card p-6 shadow-sm">
+              <form
+                onSubmit={handleSavePreferences}
+                className="space-y-5 rounded-card border border-border bg-card p-6 shadow-sm"
+              >
                 {/* Default Tax Slab */}
                 <div className="space-y-1.5">
                   <label htmlFor="pref-tax-slab" className="text-xs font-semibold text-body">
@@ -587,8 +595,12 @@ export const Profile: React.FC = () => {
                 {/* Senior Citizen Toggle */}
                 <div className="flex items-center justify-between p-3 rounded-control bg-page border border-border">
                   <div>
-                    <span className="text-xs font-semibold text-body block">Senior Citizen Status (≥ 60)</span>
-                    <span className="text-[10px] text-muted">Autofills senior bonus (+0.50%) on FD &amp; RD</span>
+                    <span className="text-xs font-semibold text-body block">
+                      Senior Citizen Status (≥ 60)
+                    </span>
+                    <span className="text-[10px] text-muted">
+                      Autofills senior bonus (+0.50%) on FD &amp; RD
+                    </span>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
@@ -676,7 +688,8 @@ export const Profile: React.FC = () => {
               <div className="pb-3 border-b border-border">
                 <h3 className="text-base font-bold text-body">Privacy &amp; Data Ownership</h3>
                 <p className="text-xs text-muted">
-                  Under the Digital Personal Data Protection (DPDP) Act 2023, you own 100% of your data
+                  Under the Digital Personal Data Protection (DPDP) Act 2023, you own 100% of your
+                  data
                 </p>
               </div>
 
@@ -686,7 +699,8 @@ export const Profile: React.FC = () => {
                   <div className="space-y-1">
                     <h4 className="text-xs font-bold text-body">Export My Simulation Data</h4>
                     <p className="text-[11px] text-muted">
-                      Download a complete JSON file containing your saved scenarios, preferences, and session tokens.
+                      Download a complete JSON file containing your saved scenarios, preferences,
+                      and session tokens.
                     </p>
                   </div>
                   <button
@@ -706,7 +720,8 @@ export const Profile: React.FC = () => {
                       Erase All Local Storage &amp; Sign Out
                     </h4>
                     <p className="text-[11px] text-muted">
-                      Permanently wipe all stored scenarios, preferences, and authentication tokens from this browser.
+                      Permanently wipe all stored scenarios, preferences, and authentication tokens
+                      from this browser.
                     </p>
                   </div>
                   <button

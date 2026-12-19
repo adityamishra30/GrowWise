@@ -52,19 +52,54 @@ export const Navbar: React.FC = () => {
 
   // Calculators categorized for mega-menu
   const safeFixedCalculators = [
-    { name: "Bank FD Calculator", desc: "Cumulative & quarterly payout", href: "/calculators/fd", badge: "7.10% avg" },
-    { name: "Bank RD Calculator", desc: "Monthly compounding matrix", href: "/calculators/rd", badge: "6.80% avg" },
-    { name: "Govt PPF", desc: "Section 80C EEE exemption", href: "/calculators/ppf", badge: "7.10% notified" },
+    {
+      name: "Bank FD Calculator",
+      desc: "Cumulative & quarterly payout",
+      href: "/calculators/fd",
+      badge: "7.10% avg",
+    },
+    {
+      name: "Bank RD Calculator",
+      desc: "Monthly compounding matrix",
+      href: "/calculators/rd",
+      badge: "6.80% avg",
+    },
+    {
+      name: "Govt PPF",
+      desc: "Section 80C EEE exemption",
+      href: "/calculators/ppf",
+      badge: "7.10% notified",
+    },
   ];
 
   const marketCalculators = [
-    { name: "Equity SIP", desc: "Disciplined monthly equity", href: "/calculators/sip", badge: "12% avg" },
-    { name: "Lumpsum Mutual Funds", desc: "Point-to-point compound wealth", href: "/calculators/lumpsum", badge: "Market-linked" },
+    {
+      name: "Equity SIP",
+      desc: "Disciplined monthly equity",
+      href: "/calculators/sip",
+      badge: "12% avg",
+    },
+    {
+      name: "Lumpsum Mutual Funds",
+      desc: "Point-to-point compound wealth",
+      href: "/calculators/lumpsum",
+      badge: "Market-linked",
+    },
   ];
 
   const realityCalculators = [
-    { name: "Real Returns Engine", desc: "Net of tax & inflation erosion", href: "/real-returns", badge: "Essential" },
-    { name: "Inflation Deflator", desc: "Future cost of Indian Rupee", href: "/inflation", badge: "CPI 6.0%" },
+    {
+      name: "Real Returns Engine",
+      desc: "Net of tax & inflation erosion",
+      href: "/real-returns",
+      badge: "Essential",
+    },
+    {
+      name: "Inflation Deflator",
+      desc: "Future cost of Indian Rupee",
+      href: "/inflation",
+      badge: "CPI 6.0%",
+    },
   ];
 
   return (
@@ -294,7 +329,9 @@ export const Navbar: React.FC = () => {
                   aria-label="User account menu"
                   aria-expanded={userDropdownOpen}
                 >
-                  {user.name ? user.name.slice(0, 2).toUpperCase() : user.email.slice(0, 2).toUpperCase()}
+                  {user.name
+                    ? user.name.slice(0, 2).toUpperCase()
+                    : user.email.slice(0, 2).toUpperCase()}
                 </button>
 
                 {userDropdownOpen && (
@@ -379,12 +416,20 @@ export const Navbar: React.FC = () => {
         <div className="hidden md:flex h-7 items-center justify-between border-t border-border/60 text-[11px] text-muted px-1">
           <div className="flex items-center gap-2">
             <span className="inline-flex w-1.5 h-1.5 rounded-pill bg-emerald-500 animate-pulse"></span>
-            <span>Rates as of Oct-Dec 2026 • Verified against RBI, CBDT & Income Tax Department rules</span>
+            <span>
+              Rates as of Oct-Dec 2026 • Verified against RBI, CBDT & Income Tax Department rules
+            </span>
           </div>
           <div className="flex items-center gap-4">
-            <span>CPI Benchmark: <strong className="text-body font-semibold">6.0%</strong></span>
-            <span>Repo Rate: <strong className="text-body font-semibold">6.50%</strong></span>
-            <span>Sec 80C Limit: <strong className="text-body font-semibold">₹1,50,000</strong></span>
+            <span>
+              CPI Benchmark: <strong className="text-body font-semibold">6.0%</strong>
+            </span>
+            <span>
+              Repo Rate: <strong className="text-body font-semibold">6.50%</strong>
+            </span>
+            <span>
+              Sec 80C Limit: <strong className="text-body font-semibold">₹1,50,000</strong>
+            </span>
           </div>
         </div>
       </div>
@@ -418,22 +463,40 @@ export const Navbar: React.FC = () => {
               Popular Calculators
             </p>
             <div className="grid grid-cols-2 gap-2">
-              <Link to="/calculators/fd" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/calculators/fd"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Bank FD
               </Link>
-              <Link to="/calculators/rd" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/calculators/rd"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Bank RD
               </Link>
-              <Link to="/calculators/sip" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/calculators/sip"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Mutual Fund SIP
               </Link>
-              <Link to="/calculators/ppf" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/calculators/ppf"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Govt PPF
               </Link>
-              <Link to="/real-returns" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/real-returns"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Real Returns
               </Link>
-              <Link to="/inflation" className="p-2 rounded-control bg-page text-xs font-medium text-body">
+              <Link
+                to="/inflation"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
                 Inflation Matrix
               </Link>
             </div>

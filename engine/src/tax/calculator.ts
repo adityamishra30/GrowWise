@@ -1,4 +1,4 @@
-import type { TaxRuleVersion } from "../types/config.js";
+import type { TaxRuleVersion } from "../types/index.js";
 
 export interface TaxCalculationParams {
   gainAmount: number;
@@ -26,7 +26,8 @@ export function calculateFixedIncomeTax(params: {
   cessRate?: number;
 }): TaxResult {
   const { interestEarned, investorSlabRate, cessRate = 0.04 } = params;
-  // TODO (Phase 1): Full slab breakdown and TDS adjustment
+  // Applies the investor's marginal slab rate plus Health & Education cess.
+  // TDS (Section 194A) is an advance withholding credited against this final tax.
   const baseTax = interestEarned * investorSlabRate;
   const cess = baseTax * cessRate;
   const totalTax = baseTax + cess;
@@ -49,14 +50,9 @@ export function calculateFixedIncomeTax(params: {
  */
 export function calculateEquityTax(params: TaxCalculationParams): TaxResult {
   const { gainAmount, holdingMonths, taxRules } = params;
-  const rulesRecord = taxRules as unknown as Record<string, number>;
-  const threshold =
-    rulesRecord.equityHoldingPeriodMonths ??
-    rulesRecord.equityLongTermThresholdMonths ??
-    12;
   // Section 2(42A): short-term is "not more than" the threshold, so a holding of
   // exactly 12 months is STCG. This matches the <= 12 months rule documented above.
-  const isLongTerm = holdingMonths > threshold;
+  const isLongTerm = holdingMonths > taxRules.equityHoldingPeriodMonths;
 
   if (gainAmount <= 0) {
     return { taxPayable: 0, effectiveTaxRate: 0, cessPayable: 0, netPostTaxGain: gainAmount };

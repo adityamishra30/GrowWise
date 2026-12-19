@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { TrendingUp, TrendingDown, ArrowRight, Lightbulb, Sliders } from "lucide-react";
 import { fd, getDefaultRates, getTaxRules, formatINR, formatCompactINR } from "@growwise/engine";
+import { loadUserPreferences } from "../lib/preferences";
 import {
   AmountField,
   Badge,
@@ -38,13 +39,14 @@ const FAQS = [
 
 export const RealReturns: React.FC = () => {
   const defaults = useMemo(() => getDefaultRates(), []);
+  const savedPrefs = useMemo(() => loadUserPreferences(), []);
   const taxRules = useMemo(() => getTaxRules(), []);
   const cessPct = taxRules.cessRate * 100;
 
   const [principal, setPrincipal] = useState<number>(500000);
-  const [nominalRate, setNominalRate] = useState<number>(7.1);
-  const [taxSlab, setTaxSlab] = useState<number>(0.3);
-  const [inflation, setInflation] = useState<number>(defaults.inflation);
+  const [nominalRate, setNominalRate] = useState<number>(defaults.rates.fd);
+  const [taxSlab, setTaxSlab] = useState<number>(savedPrefs.taxSlab);
+  const [inflation, setInflation] = useState<number>(savedPrefs.inflation);
   const [years, setYears] = useState<number>(5);
 
   // Use the shared engine rather than a local approximation, so this page and
