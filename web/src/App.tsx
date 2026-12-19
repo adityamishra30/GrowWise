@@ -29,6 +29,9 @@ const RealReturns = lazy(() =>
 const Inflation = lazy(() => import("./pages/Inflation").then((m) => ({ default: m.Inflation })));
 const Rates = lazy(() => import("./pages/Rates").then((m) => ({ default: m.Rates })));
 const Learn = lazy(() => import("./pages/Learn").then((m) => ({ default: m.Learn })));
+const Methodology = lazy(() =>
+  import("./pages/Methodology").then((m) => ({ default: m.Methodology }))
+);
 const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
 const Register = lazy(() => import("./pages/Register").then((m) => ({ default: m.Register })));
 const Verify = lazy(() => import("./pages/Verify").then((m) => ({ default: m.Verify })));
@@ -73,6 +76,7 @@ export const App: React.FC = () => {
                 <Route path="inflation" element={<Inflation />} />
                 <Route path="rates" element={<Rates />} />
                 <Route path="learn" element={<Learn />} />
+                <Route path="methodology" element={<Methodology />} />
 
                 {/* Authentication & Profile */}
                 <Route path="login" element={<Login />} />

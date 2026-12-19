@@ -109,6 +109,11 @@ export const Footer: React.FC = () => {
                   Tax Handbook & Math
                 </Link>
               </li>
+              <li>
+                <Link to="/methodology" className="hover:text-body transition-colors">
+                  Methodology
+                </Link>
+              </li>
             </ul>
           </div>
 

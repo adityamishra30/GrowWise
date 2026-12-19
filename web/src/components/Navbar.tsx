@@ -292,6 +292,18 @@ export const Navbar: React.FC = () => {
               >
                 Learn
               </Link>
+
+              {/* Methodology */}
+              <Link
+                to="/methodology"
+                className={`px-3 py-2 rounded-control text-sm font-medium transition-colors ${
+                  isActive("/methodology")
+                    ? "text-primary dark:text-indigo-400 font-semibold bg-page"
+                    : "text-muted hover:text-body hover:bg-page"
+                }`}
+              >
+                Methodology
+              </Link>
             </nav>
           </div>
 
@@ -455,6 +467,12 @@ export const Navbar: React.FC = () => {
               className="block px-3 py-2 rounded-control text-sm font-medium text-body hover:bg-page"
             >
               Learn & Tax Handbook
+            </Link>
+            <Link
+              to="/methodology"
+              className="block px-3 py-2 rounded-control text-sm font-medium text-body hover:bg-page"
+            >
+              Methodology
             </Link>
           </div>
 

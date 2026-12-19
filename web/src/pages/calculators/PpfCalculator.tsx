@@ -13,6 +13,7 @@ import { ppf, getDefaultRates, formatINR, formatCompactINR } from "@growwise/eng
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
+  AssumptionsStrip,
   Badge,
   Card,
   CardHeader,
@@ -273,6 +274,13 @@ export const PpfCalculator: React.FC = () => {
               }
             />
           </StatGrid>
+
+          <AssumptionsStrip
+            rates={`PPF ${defaults.rates.ppf.toFixed(1)}% (Notified)`}
+            taxLabel="Tax-free (EEE)"
+            inflationPct={inflation}
+            asOf={defaults.asOf}
+          />
 
           <Card className="space-y-6">
             <CardHeader

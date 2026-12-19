@@ -13,6 +13,7 @@ import { sip, getDefaultRates, formatINR, formatCompactINR } from "@growwise/eng
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
+  AssumptionsStrip,
   Badge,
   Card,
   CardHeader,
@@ -284,6 +285,15 @@ export const SipCalculator: React.FC = () => {
               }
             />
           </StatGrid>
+
+          <AssumptionsStrip
+            rates={`SIP ${rate.toFixed(1)}% gross (Illustrative)`}
+            expenseRatioPct={expenseRatio}
+            taxLabel="LTCG 12.5% > ₹1.25L / STCG 20% + 4% cess"
+            inflationPct={inflation}
+            stepUpPct={stepUp}
+            asOf={defaults.asOf}
+          />
 
           <Card className="space-y-6">
             <CardHeader

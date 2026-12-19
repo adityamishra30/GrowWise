@@ -30,8 +30,8 @@ jobs:
       - name: Run Typecheck
         run: npm run typecheck
 
-      - name: Run Engine Test Suite (Vitest)
-        run: npm run test
+      - name: Run Engine Tests with Coverage (Vitest)
+        run: npm run coverage
 
       - name: Build Web Application
         run: npm run build

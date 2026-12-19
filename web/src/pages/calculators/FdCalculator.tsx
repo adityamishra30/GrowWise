@@ -20,6 +20,7 @@ import { loadUserPreferences } from "../../lib/preferences";
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
+  AssumptionsStrip,
   Badge,
   Card,
   CardHeader,
@@ -319,6 +320,13 @@ export const FdCalculator: React.FC = () => {
               }
             />
           </StatGrid>
+
+          <AssumptionsStrip
+            rates={`FD ${effectiveRate.toFixed(2)}% (Illustrative${isSenior ? ", incl. senior bonus" : ""})`}
+            taxLabel={`${(taxSlab * 100).toFixed(0)}% slab + 4% cess`}
+            inflationPct={inflation}
+            asOf={defaults.asOf}
+          />
 
           <Card className="space-y-6">
             <CardHeader

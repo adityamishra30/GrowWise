@@ -41,9 +41,9 @@ Numbers are checked three ways. Details and the manual bank-calculator checklist
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
 | Closed-form formulas              | ₹1,00,000 at 12% for 10 years gives ₹3,10,584.82 in both the formula and the engine       |
 | Independent Python implementation | 11 scenarios in `engine/test/golden.json`, matched within `1e-5` relative tolerance       |
-| Regression & invariant tests      | 24 tests checking input validation, monotonicity (`Real <= Post-Tax <= Headline`), and bounds |
+| Regression & invariant tests      | 24 regression + 8 `fast-check` property tests checking monotonicity, caps, and bounds     |
 
-The engine currently has **63 passing tests** across 4 test files (`npm test`).
+The engine currently has **75 passing tests** across 6 test files (**97.35%** statements, **84.98%** branches, **100%** functions, **98.06%** lines), enforced in CI with `npm run coverage`.
 
 ## Performance
 
@@ -87,7 +87,8 @@ npm run dev        # http://localhost:5173
 
 | Command                                       | What it does                               |
 | --------------------------------------------- | ------------------------------------------ |
-| `npm test`                                    | Run the 63 engine tests (Vitest)           |
+| `npm test`                                    | Run the 75 engine tests (Vitest)           |
+| `npm run coverage`                            | Run engine tests + coverage thresholds     |
 | `npm run golden`                              | Regenerate `engine/test/golden.json`       |
 | `npm run lint`                                | ESLint across workspaces + min 12px check  |
 | `npm run typecheck`                           | TypeScript check across workspaces         |

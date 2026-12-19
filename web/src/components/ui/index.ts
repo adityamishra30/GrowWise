@@ -37,3 +37,6 @@ export type { ScheduleTableProps, ScheduleRow } from "./ScheduleTable";
 
 export { CtaBanner } from "./CtaBanner";
 export type { CtaBannerProps } from "./CtaBanner";
+
+export { AssumptionsStrip } from "./AssumptionsStrip";
+export type { AssumptionsStripProps } from "./AssumptionsStrip";

@@ -6,6 +6,7 @@ import { loadUserPreferences } from "../../lib/preferences";
 import { DonutBreakdown } from "../../components/charts/DonutBreakdown";
 import {
   AmountField,
+  AssumptionsStrip,
   Badge,
   Card,
   CardHeader,
@@ -244,6 +245,14 @@ export const LumpsumCalculator: React.FC = () => {
               }
             />
           </StatGrid>
+
+          <AssumptionsStrip
+            rates={`Lumpsum ${rate.toFixed(1)}% gross (Illustrative)`}
+            expenseRatioPct={expenseRatio}
+            taxLabel="LTCG 12.5% > ₹1.25L / STCG 20% + 4% cess"
+            inflationPct={inflation}
+            asOf={defaults.asOf}
+          />
 
           <Card className="space-y-6">
             <CardHeader

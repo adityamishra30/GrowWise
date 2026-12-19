@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { loadUserPreferences } from "../lib/preferences";
+import { AssumptionsStrip } from "../components/ui";
 import {
   ComposedChart,
   Line,
@@ -854,6 +855,15 @@ export const Compare: React.FC = () => {
                 Applies to Bank FD and RD interest. Equity mutual funds follow Section 112A rules
                 (12.5% LTCG above ₹1.25L).
               </p>
+              <div className="space-y-1 rounded-control border border-border bg-page p-2.5 text-xs text-muted leading-relaxed">
+                <p>
+                  TDS is advance tax deducted by the bank. Your final tax is based on your slab.
+                </p>
+                <p>
+                  If your total taxable income is within the Section 87A rebate limit, FD interest
+                  may attract little or no tax. Check your own situation.
+                </p>
+              </div>
             </div>
 
             {/* Inflation Slider */}
@@ -1146,6 +1156,25 @@ export const Compare: React.FC = () => {
           </div>
 
           {/* Structured Verdict Card (from Engine) */}
+          <AssumptionsStrip
+            rates={selectedInstruments
+              .map((id) => {
+                if (id === "fd")
+                  return `FD ${(customRates.fd + (isSenior ? defaults.seniorBonus : 0)).toFixed(1)}% (Illustrative)`;
+                if (id === "rd")
+                  return `RD ${(customRates.rd + (isSenior ? defaults.seniorBonus : 0)).toFixed(1)}% (Illustrative)`;
+                if (id === "sip") return `SIP ${customRates.sip.toFixed(1)}% gross (Illustrative)`;
+                if (id === "ppf") return `PPF ${customRates.ppf.toFixed(1)}% (Notified)`;
+                return "";
+              })
+              .filter(Boolean)
+              .join(", ")}
+            expenseRatioPct={selectedInstruments.includes("sip") ? expenseRatioPct : undefined}
+            taxLabel={`${(taxSlab * 100).toFixed(0)}% slab + 4% cess (FD/RD)`}
+            inflationPct={inflation}
+            stepUpPct={stepUp}
+            asOf={defaults.asOf}
+          />
           <div className="rounded-card border border-border bg-page p-5 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-primary dark:text-indigo-400">
               <Lightbulb className="w-5 h-5 text-amber-500" />
