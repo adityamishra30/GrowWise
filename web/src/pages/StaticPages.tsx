@@ -12,15 +12,15 @@ interface LegalSection {
 const DISCLAIMER_SECTIONS: LegalSection[] = [
   {
     heading: "1. Illustrative Calculations Only",
-    body: "Calculations presented across all calculators (FD, RD, SIP, Lumpsum, PPF, Comparator) are purely illustrative and intended to demonstrate mathematical compounding mechanics, statutory tax provisions, and CPI-based inflation deflation. Past performance and historical returns do not predict or guarantee future outcomes.",
+    body: "Calculations presented across all calculators (FD, RD, SIP, Lumpsum, PPF, Goal Planner, Comparator) are purely illustrative and intended to demonstrate mathematical compounding mechanics, statutory tax provisions, and CPI-based inflation deflation. Equity return figures are assumptions, not forecasts or guarantees.",
   },
   {
-    heading: "2. Default Interest Rates & Benchmarks",
-    body: "Unless explicitly flagged as a statutory notified rate (such as Public Provident Fund notified by the Ministry of Finance, Government of India), interest rates and equity growth assumptions are representative defaults. Actual returns offered by scheduled commercial banks, small finance banks, or asset management companies will vary.",
+    heading: "2. Default Interest Rates & 'As Of' Dates",
+    body: `Unless explicitly flagged as a statutory notified rate (such as Public Provident Fund notified by the Ministry of Finance, Government of India), interest rates and equity growth assumptions are representative illustrative defaults stored in configuration (currently as of ${getDefaultRates().asOf}). They are not live bank or AMC feeds. Actual rates offered by banks or fund houses will vary.`,
   },
   {
     heading: "3. Statutory Tax Treatment",
-    body: "Tax implications are modeled according to the Finance (No. 2) Act 2024 provisions applicable for FY 2026-27 (Section 112A equity LTCG at 12.5% beyond ₹1.25 Lakh threshold; Section 111A STCG at 20%; Section 194A TDS; and standard individual slab rates plus 4% health & education cess). Individual tax liability varies by individual filing status, deductions, and surcharge. Consult a Chartered Accountant (CA) or certified tax advisor for individual tax planning.",
+    body: "Tax implications are modeled according to the Finance (No. 2) Act 2024 provisions applicable for FY 2026-27 (Section 112A equity LTCG at 12.5% beyond ₹1.25 Lakh threshold; Section 111A STCG at 20%; Section 194A TDS; and standard individual slab rates plus 4% health & education cess). Individual tax liability varies by filing status, deductions, and surcharge. Consult a Chartered Accountant (CA) or certified tax advisor for individual tax planning.",
   },
   {
     heading: "4. No Financial Intermediation",
@@ -30,45 +30,50 @@ const DISCLAIMER_SECTIONS: LegalSection[] = [
 
 const PRIVACY_SECTIONS: LegalSection[] = [
   {
-    heading: "1. Client-Side Financial Simulation Guarantee",
-    body: "GrowWise India calculates investment projections locally inside your browser using our open-source TypeScript engine. When you adjust deposit amounts, time horizons, custom bank rates, or tax slab choices in our calculators and comparator, this financial data is processed purely in client memory and is never transmitted to our remote servers.",
+    heading: "1. Client-Side Financial Simulation",
+    body: "GrowWise India calculates investment projections locally inside your browser using our TypeScript engine. When you adjust deposit amounts, time horizons, custom bank rates, or tax slab choices in the calculators, Goal Planner, or comparator, this financial data is processed purely in browser memory and is never sent to a remote server.",
   },
   {
-    heading: "2. Local Storage Usage",
+    heading: "2. Browser-Only Local Storage",
     body: (
       <>
-        We store your visual preferences (light/dark mode toggle) and custom saved scenarios in your
-        browser&apos;s standard <code>localStorage</code>. You can export or erase this stored data
-        at any time via your Profile settings.
+        We store your visual preferences (light/dark mode), default assumptions, and saved demo
+        scenarios in your browser&apos;s <code>localStorage</code>. There is no remote database
+        attached to the web app. You can clear this stored data at any time via your Profile
+        settings or browser controls.
       </>
     ),
   },
   {
-    heading: "3. Passwordless Authentication & Session State",
-    body: "In demo preview mode, authentication uses temporary email session state. No passwords or sensitive KYC credentials are ever requested or stored.",
+    heading: "3. Demo Authentication Notice",
+    body: "In the default demo mode (VITE_AUTH_MODE=demo), sign-in uses a local mock OTP flow stored only in browser localStorage. No real account server, passwords, or KYC credentials are used.",
   },
   {
-    heading: "4. Data Rights under DPDP Act 2023",
-    body: "GrowWise respects the Digital Personal Data Protection Act, 2023 (India). Users hold complete ownership over their simulated scenarios and can wipe all local storage tokens with a single click.",
+    heading: "4. Optional Cookie-Free Analytics (Off by Default)",
+    body: "By default, GrowWise loads zero analytics or tracking scripts. If the site operator explicitly sets VITE_ANALYTICS_DOMAIN at build time, a lightweight, privacy-friendly, cookie-free Plausible-style script is loaded to measure aggregate page views without personal profiling or cross-site cookies.",
+  },
+  {
+    heading: "5. Data Rights under DPDP Act 2023",
+    body: "Because simulated scenarios and preferences stay in your browser, you hold complete control over them and can erase all locally stored data with a single click.",
   },
 ];
 
 const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: "1. Acceptance of Terms",
-    body: 'By accessing and using GrowWise India ("the Website"), you acknowledge that you have read, understood, and agreed to these Terms of Use and our Regulatory Disclaimer.',
+    body: 'By accessing and using GrowWise India ("the Website"), you acknowledge that you have read, understood, and agreed to these draft Terms of Use and our Regulatory Disclaimer.',
   },
   {
     heading: "2. Purely Educational Purpose",
-    body: "The materials, calculation results, graphs, and structured verdict summaries provided on GrowWise are solely for analytical and educational purposes. Nothing on this website constitutes financial, tax, or investment advice under Indian law.",
+    body: "The materials, calculation results, graphs, Goal Planner outputs, and structured verdict summaries provided on GrowWise are solely for analytical and educational purposes. Nothing on this website constitutes financial, tax, or investment advice under Indian law.",
   },
   {
-    heading: "3. Mathematical Precision & Disclaimer of Warranties",
-    body: "While GrowWise adheres to standard financial mathematics (including quarterly compounding for bank deposits, lot-based capital gains taxation under Section 112A, and monthly compounding with annual step-up), we make no express or implied warranty that the projections will match actual institutional accounts or future inflation indices.",
+    heading: "3. Illustrative Rates & Disclaimer of Warranties",
+    body: `While GrowWise adheres to standard financial mathematics (including quarterly compounding for bank deposits, lot-based capital gains taxation under Section 112A, and monthly compounding with annual step-up), default rates are illustrative (as of ${getDefaultRates().asOf}) and equity returns are assumptions. We make no express or implied warranty that projections will match actual institutional accounts or future inflation indices.`,
   },
   {
-    heading: "4. Intellectual Property",
-    body: "The calculation engine architecture, comparison visualizers, and brand identity of GrowWise India are proprietary. The core calculation engine source code is licensed under permissive open-source guidelines as indicated in the repository.",
+    heading: "4. Browser-Only Demo Features",
+    body: "Account sign-in and saved scenarios currently operate in browser-only demo mode using localStorage. Clearing browser data removes locally saved scenarios.",
   },
 ];
 
@@ -146,7 +151,7 @@ const StaticPage: React.FC<StaticPageProps> = ({
       action={
         <Badge className="border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400">
           <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
-          <span>Draft, to be reviewed before launch</span>
+          <span>Draft, to be reviewed by a lawyer before launch</span>
         </Badge>
       }
     />
@@ -262,9 +267,18 @@ export const DataSources: React.FC = () => (
     eyebrow="Methodology"
     icon={Database}
     title="Data Sources & Regulatory Audit"
-    description="Primary statutory authorities and gazette notifications backing our calculation models"
+    description={`Illustrative benchmark defaults and statutory references (rates as of ${getDefaultRates().asOf})`}
   >
     <Card className="space-y-6 text-sm leading-relaxed text-muted">
+      <div className="rounded-control border border-border bg-page p-4 text-xs text-body">
+        <strong>Rates as of {getDefaultRates().asOf}:</strong> PPF uses the government-notified
+        rate ({getDefaultRates().rates.ppf.toFixed(2)}%). Bank FD (
+        {getDefaultRates().rates.fd.toFixed(2)}%), Bank RD (
+        {getDefaultRates().rates.rd.toFixed(2)}%), Equity SIP (
+        {getDefaultRates().rates.sip.toFixed(1)}% gross), and CPI inflation (
+        {getDefaultRates().inflation.toFixed(1)}%) are illustrative defaults stored in{" "}
+        <code>engine/src/config/default-rates.json</code>, not live feeds.
+      </div>
       {DATA_SOURCES.map((source) => (
         <div
           key={source.title}

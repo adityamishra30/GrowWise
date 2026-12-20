@@ -43,21 +43,22 @@ Numbers are checked three ways. Details and the manual bank-calculator checklist
 | Independent Python implementation | 11 scenarios in `engine/test/golden.json`, matched within `1e-5` relative tolerance       |
 | Regression & invariant tests      | 24 regression + 8 `fast-check` property tests checking monotonicity, caps, and bounds     |
 
-The engine currently has **75 passing tests** across 6 test files (**97.35%** statements, **84.98%** branches, **100%** functions, **98.06%** lines), enforced in CI with `npm run coverage`.
+The engine currently has **89 passing tests** across 7 test files (**97.14%** statements, **85.37%** branches, **100%** functions, **97.92%** lines), enforced in CI with `npm run coverage`.
 
 ## Performance
 
 Routes are code-split with `React.lazy` and vendor libraries are split via Vite `manualChunks`. Measured from the latest production build (`npm run build`):
 
-| Chunk                              | Raw size  | Gzip size |
-| ---------------------------------- | --------- | --------- |
-| App entry (`index-*.js`)           | 80.07 kB  | 21.26 kB  |
-| React vendor (`react-*.js`)        | 181.93 kB | 59.96 kB  |
-| Charts vendor (`recharts-*.js`)    | 457.12 kB | 120.61 kB |
-| Icons vendor (`icons-*.js`)        | 21.11 kB  | 4.59 kB   |
-| Master Comparator (`Compare-*.js`) | 43.47 kB  | 9.97 kB   |
-| Individual calculators (each)      | 6.79–9.68 kB | 2.94–3.96 kB |
-| Stylesheet (`index-*.css`)         | 41.08 kB  | 7.82 kB   |
+| Chunk                              | Raw size     | Gzip size    |
+| ---------------------------------- | ------------ | ------------ |
+| App entry (`index-*.js`)           | 90.64 kB     | 24.22 kB     |
+| React vendor (`react-*.js`)        | 181.93 kB    | 59.96 kB     |
+| Charts vendor (`recharts-*.js`)    | 457.17 kB    | 120.62 kB    |
+| Icons vendor (`icons-*.js`)        | 25.43 kB     | 5.51 kB      |
+| Master Comparator (`Compare-*.js`) | 52.50 kB     | 12.34 kB     |
+| Goal Planner (`GoalPlanner-*.js`)  | 14.70 kB     | 4.93 kB      |
+| Individual calculators (each)      | 7.02–9.44 kB | 3.04–3.84 kB |
+| Stylesheet (`index-*.css`)         | 42.54 kB     | 8.04 kB      |
 
 ## Architecture
 
@@ -87,13 +88,25 @@ npm run dev        # http://localhost:5173
 
 | Command                                       | What it does                               |
 | --------------------------------------------- | ------------------------------------------ |
-| `npm test`                                    | Run the 75 engine tests (Vitest)           |
+| `npm test`                                    | Run the 89 engine tests (Vitest)           |
+| `npm run test:web`                            | Run the 22 web tests (Vitest + RTL)        |
 | `npm run coverage`                            | Run engine tests + coverage thresholds     |
 | `npm run golden`                              | Regenerate `engine/test/golden.json`       |
+| `npm run sitemap`                             | Regenerate `web/public/sitemap.xml`        |
 | `npm run lint`                                | ESLint across workspaces + min 12px check  |
 | `npm run typecheck`                           | TypeScript check across workspaces         |
 | `npm run format:check`                        | Prettier check                             |
 | `npm run build`                               | Production build                           |
+
+## Deploy
+
+The repository ships with [`vercel.json`](vercel.json) configured for a single-page-app build (`npm run build` → `web/dist`) with a rewrite rule so deep links (e.g. `/compare`, `/goal-planner`, `/calculators/sip`) serve `index.html` instead of 404.
+
+1. Import the repository into Vercel (or any static host serving `web/dist` with SPA fallback).
+2. Copy [`web/.env.example`](web/.env.example) if configuring environment variables:
+   - `VITE_AUTH_MODE`: defaults to `demo` (browser-only `localStorage` mock OTP).
+   - `VITE_ANALYTICS_DOMAIN`: leave empty to keep analytics completely disabled (default). Set to your domain (e.g. `growwise.in`) to enable the optional cookie-free Plausible-style script.
+3. Run `npm run sitemap` whenever adding a new public route so `web/public/sitemap.xml` stays in sync.
 
 ## Limitations
 

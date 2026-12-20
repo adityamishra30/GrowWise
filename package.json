@@ -16,6 +16,7 @@
     "test:e2e": "npm run test:e2e --workspace=web",
     "coverage": "npm run coverage --workspace=engine",
     "golden": "npm run golden --workspace=engine",
+    "sitemap": "node scripts/generate-sitemap.mjs",
     "lint": "npm run lint --workspaces && node scripts/check-min-font-size.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",

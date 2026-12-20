@@ -4,6 +4,7 @@ import { ThemeProvider } from "./store/theme";
 import { AuthProvider } from "./store/auth";
 import { Layout } from "./components/Layout";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { RouteSeo } from "./lib/seo";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Home } from "./pages/Home";
@@ -66,6 +67,7 @@ export const App: React.FC = () => {
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <RouteSeo />
           <ErrorBoundary>
             <Suspense fallback={<RouteFallback />}>
               <Routes>

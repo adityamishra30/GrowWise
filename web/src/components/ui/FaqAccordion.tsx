@@ -1,4 +1,4 @@
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export interface FaqItem {
@@ -23,6 +23,29 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
 }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const baseId = useId();
+
+  useEffect(() => {
+    if (items.length === 0) return;
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-faq-jsonld", baseId);
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    });
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, [items, baseId]);
 
   return (
     <div className="space-y-4 rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
