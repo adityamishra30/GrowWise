@@ -27,6 +27,9 @@ const PpfCalculator = lazy(() =>
 const RealReturns = lazy(() =>
   import("./pages/RealReturns").then((m) => ({ default: m.RealReturns }))
 );
+const GoalPlanner = lazy(() =>
+  import("./pages/GoalPlanner").then((m) => ({ default: m.GoalPlanner }))
+);
 const Inflation = lazy(() => import("./pages/Inflation").then((m) => ({ default: m.Inflation })));
 const Rates = lazy(() => import("./pages/Rates").then((m) => ({ default: m.Rates })));
 const Learn = lazy(() => import("./pages/Learn").then((m) => ({ default: m.Learn })));
@@ -74,6 +77,7 @@ export const App: React.FC = () => {
                 <Route path="calculators/sip" element={<SipCalculator />} />
                 <Route path="calculators/lumpsum" element={<LumpsumCalculator />} />
                 <Route path="calculators/ppf" element={<PpfCalculator />} />
+                <Route path="goal-planner" element={<GoalPlanner />} />
                 <Route path="real-returns" element={<RealReturns />} />
                 <Route path="inflation" element={<Inflation />} />
                 <Route path="rates" element={<Rates />} />

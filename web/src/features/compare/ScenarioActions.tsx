@@ -1,8 +1,9 @@
 import React from "react";
-import { Share2, Bookmark, Printer, RotateCcw } from "lucide-react";
+import { Share2, Copy, Bookmark, Printer, RotateCcw } from "lucide-react";
 
 export interface ScenarioActionsProps {
   onShare: () => void;
+  onCopySummary: () => void;
   onSave: () => void;
   onExport: () => void;
   onReset: () => void;
@@ -10,12 +11,23 @@ export interface ScenarioActionsProps {
 
 export const ScenarioActions: React.FC<ScenarioActionsProps> = ({
   onShare,
+  onCopySummary,
   onSave,
   onExport,
   onReset,
 }) => {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={onCopySummary}
+        className="px-3 py-2 rounded-control border border-border bg-card hover:bg-page text-xs font-semibold text-body transition-colors flex items-center gap-1.5 shadow-sm"
+        title="Copy plain-text summary for WhatsApp or email"
+      >
+        <Copy className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+        <span>Copy summary</span>
+      </button>
+
       <button
         type="button"
         onClick={onShare}

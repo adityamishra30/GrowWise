@@ -219,6 +219,13 @@ export const Home: React.FC = () => {
         hoverClassName: "hover:border-instrument-ppf/60",
       },
       {
+        to: "/goal-planner",
+        label: "Goal Planner",
+        note: "Target solver",
+        noteClassName: "text-emerald-600",
+        hoverClassName: "hover:border-primary/60",
+      },
+      {
         to: "/real-returns",
         label: "Real Returns",
         note: "Post-Tax Math",
@@ -942,7 +949,7 @@ export const Home: React.FC = () => {
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
           Popular Financial Calculators
         </h3>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-7">
           {popularCalculators.map((item) => (
             <Link
               key={item.to}

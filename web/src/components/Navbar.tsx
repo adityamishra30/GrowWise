@@ -89,6 +89,12 @@ export const Navbar: React.FC = () => {
 
   const realityCalculators = [
     {
+      name: "Goal Planner",
+      desc: "Monthly savings needed for a target",
+      href: "/goal-planner",
+      badge: "New",
+    },
+    {
       name: "Real Returns Engine",
       desc: "Net of tax & inflation erosion",
       href: "/real-returns",
@@ -504,6 +510,12 @@ export const Navbar: React.FC = () => {
                 className="p-2 rounded-control bg-page text-xs font-medium text-body"
               >
                 Govt PPF
+              </Link>
+              <Link
+                to="/goal-planner"
+                className="p-2 rounded-control bg-page text-xs font-medium text-body"
+              >
+                Goal Planner
               </Link>
               <Link
                 to="/real-returns"

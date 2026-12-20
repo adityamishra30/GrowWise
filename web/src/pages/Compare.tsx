@@ -8,6 +8,8 @@ import { InputPanel } from "../features/compare/InputPanel";
 import { InstrumentTiles } from "../features/compare/InstrumentTiles";
 import { RealityCheck } from "../features/compare/RealityCheck";
 import { ResultsStrip } from "../features/compare/ResultsStrip";
+import { BeatsInflationStrip } from "../features/compare/BeatsInflationStrip";
+import { buildSummaryText } from "../features/compare/buildSummaryText";
 import { GrowthChart } from "../features/compare/GrowthChart";
 import { VerdictCard } from "../features/compare/VerdictCard";
 import { InstrumentCards } from "../features/compare/InstrumentCards";
@@ -28,6 +30,30 @@ export const Compare: React.FC = () => {
 
   const handleExport = () => {
     window.print();
+  };
+
+  const handleCopySummary = async () => {
+    const text = buildSummaryText({
+      lumpsum: state.lumpsum,
+      monthly: state.monthly,
+      years: state.years,
+      stepUp: state.stepUp,
+      taxSlab: state.taxSlab,
+      inflation: state.inflation,
+      isSenior: state.isSenior,
+      selectedInstruments: state.selectedInstruments,
+      customRates: state.customRates,
+      expenseRatioPct: state.expenseRatioPct,
+      defaults: state.defaults,
+      calculationResult: state.calculationResult,
+      shareUrl: window.location.href,
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+      setToastMessage("Summary copied for WhatsApp or email");
+    } catch {
+      setToastMessage("Could not copy automatically. Please copy manually.");
+    }
   };
 
   const verdict = state.calculationResult.verdict;
@@ -68,6 +94,7 @@ export const Compare: React.FC = () => {
 
         <ScenarioActions
           onShare={handleShare}
+          onCopySummary={handleCopySummary}
           onSave={handleSaveScenario}
           onExport={handleExport}
           onReset={state.handleResetDefaults}
@@ -112,6 +139,11 @@ export const Compare: React.FC = () => {
         </aside>
 
         <section className="lg:col-span-8 space-y-6">
+          <BeatsInflationStrip
+            selectedInstruments={state.selectedInstruments}
+            results={state.calculationResult.results}
+          />
+
           <ResultsStrip
             verdict={verdict}
             bestInstResult={bestInstResult}
